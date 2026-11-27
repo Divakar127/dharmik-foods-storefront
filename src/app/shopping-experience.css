@@ -12,6 +12,7 @@
 .search-container .header-search { border-radius: 999px; height: 54px; padding: 5px; gap: 5px; border-color: var(--section-edge); background: var(--control-surface); overflow: visible; }
 .search-leading-icon { display: inline-flex; align-items: center; padding-left: 11px; color: var(--text-secondary); }
 .header-search input { padding: 9px 5px; font-size: 15px; }
+.header-search input,.header-search input:focus,.header-search input:focus-visible { appearance: none; border: 0; border-radius: 0; outline: none; box-shadow: none; background: transparent; }
 .header-search .search-submit { width: auto; min-width: 80px; border-radius: 999px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 0 14px; font-size: 14px; }
 .header-search .search-clear { display: grid; place-items: center; align-self: center; flex-shrink: 0; width: 32px; height: 36px; border-radius: 999px; padding: 0; background: transparent; color: var(--text-secondary); }
 .header-search .search-clear:hover { background: var(--control-active); }
@@ -86,3 +87,12 @@
 }
 
 @media(max-width:360px) { .card-price>strong { font-size:17px; } }
+
+/* Address selection stays inside the existing delivery dialog. */
+.location-lookup { margin: 24px 0; }
+.location-lookup>label { display: block; margin: 20px 0 8px; font-size: 14px; font-weight: 600; }
+.location-lookup>input { width: 100%; min-height: 48px; padding: 12px 14px; background: var(--surface); color: var(--text-strong); border: 1px solid var(--control-border); border-radius: 12px; font: inherit; }
+.location-predictions { padding: 0; margin: 8px 0; list-style: none; max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; }
+.location-predictions button { display: block; width: 100%; text-align: left; padding: 14px; min-height: 48px; background: var(--surface); color: var(--text-strong); border: 0; border-bottom: 1px solid var(--border); font: inherit; }
+.location-predictions button:hover { background: var(--control-active); }
+.google-location-credit { display: block; width: 144px; height: 18px; background: #fff; margin: 10px 0; }

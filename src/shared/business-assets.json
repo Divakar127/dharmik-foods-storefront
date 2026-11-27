@@ -1,0 +1,28 @@
+{
+  "owner-thanushgaran.jpg": {
+    "source": "https://magarticles.magzter.com/articles/97/320681/5c234e33dce4e/Shri-Kannan-Departmental-Stores-Powers-Ahead-With-A-Customer-Centric-Visionary-Approach.jpg",
+    "note": "Exact portrait selected by the user, served at its original dimensions."
+  },
+  "founder-in-store.jpg": {
+    "source": "https://www.retail4growth.com/public/thumbs/viewpoints/2019/05/584/T_-Thanushgaran-thumb_440_851.jpg",
+    "context": "Archival Shri Kannan founder portrait, 2019 interview."
+  },
+  "retail-aisle.jpg": {
+    "source": "https://www.retail4growth.com/public/uploads/editor/2019-05-27/1558936462.jpg",
+    "context": "Archival Shri Kannan store interior, 2019 interview."
+  },
+  "kannan-logo.jpg": {
+    "source": "https://image4.owler.com/logo/skds_owler_20200305_095540_large.jpg",
+    "context": "Historical brand mark; visually corroborated against archival store signage."
+  },
+  "sangeetha_logo": {
+    "status": "Not verified. No fabricated logo or unrelated Sangeetha brand used. Business name displayed as plain text."
+  },
+  "kannan-restored.webp": {
+    "source_reference": "/brand/kannan-logo.jpg",
+    "method": "AI-assisted restoration requested by the user; reviewed against the low-resolution reference. Not an official vector master.",
+    "generation_source": "imagegen, 2026-11-27",
+    "usage": "Prominent historical mark in the About Us journey, pending an official master file.",
+    "encoding": "Lossless WebP for web delivery; full 1254px resolution retained."
+  }
+}

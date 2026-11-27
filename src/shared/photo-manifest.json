@@ -106,5 +106,17 @@
     "local_path": "/food/photos/traditional-meal.webp",
     "description": "Idli Sambar is a traditional South Indian breakfast. Idli is made of fermented rice and black gram batter and steamed in molds. Sambar is a vegetable curry with lentil base. This combination is looked upon as a healthy one.",
     "modifications": "Resized and converted to WebP; displayed crops may vary."
+  },
+  {
+    "slug": "beauty-care",
+    "title": "Personal care bottles with botanical accents",
+    "artist": "Daria Liudnaya",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/close-up-of-bottles-with-cosmetics-8166824/",
+    "original_url": "https://images.pexels.com/photos/8166824/pexels-photo-8166824.jpeg",
+    "local_path": "/about/beauty-care.webp",
+    "description": "Representative editorial image for the beauty and personal-care focus. Not a verified photograph of Dharmik stock or product certification.",
+    "modifications": "Resized to 1200px and converted to WebP; displayed crop may vary."
   }
 ]

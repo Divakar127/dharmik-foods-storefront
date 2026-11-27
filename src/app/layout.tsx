@@ -16,11 +16,11 @@ import "./experience.css";
 import "../shared/theme.css";
 import "./polish.css";
 import "../shared/refinement.css";
-import "./product-cards.css";
 import "./header.css";
 import "../shared/controls.css";
 import "./hero-banner.css";
 import "./contemporary.css";
 import "./shopping-experience.css";
+import "./product-cards.css";
 export const metadata: Metadata = { title: "Dharmik Foods | Everyday food essentials", description: "Shop the Dharmik Foods catalog. Explore grains, nuts, pantry essentials and drinks with clear ingredients, allergens and nutrition information." };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider>{children}</CommerceProvider></SavedProvider></ThemeProvider></body></html>; }

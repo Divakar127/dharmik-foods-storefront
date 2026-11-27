@@ -29,6 +29,6 @@ export function SavedProducts() {
     return () => controller.abort();
   }, [ids, ready, retry]);
   if (!ready || loading) return <p className="empty" role="status">Loading saved foods…</p>;
-  if (ids.length === 0) return <div className="empty"><Icon name="heart" size={38}/><h3>Your favourites belong here</h3><p>Tap the heart on a product to save it for later.</p><a className="button" href="/#catalog">Explore all food</a></div>;
+  if (ids.length === 0) return <div className="empty"><Icon name="heart" size={38}/><h3>Your favourites belong here</h3><p>Tap the heart on a product to save it for later.</p><a className="button" href="/shop#catalog">Explore all food</a></div>;
   return <>{error && <p role="alert" className="detail-notice">Some products could not be loaded. <button className="retry-button" onClick={() => setRetry(r => r + 1)}>Try again</button></p>}<div className="products saved-products">{products.map(p => <ProductCard key={p.id} product={p}/>)}{missing.map(id => <article key={id} className="saved-missing"><h3>Product no longer available</h3><p>This product has been removed from the public catalog.</p><button onClick={() => toggle(id)}>Remove from saved foods</button></article>)}</div></>;
 }

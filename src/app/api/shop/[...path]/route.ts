@@ -1,15 +1,15 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
-import { apiBase, cartCookie, cookieOptions, sessionCookie, shopHeaders } from "../../../../lib/shop-server";
+import { apiBase, cartCookie, cookieOptions, sessionCookie, shopHeaders, sameShopOrigin } from "../../../../lib/shop-server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 async function proxy(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  if (request.method !== "GET" && request.headers.get("origin") !== new URL(request.url).origin) {
+  if (request.method !== "GET" && !sameShopOrigin(request)) {
     return NextResponse.json({ detail: "Invalid request origin" }, { status: 403 });
   }
   const route = (await params).path.join("/");
-  const allowed: Record<string, string[]> = { "delivery/check": ["GET"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], orders: ["GET", "POST"] };
-  if (!(allowed[route] || (/^orders\/[a-f0-9]{32}$/.test(route) ? ["GET"] : [])).includes(request.method)) {
+  const allowed: Record<string, string[]> = { "payments/config": ["GET"], "delivery/check": ["GET"], "delivery/config": ["GET"], "delivery/places": ["GET"], "delivery/place": ["POST"], "delivery/location": ["POST"], "auth/whatsapp/start": ["POST"], "auth/whatsapp/verify": ["POST"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], orders: ["GET", "POST"] };
+  if (!(allowed[route] || (/^orders\/[a-f0-9]{32}$/.test(route) ? ["GET"] : /^orders\/[a-f0-9]{32}\/payment(?:\/(?:verify|status))?$/.test(route) ? ["POST"] : [])).includes(request.method)) {
     return NextResponse.json({ detail: "Not found" }, { status: 404 });
   }
   const headers = await shopHeaders();
@@ -18,9 +18,21 @@ async function proxy(request: Request, { params }: { params: Promise<{ path: str
     newCart = randomBytes(32).toString("base64url"); headers["X-Cart-Token"] = newCart;
   }
   try {
-    const text = request.method === "GET" ? undefined : await request.text();
+    let text = request.method === "GET" ? undefined : await request.text();
     if (text && text.length > 16384) return NextResponse.json({ detail: "Request too large" }, { status: 413 });
+    if (route === "auth/whatsapp/verify" && text) {
+      let body;
+      try { body = JSON.parse(text); } catch { return NextResponse.json({ detail: "Invalid request" }, { status: 400 }); }
+      text = JSON.stringify({ ...body, guest_token: headers["X-Cart-Token"] || "" });
+    }
     const upstream = await fetch(`${apiBase}/api/v1/${route}${new URL(request.url).search}`, { method: request.method, headers, body: text || undefined, cache: "no-store", signal: AbortSignal.timeout(20000) });
+    if (route === "auth/whatsapp/verify" && upstream.ok) {
+      const { token, user } = await upstream.json();
+      const response = NextResponse.json({ user }, { headers: { "Cache-Control": "private, no-store" } });
+      response.cookies.set(sessionCookie, token, { ...cookieOptions, maxAge: 7 * 86400 });
+      response.cookies.set(cartCookie, "", { ...cookieOptions, maxAge: 0 });
+      return response;
+    }
     const response = new NextResponse(upstream.status === 204 ? null : await upstream.text(), { status: upstream.status,
       headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
     if (newCart) response.cookies.set(cartCookie, newCart, { ...cookieOptions, maxAge: 30 * 86400 });
