@@ -24,5 +24,41 @@
     "generation_source": "imagegen, 2026-11-27",
     "usage": "Prominent historical mark in the About Us journey, pending an official master file.",
     "encoding": "Lossless WebP for web delivery; full 1254px resolution retained."
+  },
+  "dharmik-foods-logo.png": {
+    "source": "User-supplied Dharmik Gardens logo, 2026-11-27",
+    "method": "AI-assisted text edit requested by the user: GARDENS replaced with FOODS; navy background, green monogram and DHARMIK wordmark preserved.",
+    "usage": "Storefront and warehouse branding."
+  },
+  "pantry-story-scene.webp": {
+    "method": "Built-in image_gen generated pantry scenery: connected V-shaped engraving of honey, grains, oils, aloe and personal care; no flowers or text.",
+    "date": "2026-11-28",
+    "usage": "Decorative animated background, not inventory product photography.",
+    "prompt_file": "src/shared/pantry-scene-prompt.txt",
+    "preserved_backup": "design-assets/archive/pantry-story-scene-v1.webp",
+    "sha256": "22b9b4f50a62cc39db28597563dbf54a23c6d94b28e629958265456e43bbde2e",
+    "dark_mode": "CSS invert and screen blend; original pixels unchanged."
+  },
+  "market-counter-scene.webp": {
+    "method": "Built-in image_gen; original pantry image used only as a style reference, new market-counter composition and products.",
+    "date": "2026-11-28",
+    "usage": "Optional decorative background; selected through Background style. Original remains the default.",
+    "prompt_file": "src/shared/market-counter-scene-prompt.txt",
+    "encoding": "Lossless WebP; transparency and all visible pixels preserved."
+  },
+  "pollinator-garden-poster.webp": {
+    "method": "Built-in image_gen created the herb-garden engraving. Flowers are included for the explicitly requested pollination trial.",
+    "date": "2026-11-28",
+    "usage": "Optional Bee garden motion background poster and reduced-motion fallback.",
+    "prompt_file": "src/shared/bee-garden-prompt.txt"
+  },
+  "pollinator-garden-loop.mp4": {
+    "method": "Original generated botanical plate plus two code-animated illustrated bees, rendered and encoded to a real muted MP4 with browser Canvas and MediaRecorder.",
+    "source": "design-assets/bee-garden/render-loop.mjs",
+    "usage": "Opt-in background study and full-size /motion-preview player; existing backgrounds remain the default.",
+    "duration_seconds": 13.642167,
+    "target_fps": 24,
+    "dimensions": "1280x854",
+    "audio": "None"
   }
 }

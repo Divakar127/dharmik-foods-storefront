@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Icon } from "./icons";
 const storageKey = "dharmic-foods-saved-v1";
@@ -33,4 +34,4 @@ export function SaveButton({ id, name, detailed = false }: { id: number; name: s
   const { ids, ready, toggle } = useSaved(); const saved = ids.includes(id);
   return <button type="button" className={`${detailed ? "save-detail" : "save-button"}${saved ? " is-saved" : ""}`} disabled={!ready} aria-label={`${saved ? "Unsave" : "Save"} ${name}`} aria-pressed={saved} onClick={() => toggle(id)}><Icon name="heart" size={19}/>{detailed && (saved ? "Saved to your list" : "Save for later")}</button>;
 }
-export function SavedLink() { const { ids } = useSaved(); return <a href="/saved" className="saved-link" aria-label={`Wishlist, ${ids.length} saved items`} title="Wishlist"><span className="saved-link-icon"><Icon name="heart" size={22}/>{ids.length > 0 && <span className="saved-count">{ids.length}</span>}</span><span>Wishlist</span></a>; }
+export function SavedLink() { const { ids } = useSaved(); return <Link href="/saved" className="saved-link" aria-label={`Wishlist, ${ids.length} saved items`} title="Wishlist"><span className="saved-link-icon"><Icon name="heart" size={22}/>{ids.length > 0 && <span className="saved-count">{ids.length}</span>}</span><span>Wishlist</span></Link>; }

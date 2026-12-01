@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 type Theme = "light" | "dark";
-const Context = createContext<{theme: Theme; toggle: () => void}>({theme:"light",toggle:()=>{}});
+const Context = createContext<{theme: Theme; toggle: () => void; choose: (theme: Theme) => void}>({theme:"light",toggle:()=>{},choose:()=>{}});
 const key = "df_color_theme";
 function preference(): Theme {
   const cookie = document.cookie.match(/(?:^|;\s*)df_color_theme=(light|dark)(?:;|$)/)?.[1];
@@ -12,7 +12,13 @@ function apply(theme: Theme) { document.documentElement.dataset.theme = theme; d
 export function ThemeProvider({children}:{children: React.ReactNode}) {
  const [theme,setTheme] = useState<Theme>("light");
  useEffect(()=>{const sync=()=>{const next=preference();apply(next);setTheme(next);};sync();window.addEventListener("storage",sync);window.addEventListener("focus",sync);return()=>{window.removeEventListener("storage",sync);window.removeEventListener("focus",sync);};},[]);
- function toggle(){const next=theme==="light"?"dark":"light";apply(next);setTheme(next);try{localStorage.setItem(key,next);}catch{}document.cookie=`${key}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol==="https:"?"; Secure":""}`;}
- return <Context.Provider value={{theme,toggle}}>{children}</Context.Provider>;
+ function choose(next: Theme){apply(next);setTheme(next);try{localStorage.setItem(key,next);}catch{}document.cookie=`${key}=${next}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol==="https:"?"; Secure":""}`;}
+ return <Context.Provider value={{theme,toggle:()=>choose(theme==="light"?"dark":"light"),choose}}>{children}</Context.Provider>;
 }
 export function ThemeToggle(){const {theme,toggle}=useContext(Context);return <button type="button" className="theme-toggle" onClick={toggle} aria-label={`Switch to ${theme==="light"?"dark":"light"} theme`} title={`Switch to ${theme==="light"?"dark":"light"} theme`}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{theme==="light"?<path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></>}</svg><span>{theme==="light"?"Dark":"Light"}</span></button>;}
+
+
+export function ThemePreference() {
+ const {theme,toggle}=useContext(Context);
+ return <section className="account-appearance" aria-label="Appearance"><span className="theme-preference-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z"/></svg><span>Dark mode</span></span><button type="button" className="theme-preference-switch" role="switch" aria-checked={theme === "dark"} aria-label="Dark mode" onClick={toggle}><span/></button></section>;
+}

@@ -4,6 +4,8 @@ Independent Next.js customer application: catalog and search, product galleries,
 
 ## Run locally
 
+For Docker and Azure container settings, see [DOCKER.md](DOCKER.md).
+
 Requires Node.js 20.9+ and npm. Run these commands in this repository:
 
 ```powershell

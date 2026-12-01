@@ -1,0 +1,57 @@
+/* Colours follow the supplied Dharmik Foods identity. */
+:root {
+ --surface:#fffefa; --surface-inset:#f5f5ed; --text-strong:#27372c; --text-secondary:#596456;
+ --border:#dce2d5; --action-primary:#46634e; --action-hover:#354f3d;
+ --accent-text:#405e48; --accent-border:#c0cfb7; --control-ink:#3d5b45;
+ --control-border:#9aa992; --control-surface:#eef2e8; --control-active:#e3ebdb; --control-ring:#b7c9ac;
+ --success-text:#41643b; --success-surface:#edf4e7; --success-border:#cadcbb;
+ --section-edge:#d7dfce; --sugar-surface:#f0f3e8; --quiet-surface:#f8f7f0;
+ --guide-surface:#f2f3e9; --photo-surface:#f5f4ed; --tile-surface:#f4f5ed;
+ --hero-surface:#f3efe2; --newsletter-surface:#e9efdf; --editorial-surface:#f6f5ed;
+ --night:#273e30; --scroll-thumb:#a0af95;
+}
+:root[data-theme="dark"] {
+ --surface:#29382e; --surface-inset:#324336; --text-strong:#f0f3e8; --text-secondary:#c1ccba;
+ --border:#4e6250; --control-surface:#334637; --control-active:#405841;
+ --control-ink:#cadcba; --control-border:#829479; --control-ring:#6e8764;
+ --action-primary:#526f4f; --action-hover:#63815c; --accent-text:#cedfbc;
+ --section-edge:#4a604b; --success-text:#bedca3; --success-surface:#34482f;
+ --quiet-surface:#2b3b30; --guide-surface:#304032; --photo-surface:#334034;
+ --tile-surface:#304032; --hero-surface:#3b4032; --newsletter-surface:#35432d;
+ --editorial-surface:#303d30; --sugar-surface:#33432e; --night:#233528;
+}
+.brand-logo { display:block; width:180px; height:auto; object-fit:contain; border-radius:5px; }
+.site-header { background:#e9eee2; }
+:root[data-theme="dark"] .site-header { background:#334937; }
+.site-header .header-main { min-height:88px; padding-top:12px; padding-bottom:12px; }
+.header-main .brand-logo { width:174px; height:58px; }
+.site-header .delivery-trigger,.site-header .header-actions :is(.saved-link,.shop-link),.site-header .delivery-trigger>svg { color:var(--text-strong); }
+.site-header .delivery-trigger small { color:var(--text-secondary); }
+.site-header .header-actions :is(.saved-link,.shop-link):hover { color:var(--control-ink); }
+.site-header .theme-toggle { background:#ffffff12; border-color:#ffffff40; color:var(--text-strong); }
+.site-header .theme-toggle:hover { background:var(--control-active); }
+.site-header :is(.category-nav,.business-nav) { background:var(--surface); }
+.site-header .header-search { background:var(--surface); border-color:var(--border); }
+.site-header .header-search input { color:var(--text-strong); }
+.site-header .search-leading-icon { color:var(--text-secondary); }
+.site-header .header-search .search-submit { background:var(--action-primary); }
+.site-footer.company-footer { background:#2c4434; }
+.company-footer .brand-logo { width:220px; height:auto; }
+.business-home .intro-story-band,.about-business .about-story-band { background:#3e5642; }
+.heritage-dharmik-mark { width:150px!important; height:auto!important; border-radius:6px!important; background:transparent!important; }
+.heritage-dharmik-mark .brand-logo { width:150px; height:auto; }
+.about-lineage .brand-logo { width:110px; height:auto; }
+@media(max-width:640px) {
+  .site-header .header-main { padding-top:10px; padding-bottom:12px; }
+  .header-main .brand-logo { width:146px; height:49px; }
+  .site-header .header-actions { gap:10px; }
+}
+
+.site-header .theme-toggle { background:var(--surface); border-color:var(--control-ring); color:var(--control-ink); }
+.product-custom-badge.badge-navy { background:#425c45; }
+
+/* Keep the full campaign composition visible, including its small logo and headline. */
+.rotating-hero.image-only-hero { aspect-ratio:1500/536; min-height:0; }
+.rotating-hero.image-only-hero .hero-banner-link { position:absolute; inset:0; min-height:0; }
+.rotating-hero.image-only-hero :is(.hero-image-track,.hero-image-panel) { min-height:0; }
+.rotating-hero.image-only-hero .hero-image-panel img { object-fit:contain; object-position:center; }

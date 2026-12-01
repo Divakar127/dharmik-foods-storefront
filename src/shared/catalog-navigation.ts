@@ -1,0 +1,26 @@
+export type BrowseParams = Record<string, string | string[] | undefined>;
+const catalogKeys = ["q", "category", "collection", "sort", "in_stock", "min_price", "max_price", "page"];
+
+export function hasCatalogQuery(params: BrowseParams) {
+  return catalogKeys.some(key => key in params);
+}
+
+export function catalogDestination(params: BrowseParams) {
+  const query = new URLSearchParams();
+  for (const key of catalogKeys) {
+    const value = params[key];
+    if (typeof value === "string") query.set(key, value);
+    else if (value?.length) query.set(key, value[0]);
+  }
+  return `/products${query.size ? `?${query}` : ""}#catalog`;
+}
+
+// Warehouse-managed campaign links saved before the catalog moved keep working.
+export function productBrowseHref(href: string) {
+  if (href === "/shop#catalog" || href === "/#catalog") return "/products#catalog";
+  if (href.startsWith("/shop?") || href.startsWith("/?")) {
+    const url = new URL(href, "https://dharmik.invalid");
+    if (catalogKeys.some(key => url.searchParams.has(key))) return `/products${url.search}${url.hash || "#catalog"}`;
+  }
+  return href;
+}

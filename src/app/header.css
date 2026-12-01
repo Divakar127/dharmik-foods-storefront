@@ -22,3 +22,9 @@
 @media(max-width:900px) { .site-header .header-main { grid-template-columns: auto minmax(180px,1fr) auto; gap: 18px; }.header-actions .saved-link>span:last-child,.header-actions .shop-link>span:last-child { display: none; }.header-main .brand { gap: 8px; }.header-main .brand>span { font-size: 22px; }.header-main .brand-mark { width: 32px; }.header-main .brand small { font-size: 9px; }.category-nav .container { justify-content: flex-start; } }
 @media(max-width:640px) { .site-header .header-main { grid-template-columns: minmax(0,1fr) auto; gap: 16px 12px; padding-top: 17px; padding-bottom: 17px; }.header-main>.header-actions { grid-column: 2; grid-row: 1; gap: 14px; }.header-main>.search-container { grid-column: 1/-1; grid-row: 2; }.header-actions .shop-links { gap: 14px; }.header-main .brand>span { font-size: 21px; }.header-main .brand-mark { width: 29px; }.search-container .header-search { height: 52px; }.header-search input { padding: 14px 16px; }.category-nav .container { gap: 21px; }.category-nav a { min-height: 48px; }.category-nav .all-categories { padding-right: 20px; } }
 @media(max-width:360px) { .header-main .brand>span { font-size: 18px; }.header-main .brand-mark { width: 25px; }.header-main .brand { gap: 6px; }.header-main>.header-actions,.header-actions .shop-links { gap: 10px; } }
+
+/* Keep shopping controls and navigation available throughout the page. */
+.site-header { position:sticky; top:0; z-index:40; background:var(--surface); box-shadow:0 3px 12px var(--shadow); }
+html { scroll-padding-top:calc(var(--site-header-height, 164px) + 16px); }
+@media(max-width:640px) { html { scroll-padding-top:calc(var(--site-header-height, 240px) + 12px); } }
+@media print { .site-header { position:static; box-shadow:none; } html { scroll-padding-top:0; } }

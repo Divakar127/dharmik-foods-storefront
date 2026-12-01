@@ -23,3 +23,11 @@
 .image-only-hero .hero-image-panel img { object-fit: cover; object-position: center; }
 .image-only-hero .hero-banner-link:focus-visible { outline: 3px solid #fff; outline-offset: -7px; }
 @media(max-width:600px) { .rotating-hero.image-only-hero { border-radius: 12px; } }
+
+.image-only-hero .hero-carousel-arrow { position:absolute; z-index:3; top:50%; display:grid; place-items:center; width:44px; height:44px; padding:0; transform:translateY(-50%); border:1px solid var(--control-ring); border-radius:50%; background:var(--surface); color:var(--text-strong); box-shadow:0 3px 14px #0002; cursor:pointer; transition:background .18s,box-shadow .18s; }
+.image-only-hero .hero-carousel-previous { left:12px; }
+.image-only-hero .hero-carousel-next { right:12px; }
+.image-only-hero .hero-carousel-arrow:hover { background:var(--control-active); box-shadow:0 4px 18px #0003; }
+.image-only-hero .hero-carousel-arrow:focus-visible { outline:3px solid var(--control-ink); outline-offset:3px; }
+@media(max-width:600px) { .image-only-hero .hero-carousel-arrow { top:auto; bottom:3px; transform:none; }.image-only-hero .hero-carousel-previous { left:6px; }.image-only-hero .hero-carousel-next { right:6px; } }
+@media(prefers-reduced-motion:reduce) { .image-only-hero .hero-carousel-arrow { transition:none; } }

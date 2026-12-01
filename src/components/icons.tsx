@@ -23,4 +23,4 @@ const paths: Record<Name, React.ReactNode> = {
 export function Icon({ name, size = 20, style }: { name: Name; size?: number; style?: CSSProperties }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>{paths[name]}</svg>;
 }
-export function BrandMark() { return <svg className="brand-mark" width="40" height="44" viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M22 1C26 13 36 17 36 28a16 16 0 0 1-32 0C4 18 10 14 14 9c-1 8 2 10 4 10 5-2 6-10 4-18Z" fill="currentColor"/><path d="M20 25c-5 4-7 7-5 11 2 4 9 3 10-1 1-4-3-6-5-10Z" fill="white"/></svg>; }
+export function BrandMark() { return <img className="brand-logo" src="/brand/dharmik-foods-logo.png" alt="Dharmik Foods" width={2170} height={725}/>; }
