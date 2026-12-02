@@ -35,5 +35,9 @@ import "./product-rail.css";
 import "./header-location.css";
 import "./mobile.css";
 import "./mobile-search.css";
-export const metadata: Metadata = { title: "Dharmik Foods | Everyday food essentials", description: "Shop the Dharmik Foods catalog. Explore grains, nuts, pantry essentials and drinks with clear ingredients, allergens and nutrition information." };
+import "./responsive-brand.css";
+import "./departments.css";
+import "./variety-experience.css";
+import "./family-experience.css";
+export const metadata: Metadata = { title: "Dharmik Foods | Groceries, Health & Beauty", description: "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday." };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}</SignInProvider></CommerceProvider></SavedProvider></ThemeProvider><LiveChat/></body></html>; }

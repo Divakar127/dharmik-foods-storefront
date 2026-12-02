@@ -60,5 +60,11 @@
     "target_fps": 24,
     "dimensions": "1280x854",
     "audio": "None"
+  },
+  "dharmik-logo.png": {
+    "source_reference": "/brand/dharmik-foods-logo.png",
+    "method": "AI-assisted edit requested by the user: remove FOODS and vertically center DHARMIK beside the retained green mark. Original Foods master preserved.",
+    "date": "2026-12-01",
+    "usage": "Business pages use Dharmik; shopping pages retain Dharmik Foods. Responsive WebP exports at 320, 640 and 960px."
   }
 }

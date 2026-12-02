@@ -9,7 +9,7 @@ export function CatalogFilters({ children, count }: { children: ReactNode; count
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const query = matchMedia("(max-width: 960px)");
-    const resize = () => { setMobile(query.matches); setOpen(false); };
+    const resize = () => { setMobile(query.matches); if(!query.matches)setOpen(false); };
     resize(); query.addEventListener("change", resize);
     return () => query.removeEventListener("change", resize);
   }, []);

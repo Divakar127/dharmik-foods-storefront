@@ -16,3 +16,6 @@ storage/
 coverage/
 .DS_Store
 Thumbs.db
+
+# Local visual review fixtures and browser reports
+.taste-skill/

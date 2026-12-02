@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "./icons";
-import { categories } from "../shared/catalog";
+import { shoppingDepartments, shoppingHref, categoryIcon, featuredCategories } from "../shared/taxonomy";
 
 type Suggestion = { id:number; name:string; image_url:string; sku:string };
 const recentKey = "df_recent_searches";
@@ -92,7 +92,7 @@ export function MobileSearch({ query, onSearch }: { query:string; onSearch:(quer
       <div className="mobile-search-content">
         {!draft.trim() ? <>
           {recent.length>0&&<section className="mobile-search-recent" aria-label="Recent searches"><div className="mobile-search-section-title"><h3>Recent searches</h3><button type="button" onClick={()=>{setRecent([]);try{localStorage.removeItem(recentKey);}catch{}}}>Clear</button></div><ul>{recent.map(term=><li key={term}><button type="button" onClick={()=>search(term)}><Icon name="search" size={17}/><span>{term}</span><Icon name="arrow" size={16}/></button></li>)}</ul></section>}
-          <section className="mobile-search-categories" aria-label="Browse categories"><h3>Browse categories</h3><div>{categories.map((category,index)=><Link key={category} href={`/products?category=${encodeURIComponent(category)}`} onClick={event=>{event.preventDefault();dismiss(()=>router.replace(`/products?category=${encodeURIComponent(category)}`));}}><span><Icon name={(["grain","seed","jar","bottle","pot"] as const)[index]} size={22}/></span><strong>{category}</strong><Icon name="arrow" size={16}/></Link>)}</div></section>
+          <div className="mobile-search-departments">{shoppingDepartments.filter(group=>["fresh","pantry","wellness","beauty"].includes(group.id)).map(group=><Link key={group.id} href={shoppingHref(group.id)} onClick={event=>{event.preventDefault();dismiss(()=>router.replace(shoppingHref(group.id)));}}>{group.short_name}<Icon name="arrow" size={16}/></Link>)}</div><section className="mobile-search-categories" aria-label="Browse categories"><h3>Browse categories</h3><div>{featuredCategories.filter(category=>["Fruits","Vegetables","Groceries","Personal care","Beauty care","Kitchen vessels"].includes(category)).map(category=><Link key={category} href={`/products?category=${encodeURIComponent(category)}`} onClick={event=>{event.preventDefault();dismiss(()=>router.replace(`/products?category=${encodeURIComponent(category)}`));}}><span><Icon name={categoryIcon(category)} size={22}/></span><strong>{category}</strong><Icon name="arrow" size={16}/></Link>)}</div></section>
           <p className="mobile-search-help">Know the product code? Enter its SKU to find it directly.</p>
         </> : <>
           <p className="mobile-search-status" role="status" aria-live="polite">{draft.trim().length<2?"Type at least 2 characters for suggestions.":pending?"Finding products…":error||(!items.length&&resolved?`No suggestions for “${resolved}”. Try another name or SKU.`:`${items.length} matching ${items.length===1?"product":"products"}`)}</p>

@@ -1,5 +1,5 @@
 export type BrowseParams = Record<string, string | string[] | undefined>;
-const catalogKeys = ["q", "category", "collection", "sort", "in_stock", "min_price", "max_price", "page"];
+const catalogKeys = ["q", "family", "brand", "origin", "preparation", "taste_notes", "best_for", "aisle", "department", "category", "collection", "sort", "in_stock", "min_price", "max_price", "page"];
 
 export function hasCatalogQuery(params: BrowseParams) {
   return catalogKeys.some(key => key in params);

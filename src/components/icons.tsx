@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react";
-type Name = "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus";
+type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw";
+export type IconName = Name;
 const paths: Record<Name, React.ReactNode> = {
+  "chevron-down": <path d="m6 9 6 6 6-6"/>,
+  fruit: <><path d="M12 8c-7-5-13 5-7 12 2 3 5 1 7 1s5 2 7-1c6-7 0-17-7-12Z"/><path d="M12 8c0-4 2-6 5-6 0 3-2 5-5 5M12 8 9 4"/></>,
+  vegetable: <><path d="m14 7 3 3c2 2 1 4-1 5L3 22 9 9c1-2 3-4 5-2ZM12 3l2 4m7-2-4 5m5-1-5 1M8 13l3 2m0-7 3 3M6 17l2 1"/></>,
+  paw: <><ellipse cx="7" cy="6" rx="2" ry="3"/><ellipse cx="17" cy="6" rx="2" ry="3"/><ellipse cx="3" cy="12" rx="2" ry="2.5"/><ellipse cx="21" cy="12" rx="2" ry="2.5"/><path d="M12 12c-3 0-7 5-6 8 1 3 4 0 6 0s5 3 6 0c1-3-3-8-6-8Z"/></>,
   location: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
   grid: <><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></>,
   pot: <><path d="M5 9h14l-1 9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3L5 9ZM3 9h18M8 5h8M12 3v2M2 12h3m14 0h3"/></>,
@@ -23,4 +28,7 @@ const paths: Record<Name, React.ReactNode> = {
 export function Icon({ name, size = 20, style }: { name: Name; size?: number; style?: CSSProperties }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>{paths[name]}</svg>;
 }
-export function BrandMark() { return <img className="brand-logo" src="/brand/dharmik-foods-logo.png" alt="Dharmik Foods" width={2170} height={725}/>; }
+export function BrandMark({ variant="foods", sizes="(max-width:360px) 122px, (max-width:640px) 136px, (max-width:1024px) 154px, 174px" }: { variant?:"main"|"foods"; sizes?:string }) {
+  const name=variant==="main"?"dharmik-logo":"dharmik-foods-logo";
+  return <img className="brand-logo" data-brand-variant={variant} src={`/brand/${name}-640.webp`} srcSet={[320,640,960].map(width=>`/brand/${name}-${width}.webp ${width}w`).join(", ")} sizes={sizes} alt={variant==="main"?"Dharmik":"Dharmik Foods"} width={2170} height={725}/>;
+}

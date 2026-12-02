@@ -1,12 +1,50 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
-import { categories } from "../shared/catalog";
+import { departmentMenus, allDepartmentColumns } from "../shared/department-menu";
 import { Icon } from "./icons";
+
 export function CategoryNav(){
- const path=usePathname(),[category,setCategory]=useState("");
- useEffect(()=>{setCategory(new URLSearchParams(window.location.search).get("category")||"");},[path]);
- const health=path==='/sugar-smart';
- return <nav className="category-nav refreshed-category-nav" aria-label="Shop navigation"><div className="container"><Link href="/products" className={`all-categories${!health&&!category&&path==='/products'?' current':''}`} aria-current={!health&&!category&&path==='/products'?'page':undefined}><Icon name="grid" size={18}/>All products</Link>{categories.map((c,i)=><Link href={`/products?category=${encodeURIComponent(c)}#catalog`} key={c} className={category===c?'current':undefined} aria-current={category===c?'page':undefined}><Icon name={(['grain','seed','jar','bottle','pot'] as const)[i]} size={18}/>{c}</Link>)}<Link href="/sugar-smart" className={`nav-collections${health?' current':''}`} aria-current={health?'page':undefined}><Icon name="shield" size={18}/>Diabetes-Friendly Picks</Link></div></nav>;
+  const [open,setOpen]=useState<string|null>(null), [panelLeft,setPanelLeft]=useState(0);
+  const path=usePathname(), root=useRef<HTMLElement>(null), lastTrigger=useRef<HTMLButtonElement|null>(null), id=useId();
+  useEffect(()=>{setOpen(null);},[path]);
+  useEffect(()=>{
+    if(!open)return;
+    const outside=(event:PointerEvent)=>{if(!root.current?.contains(event.target as Node))setOpen(null);};
+    const escape=(event:KeyboardEvent)=>{if(event.key==="Escape"){setOpen(null);lastTrigger.current?.focus();}};
+    const resize=()=>setOpen(null);
+    window.addEventListener("resize",resize);
+    document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);
+    return ()=>{window.removeEventListener("resize",resize);document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape);};
+  },[open]);
+  const columns=open==="all"?allDepartmentColumns:departmentMenus.find(section=>section.id===open)?.columns || [];
+  const label=open==="all"?"All departments":departmentMenus.find(section=>section.id===open)?.label || "";
+  function toggle(value:string,button:HTMLButtonElement){
+    lastTrigger.current=button;
+    const host=button.closest(".department-nav-inner")!.getBoundingClientRect(), trigger=button.getBoundingClientRect();
+    const count=value==="all"?allDepartmentColumns.length:departmentMenus.find(menu=>menu.id===value)!.columns.length;
+    const width=count<=3?Math.min(host.width,count*260+56):host.width;
+    setPanelLeft(Math.max(0,Math.min(host.width-width,trigger.left-host.left+trigger.width/2-width/2)));
+    setOpen(current=>current===value?null:value);
+  }
+  return <nav ref={root} className="department-navigation" aria-label="Shop departments" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(null);}}>
+    <div className="container department-nav-inner"><div className="department-nav-triggers">
+      <button type="button" className="department-all-trigger" aria-expanded={open==="all"} aria-controls={`${id}-panel`} onClick={event=>toggle("all",event.currentTarget)}><Icon name="grid" size={17}/>All departments<Icon name="chevron-down" size={16}/></button>
+      {departmentMenus.map(section=><button type="button" key={section.id} aria-expanded={open===section.id} aria-controls={`${id}-panel`} onClick={event=>toggle(section.id,event.currentTarget)}>{section.label}<Icon name="chevron-down" size={16}/></button>)}
+    </div>
+    {open&&<DepartmentMenuPanel label={label} columns={columns} panelId={`${id}-panel`} overview={open==="all"} left={panelLeft} onDismiss={()=>setOpen(null)} onClose={()=>{setOpen(null);lastTrigger.current?.focus();}}/>}
+    </div>
+  </nav>;
+}
+
+
+type MenuColumn = {title:string;href?:string;links:{label:string;href:string}[]};
+export function DepartmentMenuPanel({label,columns,panelId,overview=false,left=0,onDismiss,onClose}:{label:string;columns:MenuColumn[];panelId:string;overview?:boolean;left?:number;onDismiss?:()=>void;onClose?:()=>void}) {
+  const style={"--menu-width":columns.length<=3?`${columns.length*260+56}px`:"100%",left,right:"auto"} as CSSProperties;
+  return <div id={panelId} className={`department-mega-panel${columns.length>=7?" department-menu-many":""}${overview?" department-menu-overview":""}`} style={style} role="region" aria-labelledby={`${panelId}-title`}>
+    <h2 id={`${panelId}-title`} className="sr-only">{label}</h2>
+    <div className="department-mega-grid">{columns.map(column=><section key={column.title}><h3>{column.href?<Link href={column.href} onClick={onDismiss}>{column.title}</Link>:column.title}</h3><ul>{column.links.map(link=><li key={link.href}><Link href={link.href} onClick={onDismiss}>{link.label}</Link></li>)}</ul></section>)}</div>
+    <div className="department-mega-bottom"><Link href="/families" onClick={onDismiss}>Explore product families<Icon name="arrow" size={14}/></Link><Link href="/products" onClick={onDismiss}>All products<Icon name="arrow" size={14}/></Link><button type="button" aria-label="Close department menu" onClick={onClose}><Icon name="close" size={18}/></button></div>
+  </div>;
 }

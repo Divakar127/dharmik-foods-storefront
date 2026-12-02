@@ -25,3 +25,15 @@ export async function getHomepage(): Promise<import("../shared/experience").Home
  if (!response.ok) throw new Error("Unable to load homepage preferences");
  return response.json();
 }
+
+export async function getFamilies():Promise<{items:import("../shared/families").ProductFamily[]}> {
+  const response=await fetch(`${base}/api/v1/families`,{cache:"no-store",signal:AbortSignal.timeout(5000)});
+  if(!response.ok)throw new Error("Unable to load product families");
+  return response.json();
+}
+export async function getFamily(slug:string):Promise<import("../shared/families").ProductFamily|null>{
+  const response=await fetch(`${base}/api/v1/families/${encodeURIComponent(slug)}`,{cache:"no-store",signal:AbortSignal.timeout(5000)});
+  if(response.status===404)return null;
+  if(!response.ok)throw new Error("Unable to load this range");
+  return response.json();
+}

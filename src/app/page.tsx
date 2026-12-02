@@ -1,3 +1,4 @@
+import { VarietySpotlight } from "../components/variety-spotlight";
 import { ProductRail } from "../components/product-rail";
 import { getProducts } from "../lib/api";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { DeliveryPicker } from "../components/delivery-picker";
 import { LegacyHomeLink } from "../components/legacy-home-link";
 import { Icon } from "../components/icons";
 import { pantryValues, homeFaqs, storySources } from "../shared/business-story";
-import { categories } from "../shared/catalog";
+import { DepartmentBrowser } from "../components/department-browser";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
@@ -16,7 +17,6 @@ import "@fontsource/poppins/latin-700.css";
 import "./business-home.css";
 export const dynamic = "force-dynamic";
 type Params = Record<string, string | string[] | undefined>;
-const images = ["/food/photos/ragi.webp","/food/photos/almonds.webp","/food/photos/coconut.webp","/food/photos/tea.webp","/campaigns/pottery.webp"];
 export default async function Home({ searchParams }: { searchParams: Promise<Params> }) {
  const params=await searchParams;
  if(hasCatalogQuery(params)) redirect(catalogDestination(params));
@@ -32,7 +32,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
    <div className="intro-story-copy"><p className="eyebrow">THE PEOPLE BEHIND OUR PANTRY{founded?` · EST. ${founded}`:""}</p><h2 id="story-title">A familiar name.<br/>A lifetime of experience.</h2><p>{history}</p><p>Kannan is a chapter of our founder’s past. Dharmik Foods is his next: bringing decades of grocery experience to the ingredients and kitchen traditions we cherish.</p><div className="intro-milestone"><strong>1985</strong><span>The beginning of our founder’s retail journey</span></div><Link className="text-link" href="/about">Read our full story <span aria-hidden="true">→</span></Link></div>
    <div className="intro-story-photo"><img src="/brand/owner-thanushgaran.jpg" width="1155" height="727" alt="T. Thanushgaran, owner of Dharmik Foods, seated at his desk" fetchPriority="high"/></div>
   </div></section>
-  <section id="range" className="intro-range container" aria-labelledby="range-title"><div className="intro-section-head"><p className="eyebrow">THE PANTRY RANGE</p><h2 id="range-title">Explore our range.</h2><p>Find your everyday favourites, from traditional grains to clay cookware.</p></div><div className="intro-category-grid">{categories.map((category,i)=><Link className="intro-category" key={category} href={`/products?category=${encodeURIComponent(category)}#catalog`}><div><img src={images[i]} alt="" loading="lazy"/></div><h3>{category}<span aria-hidden="true">↗</span></h3></Link>)}</div><div className="intro-range-action"><Link className="button" href="/products">View the full pantry <Icon name="arrow" size={16}/></Link></div><div id="delivery" className="intro-delivery"><div><p className="eyebrow">DELIVERY</p><h3>Your pantry, a little closer.</h3><p>Choose your location to check delivery before you shop.</p></div><DeliveryPicker/></div></section>
+  <VarietySpotlight contained/>
+  <section id="range" className="intro-range container" aria-labelledby="range-title"><div className="intro-section-head"><p className="eyebrow">OUR DEPARTMENTS</p><h2 id="range-title">Explore our range.</h2><p>Fresh produce, food, personal care, beauty and home essentials.</p></div><DepartmentBrowser compact/><div className="intro-range-action"><Link className="button" href="/shop#categories">Explore all departments <Icon name="arrow" size={16}/></Link></div><div id="delivery" className="intro-delivery"><div><p className="eyebrow">DELIVERY</p><h3>Your pantry, a little closer.</h3><p>Choose your location to check delivery before you shop.</p></div><DeliveryPicker/></div></section>
  {featured && <div className="container home-product-rail"><ProductRail products={featured.items}/></div>}
  <section id="our-values" className="intro-values"><div className="container"><div className="intro-section-head"><p className="eyebrow">WHAT MATTERS TO US</p><h2>Good choices begin with the everyday.</h2><p>The ingredients we choose, the information we share and the traditions we keep in our kitchens.</p></div><div className="intro-values-grid">{pantryValues.map(value=><article key={value.title}><span className="intro-value-icon"><Icon name={value.icon} size={28}/></span><h3>{value.title}</h3><p>{value.text}</p></article>)}</div><Link className="text-link" href="/about#purpose">Get to know Dharmik Foods <Icon name="arrow" size={16}/></Link></div></section>
  <section className="intro-editorial container" aria-labelledby="editorial-title"><div className="intro-section-head"><p className="eyebrow">FROM THE RETAIL ARCHIVES</p><h2 id="editorial-title">The experience behind our story.</h2><p>Published conversations with our founder, from his years building Shri Kannan.</p></div><div className="intro-editorial-grid"><a href={storySources.profile} target="_blank" rel="noopener noreferrer"><img src="/brand/owner-thanushgaran.jpg" alt="T. Thanushgaran in his office during his Shri Kannan retail years" loading="lazy"/><div><p className="eyebrow">PROGRESSIVE GROCER · DECEMBER 2018</p><h3>A business built around its customers</h3><span>Read the profile <Icon name="arrow" size={16}/></span></div></a><a href={storySources.interview} target="_blank" rel="noopener noreferrer"><img src="/brand/retail-aisle.jpg" alt="Archival photograph of the aisles inside Shri Kannan Departmental Store" loading="lazy"/><div><p className="eyebrow">RETAIL4GROWTH · MAY 2019</p><h3>Serving the changing everyday household</h3><span>Read the interview <Icon name="arrow" size={16}/></span></div></a></div></section>
