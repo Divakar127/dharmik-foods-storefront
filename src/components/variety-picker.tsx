@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { imageFor, money, type Product } from "../shared/catalog";
 import { Icon } from "./icons";
+import { perKg } from "../shared/variety";
 
 export function VarietyPicker({options,selectedId,name,onSelect,detailed=false,packs=false}:{options:Product[];selectedId:number;name:string;onSelect:(id:number)=>void;detailed?:boolean;packs?:boolean}) {
   const [open,setOpen]=useState(false),[query,setQuery]=useState("");
@@ -30,4 +31,16 @@ export function DetailVarieties({product}:{product:Product}){
   if(options.length<2)return null;
   const selected=options.find(option=>option.id===product.id)||product;
   return <div className="detail-family-choice"><div><span className="eyebrow">{product.family_slug?"CHOOSE YOUR PACK":"MORE CHOICE, ONE PRODUCT FAMILY"}</span><h2>{options.length} {product.family_slug?"pack sizes":"options"} to explore</h2><p>Selected: <strong>{selected.variant_label||selected.pack_size}</strong></p></div><VarietyPicker name={product.name} options={options} selectedId={product.id} onSelect={id=>{if(id!==product.id)router.push(`/products/${id}`,{scroll:false});}} detailed packs={!!product.family_slug}/></div>;
+}
+
+/** Pack sizes of one variety as tappable cards with price per kg; long lists fall back to the searchable dialog. */
+export function PackCards({product}:{product:Product}){
+  const router=useRouter(),packs=product.variants||[];
+  if(packs.length<2)return null;
+  if(packs.length>6)return <DetailVarieties product={product}/>;
+  const rates=packs.map(pack=>perKg(pack));
+  const known=rates.filter((rate):rate is NonNullable<typeof rate>=>!!rate);
+  const best=known.length===packs.length&&new Set(known.map(rate=>rate.unit)).size===1?Math.min(...known.map(rate=>rate.value)):null;
+  const bestCount=best===null?0:known.filter(rate=>Math.abs(rate.value-best)<0.005).length;
+  return <fieldset className="pack-cards"><legend>Choose your pack</legend><div>{packs.map((pack,index)=>{const rate=rates[index],isBest=best!==null&&bestCount===1&&rate&&Math.abs(rate.value-best)<0.005;return <button type="button" key={pack.id} aria-pressed={pack.id===product.id} className={pack.available?undefined:"is-sold-out"} onClick={()=>{if(pack.id!==product.id)router.push(`/products/${pack.id}`,{scroll:false});}}>{isBest&&<span className="pack-best">Best value</span>}<strong>{pack.pack_size}</strong><span>{money(pack.price)}</span><small>{pack.available?(rate?`${money(String(rate.value))} per ${rate.unit}`:"In stock"):"Sold out"}</small></button>;})}</div></fieldset>;
 }
