@@ -1,0 +1,33 @@
+/* Shop tab (/menu). Phone-first; on wider screens it simply centres in the content column. */
+.shop-menu { max-width:720px; margin:0 auto; padding-bottom:32px; color:var(--text-strong); }
+.shop-menu-head { display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:6px; }
+.shop-menu-head h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+.shop-menu-all { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:600; font-size:14px; color:var(--accent-text); text-decoration:none; }
+.shop-menu-section-head { display:flex; align-items:baseline; justify-content:space-between; }
+.shop-menu-section-head h2 { margin:0; font-size:17px; }
+.shop-menu-section-head a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:600; color:var(--accent-text); text-decoration:none; }
+.shop-menu-ranges { padding:8px 0 16px; border-bottom:1px solid var(--border); }
+.shop-menu-range-list { display:flex; gap:4px; margin:0; padding:2px 12px 4px; list-style:none; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; }
+.shop-menu-range-list::-webkit-scrollbar { display:none; }
+.shop-menu-range-list li { flex:none; scroll-snap-align:start; }
+.shop-menu-range-list a { display:flex; flex-direction:column; align-items:center; gap:4px; width:84px; padding:4px 2px; text-align:center; text-decoration:none; color:var(--text-strong); border-radius:14px; }
+.shop-menu-range-list img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--border); background:var(--surface-inset); }
+.shop-menu-range-list span { font-size:12px; font-weight:600; line-height:1.2; }
+.shop-menu-range-list small { font-size:11px; color:var(--text-secondary); }
+.shop-menu-label { margin:22px 0 8px; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); }
+.shop-menu-department { border:1px solid var(--border); border-radius:16px; background:var(--surface); margin-bottom:8px; overflow:hidden; }
+.shop-menu-department summary { display:flex; align-items:center; gap:12px; min-height:58px; padding:0 14px; font-size:16px; font-weight:600; cursor:pointer; list-style:none; }
+.shop-menu-department summary::-webkit-details-marker { display:none; }
+.shop-menu-department summary>span:nth-child(2) { flex:1; }
+.shop-menu-department summary>svg { color:var(--text-secondary); transition:transform .2s ease; }
+.shop-menu-department[open] summary>svg { transform:rotate(180deg); }
+.shop-menu-initial { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--surface-inset); color:var(--accent-text); font-weight:700; font-size:14px; }
+.shop-menu-department ul,.shop-menu-more ul { margin:0; padding:0; list-style:none; }
+.shop-menu-department li a,.shop-menu-more li a { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 16px 0 60px; border-top:1px solid var(--border); font-size:15px; color:var(--text-strong); text-decoration:none; }
+.shop-menu-department li a:hover,.shop-menu-more li a:hover { background:var(--surface-inset); }
+.shop-menu-department li a svg,.shop-menu-more li a svg { color:var(--text-secondary); flex:none; }
+.shop-menu-strong { font-weight:600; }
+.shop-menu-more ul { border:1px solid var(--border); border-radius:16px; background:var(--surface); overflow:hidden; }
+.shop-menu-more li:first-child a { border-top:0; }
+.shop-menu-more li a { padding-left:16px; }
+@media(min-width:641px) { .shop-menu-range-list { flex-wrap:wrap; padding:2px 24px 4px; } }

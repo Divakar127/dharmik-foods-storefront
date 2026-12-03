@@ -5,6 +5,9 @@ import Link from "next/link";
 import { catalogSearchEvent, catalogQueryEvent } from "../shared/catalog-search";
 import { Icon } from "./icons";
 import { MobileSearch } from "./mobile-search";
+import type { ProductFamily } from "../shared/families";
+import { rangeMatches } from "../shared/family-search";
+import { swatchFor } from "../shared/variety";
 
 type Suggestion = { id: number; name: string; image_url: string; sku: string };
 export function SearchBox({ initial = "" }: { initial?: string }) {
@@ -14,6 +17,16 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
   const [pending, setPending] = useState(false), [query, setQuery] = useState(initial), [items, setItems] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false), [active, setActive] = useState(-1), [queried, setQueried] = useState(false), [error, setError] = useState("");
   const links = useRef<(HTMLAnchorElement | null)[]>([]), sequence = useRef(0);
+  // Ranges are matched in the browser, as on the phone search, so they show while typing.
+  const [families, setFamilies] = useState<ProductFamily[]>([]), familiesRequested = useRef(false);
+  useEffect(() => {
+    if (!open || familiesRequested.current) return;
+    familiesRequested.current = true;
+    fetch("/api/families").then(response => response.ok ? response.json() : { items: [] }).then(data => setFamilies(Array.isArray(data.items) ? data.items : [])).catch(() => { familiesRequested.current = false; });
+  }, [open]);
+  const term = query.trim();
+  const ranges = term.length >= 2 && families.length ? rangeMatches(families, term).slice(0, 2) : [];
+  const options = [...ranges.map(({ family, varieties }) => ({ key:`range-${family.slug}`, href:`/families/${family.slug}${varieties.length ? "#varieties" : ""}` })), ...items.slice(0, 5).map(product => ({ key:`product-${product.id}`, href:`/products/${product.id}` }))];
   useEffect(() => { setQuery(initial); }, [initial]);
   useEffect(() => {
     const sync = (event: Event) => { if (typeof (event as CustomEvent).detail === "string") setQuery((event as CustomEvent<string>).detail); };
@@ -50,18 +63,24 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
     <MobileSearch query={query} onSearch={value=>{setQuery(value);setOpen(false);if(window.location.pathname==="/products")window.dispatchEvent(new CustomEvent(catalogSearchEvent,{detail:{query:value,immediate:true}}));else router.push(`/products${value?`?${new URLSearchParams({q:value})}`:""}#catalog`);}}/>
     <form className="header-search" action="/products#catalog" method="get" role="search" onSubmit={submit}>
       <label className="sr-only" htmlFor="site-search">Search products by name, ingredient or SKU</label><span className="search-leading-icon"><Icon name="search" size={21}/></span>
-      <input id="site-search" name="q" type="search" placeholder="Search products, ingredients or SKU" value={query} autoComplete="off" maxLength={120} role="combobox" aria-autocomplete="list" aria-expanded={open && items.length > 0} aria-controls={open && items.length > 0 ? "search-suggestions" : undefined} aria-activedescendant={open && active >= 0 && items[active] ? `suggestion-${active}` : undefined} onFocus={() => setOpen(true)} onChange={event => change(event.target.value)} onKeyDown={event => {
+      <input id="site-search" name="q" type="search" placeholder="Search products, ingredients or SKU" value={query} autoComplete="off" maxLength={120} role="combobox" aria-autocomplete="list" aria-expanded={open && options.length > 0} aria-controls={open && options.length > 0 ? "search-suggestions" : undefined} aria-activedescendant={open && active >= 0 && options[active] ? `suggestion-${active}` : undefined} onFocus={() => setOpen(true)} onChange={event => change(event.target.value)} onKeyDown={event => {
         if (event.key === "Escape") { setOpen(false); setActive(-1); }
-        if (event.key === "ArrowDown" && items.length) { event.preventDefault(); setOpen(true); setActive(index => (index + 1) % items.length); }
-        if (event.key === "ArrowUp" && items.length) { event.preventDefault(); setOpen(true); setActive(index => (index - 1 + items.length) % items.length); }
-        if (event.key === "Enter" && open && active >= 0 && items[active]) { event.preventDefault(); links.current[active]?.click(); setOpen(false); }
+        if (event.key === "ArrowDown" && options.length) { event.preventDefault(); setOpen(true); setActive(index => (index + 1) % options.length); }
+        if (event.key === "ArrowUp" && options.length) { event.preventDefault(); setOpen(true); setActive(index => (index - 1 + options.length) % options.length); }
+        if (event.key === "Enter" && open && active >= 0 && options[active]) { event.preventDefault(); links.current[active]?.click(); setOpen(false); }
       }}/>
       {query && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { change(""); document.getElementById("site-search")?.focus(); }}><Icon name="close" size={17}/></button>}
       <button type="submit" className="search-submit" aria-label="Search catalog"><span>Search</span><Icon name="arrow" size={18}/></button>
     </form>
-    {open && pending && <div className="search-suggestions search-progress" role="status">Finding products…</div>}
-    {open && !pending && error && <div className="search-suggestions search-progress" role="status">{error} Press Search to view results.</div>}
-    {open && !pending && items.length > 0 && <ul className="search-suggestions" id="search-suggestions" role="listbox" aria-label="Suggested products">{items.map((product,index) => <li key={product.id} role="presentation"><Link ref={element => { links.current[index] = element; }} id={`suggestion-${index}`} role="option" aria-selected={active === index} href={`/products/${product.id}`} onClick={() => setOpen(false)}><img src={product.image_url || "/food/placeholder.svg"} alt=""/><span>{product.name}<small>{product.sku}</small></span><span aria-hidden="true"><Icon name="arrow" size={16}/></span></Link></li>)}</ul>}
-    {open && !pending && !error && queried && items.length === 0 && <div className="search-suggestions search-no-results"><p>No matching products. Check the product name or SKU.</p><Link href="/products">Browse all products →</Link></div>}
+    {open && term.length >= 2 && (ranges.length > 0 || pending || error || items.length > 0 || queried) && <div className="search-suggestions search-panel" id="search-suggestions" role="listbox" aria-label="Search suggestions">
+      {ranges.length > 0 && <div role="group" aria-labelledby="search-ranges-title"><p className="search-group-title" id="search-ranges-title">Ranges</p>{ranges.map(({ family, varieties }, index) => <Link key={family.slug} ref={element => { links.current[index] = element; }} id={`suggestion-${index}`} role="option" aria-selected={active === index} className="search-range-option" href={options[index].href} onClick={() => setOpen(false)}><img src={family.image_url || "/food/placeholder.svg"} alt=""/><span><strong>{family.name}</strong><small>{varieties.length ? `${varieties.slice(0, 3).map(variety => variety.name).join(", ")}${varieties.length > 3 ? ` +${varieties.length - 3}` : ""}` : `${family.variety_count} varieties to compare`}</small></span><span className="search-range-dots" aria-hidden="true">{(varieties.length ? varieties : family.varieties || []).slice(0, 5).map(variety => <i key={variety.name} style={{ background:swatchFor({ swatch:variety.swatch, variety_name:variety.name, name:variety.name }) }}/>)}</span><span className="search-range-cta">View range <Icon name="arrow" size={15}/></span></Link>)}</div>}
+      {(items.length > 0 || pending || error || queried) && <div role="group" aria-labelledby="search-products-title"><p className="search-group-title" id="search-products-title">Products</p>
+        {pending ? <p className="search-progress" role="status">Finding products…</p>
+        : error ? <p className="search-progress" role="status">{error} Press Search to view results.</p>
+        : items.length > 0 ? items.slice(0, 5).map((product, index) => { const at = ranges.length + index; return <Link key={product.id} ref={element => { links.current[at] = element; }} id={`suggestion-${at}`} role="option" aria-selected={active === at} href={`/products/${product.id}`} onClick={() => setOpen(false)}><img src={product.image_url || "/food/placeholder.svg"} alt=""/><span>{product.name}<small>{product.sku}</small></span><span aria-hidden="true"><Icon name="arrow" size={16}/></span></Link>; })
+        : <div className="search-no-results"><p>No matching products. Check the product name or SKU.</p><Link href="/products">Browse all products →</Link></div>}
+      </div>}
+      {term && <button type="button" className="search-see-all" onMouseDown={event => event.preventDefault()} onClick={event => submit(event as unknown as FormEvent)}>See all results for “{term}” <Icon name="arrow" size={15}/></button>}
+    </div>}
   </div>;
 }

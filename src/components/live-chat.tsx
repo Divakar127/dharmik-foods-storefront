@@ -5,7 +5,8 @@ export function LiveChat() {
     (function(w,d,s){
       w.BquileChat = w.BquileChat || {
         key: "wc_qnZ2DN6KYPhM78KywyTHlA",
-        api: "https://bquile-api-new-dchubvfjhxdwatgr.southeastasia-01.azurewebsites.net"
+        api: "https://bquile-api-new-dchubvfjhxdwatgr.southeastasia-01.azurewebsites.net",
+        type: "ecommerce"
       };
       if (d.querySelector('script[data-bquile-chat-widget]')) return;
       var j = d.createElement(s);

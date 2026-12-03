@@ -1,6 +1,6 @@
 import { VarietySpotlight } from "../components/variety-spotlight";
 import { ProductRail } from "../components/product-rail";
-import { getProducts } from "../lib/api";
+import { getFamilies, getProducts } from "../lib/api";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { catalogDestination, hasCatalogQuery } from "../shared/catalog-navigation";
@@ -20,7 +20,7 @@ type Params = Record<string, string | string[] | undefined>;
 export default async function Home({ searchParams }: { searchParams: Promise<Params> }) {
  const params=await searchParams;
  if(hasCatalogQuery(params)) redirect(catalogDestination(params));
- const featured = await getProducts(new URLSearchParams({page_size:"12"})).catch(() => null);
+ const [featured,families] = await Promise.all([getProducts(new URLSearchParams({page_size:"12"})).catch(() => null),getFamilies().then(result=>result.items).catch(()=>[])]);
  const year=process.env.BUSINESS_FOUNDED_YEAR||"";
  const founded=/^\d{4}$/.test(year)&&Number(year)>=1800&&Number(year)<=new Date().getFullYear()?year:"";
  const history=process.env.BUSINESS_HISTORY||"Dharmik Foods carries forward T. Thanushgaran’s experience building Shri Kannan Departmental Store. His retail journey began with Sangeetha Shopping Center in Erode in 1985, followed by Shri Kannan Departmental Store in 1999.";
@@ -28,6 +28,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
   <section className="intro-opening" aria-labelledby="intro-title">
    <div className="container intro-copy" data-enter><p className="eyebrow">FROM A LIFETIME IN GROCERIES. FOR THE KITCHENS WE CALL HOME.</p><h1 id="intro-title">The foods we grew up with.<br/>The traditions we carry home.</h1><p>Traditional grains, familiar ingredients and the comfort of home cooking.<br className="intro-desktop-break"/> From the founder of Shri Kannan Departmental Store, a new chapter with Dharmik Foods.</p><div className="intro-actions"><Link className="button" href="/shop">Shop our range <span aria-hidden="true">→</span></Link><a className="intro-story-link" href="#our-story">Discover our story <span aria-hidden="true">↓</span></a></div></div>
   </section>
+  {families.length>0&&<nav className="mobile-ranges container" aria-labelledby="mobile-ranges-title"><h2 id="mobile-ranges-title">Shop by range</h2><ul>{families.slice(0,7).map(family=><li key={family.slug}><Link href={`/families/${family.slug}`}><img src={family.image_url||"/food/placeholder.svg"} alt="" loading="lazy"/><span>{family.name}</span></Link></li>)}<li><Link href="/menu"><span className="mobile-ranges-more" aria-hidden="true"><Icon name="grid" size={24}/></span><span>All departments</span></Link></li></ul></nav>}
   <section id="our-story" className="intro-story-band"><div className="intro-story container" aria-labelledby="story-title">
    <div className="intro-story-copy"><p className="eyebrow">THE PEOPLE BEHIND OUR PANTRY{founded?` · EST. ${founded}`:""}</p><h2 id="story-title">A familiar name.<br/>A lifetime of experience.</h2><p>{history}</p><p>Kannan is a chapter of our founder’s past. Dharmik Foods is his next: bringing decades of grocery experience to the ingredients and kitchen traditions we cherish.</p><div className="intro-milestone"><strong>1985</strong><span>The beginning of our founder’s retail journey</span></div><Link className="text-link" href="/about">Read our full story <span aria-hidden="true">→</span></Link></div>
    <div className="intro-story-photo"><img src="/brand/owner-thanushgaran.jpg" width="1155" height="727" alt="T. Thanushgaran, owner of Dharmik Foods, seated at his desk" fetchPriority="high"/></div>

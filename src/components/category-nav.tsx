@@ -34,6 +34,7 @@ export function CategoryNav(){
     <div className="container department-nav-inner"><div className="department-nav-triggers">
       <button type="button" className="department-all-trigger" aria-expanded={open==="all"} aria-controls={`${id}-panel`} onClick={event=>toggle("all",event.currentTarget)}><Icon name="grid" size={17}/>All departments<Icon name="chevron-down" size={16}/></button>
       {departmentMenus.map(section=><button type="button" key={section.id} aria-expanded={open===section.id} aria-controls={`${id}-panel`} onClick={event=>toggle(section.id,event.currentTarget)}>{section.label}<Icon name="chevron-down" size={16}/></button>)}
+      <Link className="department-varieties-link" href="/families" aria-current={path.startsWith("/families")?"page":undefined}><Icon name="varieties" size={17}/>Varieties</Link>
     </div>
     {open&&<DepartmentMenuPanel label={label} columns={columns} panelId={`${id}-panel`} overview={open==="all"} left={panelLeft} onDismiss={()=>setOpen(null)} onClose={()=>{setOpen(null);lastTrigger.current?.focus();}}/>}
     </div>

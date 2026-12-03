@@ -1,6 +1,6 @@
 /* Location picker: a compact desktop dialog and a reachable mobile sheet. */
 .delivery-dialog {
-  width:min(500px,calc(100% - 40px)); max-width:none; max-height:calc(100dvh / var(--site-zoom, 1) - 48px);
+  width:min(500px,calc(100% - 40px)); max-width:none; max-height:calc(100dvh - 48px);
   margin:auto; padding:0; border:1px solid var(--border); border-radius:22px;
   background:var(--surface); color:var(--text-strong); box-shadow:0 24px 90px #071c2933;
   overflow:hidden; font-family:inherit;
@@ -69,7 +69,7 @@ body:has(.delivery-dialog[open]) { overflow:hidden; }
 @keyframes delivery-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes delivery-spin { to { transform:rotate(360deg); } }
 @media(max-width:600px) {
-  .delivery-dialog { width:100%; max-height:calc(100dvh / var(--site-zoom, 1) - 20px); margin:auto 0 0; border-radius:24px 24px 0 0; border-bottom:0; }
+  .delivery-dialog { width:100%; max-height:calc(100dvh - 20px); margin:auto 0 0; border-radius:24px 24px 0 0; border-bottom:0; }
   .delivery-dialog .delivery-dialog-head { padding:24px 20px 0; }
   .delivery-dialog h2 { font-size:22px; }
   .delivery-symbol { display:none; }

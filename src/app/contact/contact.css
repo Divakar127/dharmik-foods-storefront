@@ -10,10 +10,10 @@
 .contact-help-intro h2 { margin:0 0 12px; font-size:25px; line-height:1.25; letter-spacing:-.03em; }
 .contact-help-intro p { max-width:300px; margin:0; color:var(--text-secondary); font-size:13px; line-height:1.8; }
 .contact-quick-topics { display:grid; gap:10px; margin:26px 0; }
-.contact-quick-topics>button { display:flex; align-items:center; gap:12px; width:100%; min-height:76px; padding:14px; border:1px solid var(--border); border-radius:12px; text-align:left; color:var(--control-ink); background:var(--surface); font:inherit; cursor:pointer; }
-.contact-quick-topics>button:hover { background:var(--control-surface); border-color:var(--control-ring); }
-.contact-quick-topics>button>svg { flex-shrink:0; }
-.contact-quick-topics>button>svg:last-child { margin-left:auto; }
+.contact-quick-topics>:is(button,a) { display:flex; align-items:center; gap:12px; width:100%; min-height:76px; padding:14px; border:1px solid var(--border); border-radius:12px; text-align:left; color:var(--control-ink); background:var(--surface); font:inherit; cursor:pointer; }
+.contact-quick-topics>:is(button,a):hover { background:var(--control-surface); border-color:var(--control-ring); }
+.contact-quick-topics>:is(button,a)>svg { flex-shrink:0; }
+.contact-quick-topics>:is(button,a)>svg:last-child { margin-left:auto; }
 .contact-quick-topics strong { display:block; margin-bottom:5px; font-size:13px; font-weight:600; }
 .contact-quick-topics small { display:block; color:var(--text-secondary); font-size:11px; line-height:1.5; }
 .contact-business-details { padding-top:18px; border-top:1px solid var(--border); font-size:12px; line-height:1.7; }
@@ -30,7 +30,7 @@
 .contact-enquiry-form :is(input:not([type=radio],[type=checkbox]),textarea) { display:block; width:100%; min-width:0; padding:12px; border:1px solid var(--control-border); border-radius:9px; background:var(--surface); color:var(--text-strong); font:inherit; font-size:14px; font-weight:400; }
 .contact-enquiry-form input:not([type=radio],[type=checkbox]) { min-height:45px; }
 .contact-enquiry-form textarea { resize:vertical; min-height:120px; line-height:1.7; }
-.contact-enquiry-form :is(input,textarea,button):focus-visible,.contact-quick-topics button:focus-visible { outline:2px solid var(--control-ink); outline-offset:3px; }
+.contact-enquiry-form :is(input,textarea,button):focus-visible,:is(.contact-quick-topics button,.contact-quick-topics>a):focus-visible { outline:2px solid var(--control-ink); outline-offset:3px; }
 .contact-topic-field>span { display:block; margin-bottom:9px; font-size:12px; font-weight:600; }
 .contact-topic-options { display:flex; flex-wrap:wrap; gap:7px; }
 .contact-topic-options label { position:relative; padding:8px 10px; min-height:34px; border:1px solid var(--border); border-radius:8px; font-size:11px; font-weight:400; cursor:pointer; }

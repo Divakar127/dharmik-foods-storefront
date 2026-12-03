@@ -8,7 +8,7 @@ async function proxy(request: Request, { params }: { params: Promise<{ path: str
     return NextResponse.json({ detail: "Invalid request origin" }, { status: 403 });
   }
   const route = (await params).path.join("/");
-  const allowed: Record<string, string[]> = { "contact/enquiries": ["POST"], "payments/config": ["GET"], "delivery/check": ["GET"], "delivery/config": ["GET"], "delivery/places": ["GET"], "delivery/place": ["POST"], "delivery/location": ["POST"], "auth/whatsapp/start": ["POST"], "auth/whatsapp/verify": ["POST"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/name": ["PATCH"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], orders: ["GET", "POST"] };
+  const allowed: Record<string, string[]> = { "vendors/applications": ["POST"], "vendors/status": ["POST"], "contact/enquiries": ["POST"], "payments/config": ["GET"], "delivery/check": ["GET"], "delivery/config": ["GET"], "delivery/places": ["GET"], "delivery/place": ["POST"], "delivery/location": ["POST"], "auth/whatsapp/start": ["POST"], "auth/whatsapp/verify": ["POST"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/name": ["PATCH"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], orders: ["GET", "POST"] };
   if (!(allowed[route] || (/^orders\/[a-f0-9]{32}$/.test(route) ? ["GET"] : /^orders\/[a-f0-9]{32}\/payment(?:\/(?:verify|status))?$/.test(route) ? ["POST"] : [])).includes(request.method)) {
     return NextResponse.json({ detail: "Not found" }, { status: 404 });
   }

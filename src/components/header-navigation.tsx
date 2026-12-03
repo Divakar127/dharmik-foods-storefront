@@ -16,6 +16,6 @@ export function HeaderNavigation() {
     {path === "/shop" && <CategoryNav/>}
   </>;
   if (path.startsWith("/families")) return null;
-  if (["/products", "/cart", "/checkout", "/account", "/contact", "/motion-preview"].includes(path)) return null;
+  if (["/products", "/cart", "/checkout", "/account", "/contact", "/vendors", "/motion-preview"].includes(path)) return null;
   return <CategoryNav/>;
 }

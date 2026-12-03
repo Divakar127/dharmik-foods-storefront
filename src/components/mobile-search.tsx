@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Icon } from "./icons";
 import { shoppingDepartments, shoppingHref, categoryIcon, featuredCategories } from "../shared/taxonomy";
+import type { ProductFamily } from "../shared/families";
+import { rangeMatches } from "../shared/family-search";
+import { swatchFor } from "../shared/variety";
 
 type Suggestion = { id:number; name:string; image_url:string; sku:string };
 const recentKey = "df_recent_searches";
@@ -14,6 +17,17 @@ export function MobileSearch({ query, onSearch }: { query:string; onSearch:(quer
   const dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null), input = useRef<HTMLInputElement>(null);
   const id=useId(), sequence=useRef(0);
   const router=useRouter(), closing=useRef(false);
+  // Ranges and varieties are matched on the phone itself, so they appear instantly while typing.
+  const [families,setFamilies] = useState<ProductFamily[]>([]), familiesRequested=useRef(false);
+  useEffect(()=>{
+    if(!open||familiesRequested.current)return;
+    familiesRequested.current=true;
+    fetch("/api/families").then(response=>response.ok?response.json():{items:[]}).then(data=>setFamilies(Array.isArray(data.items)?data.items:[])).catch(()=>{familiesRequested.current=false;});
+  },[open]);
+  const term=draft.trim();
+  const familyMatches=term.length>=2&&families.length?rangeMatches(families,term).slice(0,3):[];
+  const varietyMatches=familyMatches.flatMap(match=>match.varieties.map(variety=>({variety,family:match.family}))).slice(0,6);
+  const go=(href:string)=>{remember(term);dismiss(()=>router.replace(href));};
   useEffect(() => {
     const element=dialog.current;
     if(!element)return;
@@ -96,6 +110,8 @@ export function MobileSearch({ query, onSearch }: { query:string; onSearch:(quer
           <p className="mobile-search-help">Know the product code? Enter its SKU to find it directly.</p>
         </> : <>
           <p className="mobile-search-status" role="status" aria-live="polite">{draft.trim().length<2?"Type at least 2 characters for suggestions.":pending?"Finding products…":error||(!items.length&&resolved?`No suggestions for “${resolved}”. Try another name or SKU.`:`${items.length} matching ${items.length===1?"product":"products"}`)}</p>
+          {familyMatches.length>0&&<section className="mobile-search-ranges" aria-label="Matching ranges"><h3>Ranges</h3><ul>{familyMatches.map(({family})=><li key={family.slug}><Link href={`/families/${family.slug}`} onClick={event=>{event.preventDefault();go(`/families/${family.slug}`);}}><img src={family.image_url||"/food/placeholder.svg"} alt="" width={48} height={48}/><span><strong>{family.name}</strong><small>{family.variety_count} varieties{family.local_name?` · ${family.local_name.split("·")[0].trim()}`:""}</small></span><span className="mobile-search-dots" aria-hidden="true">{(family.varieties||[]).slice(0,4).map(variety=><i key={variety.name} style={{background:swatchFor({swatch:variety.swatch,variety_name:variety.name,name:variety.name})}}/>)}</span></Link></li>)}</ul></section>}
+          {varietyMatches.length>0&&<section className="mobile-search-ranges" aria-label="Matching varieties"><h3>Varieties</h3><ul>{varietyMatches.map(({variety,family})=><li key={`${family.slug}-${variety.name}`}><Link href={`/families/${family.slug}#varieties`} onClick={event=>{event.preventDefault();go(`/families/${family.slug}#varieties`);}}><i className="mobile-search-swatch" style={{background:swatchFor({swatch:variety.swatch,variety_name:variety.name,name:variety.name})}} aria-hidden="true"/><span><strong>{variety.name}</strong><small>{family.name}</small></span><Icon name="arrow" size={16}/></Link></li>)}</ul></section>}
           {pending&&<div className="mobile-search-skeleton" aria-hidden="true">{[0,1,2].map(n=><div key={n}><span/><div><i/><i/></div></div>)}</div>}
           {!pending&&items.length>0&&<ul className="mobile-search-matches" aria-label="Matching products">{items.map(product=><li key={product.id}><Link href={`/products/${product.id}`} onClick={event=>{event.preventDefault();remember(draft.trim());dismiss(()=>router.replace(`/products/${product.id}`));}}><img src={product.image_url||"/food/placeholder.svg"} alt="" width={56} height={56}/><span><strong>{product.name}</strong><small>{product.sku}</small></span><Icon name="arrow" size={18}/></Link></li>)}</ul>}
           <button type="button" className="mobile-search-all" onClick={()=>search(draft)}>Search all products<Icon name="arrow" size={18}/></button>

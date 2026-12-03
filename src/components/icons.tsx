@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
-type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw";
+type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw" | "home" | "varieties";
 export type IconName = Name;
 const paths: Record<Name, React.ReactNode> = {
   "chevron-down": <path d="m6 9 6 6 6-6"/>,
+  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>,
+  varieties: <><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/></>,
   fruit: <><path d="M12 8c-7-5-13 5-7 12 2 3 5 1 7 1s5 2 7-1c6-7 0-17-7-12Z"/><path d="M12 8c0-4 2-6 5-6 0 3-2 5-5 5M12 8 9 4"/></>,
   vegetable: <><path d="m14 7 3 3c2 2 1 4-1 5L3 22 9 9c1-2 3-4 5-2ZM12 3l2 4m7-2-4 5m5-1-5 1M8 13l3 2m0-7 3 3M6 17l2 1"/></>,
   paw: <><ellipse cx="7" cy="6" rx="2" ry="3"/><ellipse cx="17" cy="6" rx="2" ry="3"/><ellipse cx="3" cy="12" rx="2" ry="2.5"/><ellipse cx="21" cy="12" rx="2" ry="2.5"/><path d="M12 12c-3 0-7 5-6 8 1 3 4 0 6 0s5 3 6 0c1-3-3-8-6-8Z"/></>,

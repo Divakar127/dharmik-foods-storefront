@@ -73,3 +73,9 @@ export function highlightParts(text: string, query: string): { text: string; hit
   const pattern = new RegExp(`(${tokens.map(token => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "giu");
   return text.split(pattern).filter(Boolean).map(part => ({ text: part, hit: tokens.includes(part.toLocaleLowerCase()) }));
 }
+
+/** Ranges whose name or varieties match every word: strong enough to suggest the range itself. */
+export function rangeMatches(families: ProductFamily[], query: string): FamilyMatch[] {
+  const words = normalize(query).split(" ").filter(Boolean).length;
+  return words ? searchFamilies(families, query).filter(match => match.score >= words * 2) : [];
+}

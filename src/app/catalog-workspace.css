@@ -118,7 +118,7 @@
 .catalog-topline { position: sticky; top: var(--site-header-height, 0px); z-index: 12; min-height: 64px; margin: 0 -12px; padding: 0 12px; background: var(--surface); box-shadow: 0 10px 14px -12px #1b2a2033; }
 .catalog-topline::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; background: var(--surface); }
 .catalog-layout .active-filters { position: sticky; top: calc(var(--site-header-height, 0px) + var(--catalog-bar)); z-index: 10; margin: 0 0 12px; padding: 10px 0 10px; background: var(--surface); box-shadow: 0 10px 12px -12px #1b2a2026; }
-.catalog-layout .filter-sidebar { position: sticky; top: calc(var(--site-header-height, 0px) + var(--catalog-bar) + 12px); max-height: calc(100vh / var(--site-zoom, 1) - var(--site-header-height, 0px) - var(--catalog-bar) - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.catalog-layout .filter-sidebar { position: sticky; top: calc(var(--site-header-height, 0px) + var(--catalog-bar) + 12px); max-height: calc(100vh - var(--site-header-height, 0px) - var(--catalog-bar) - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .catalog-results { scroll-margin-top: calc(var(--site-header-height, 0px) + var(--catalog-bar) + 12px); }
 @media (max-width: 900px) {
   .catalog-topline { margin: 0 -16px; padding: 10px 16px; min-height: 0; }

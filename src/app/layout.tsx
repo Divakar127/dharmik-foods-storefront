@@ -1,4 +1,6 @@
 import { LiveChat } from "../components/live-chat";
+import { MobileDock } from "../components/mobile-dock";
+import { ScrollReveal } from "../components/scroll-reveal";
 import { Header } from "../components/shell";
 import { BotanicalBackdrop } from "../components/botanical-backdrop";
 import { SignInProvider } from "../components/sign-in-dialog";
@@ -41,5 +43,7 @@ import "./variety-experience.css";
 import "./family-experience.css";
 import "./variety-range.css";
 import "./variety-lenses.css";
+import "./discovery.css";
+import "./mobile-app.css";
 export const metadata: Metadata = { title: "Dharmik Foods | Groceries, Health & Beauty", description: "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday." };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}</SignInProvider></CommerceProvider></SavedProvider></ThemeProvider><LiveChat/></body></html>; }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider><LiveChat/></body></html>; }
