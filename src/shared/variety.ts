@@ -5,6 +5,8 @@ import type { FamilyAxis, FamilyDisplay, FamilyLens, ScaleSetting } from "./fami
 const fallback = ["#7a5236", "#a8865a", "#9a4a32", "#c9ad86", "#5f6b3c", "#b98b55", "#8a5a35", "#6d7f5b"];
 function hash(text: string) { let value = 0; for (const char of text) value = (value * 31 + char.charCodeAt(0)) >>> 0; return value; }
 export const swatchFor = (product: Pick<Product, "swatch" | "variety_name" | "name">) => product.swatch || fallback[hash((product.variety_name || product.name).toLocaleLowerCase()) % fallback.length];
+/** Stable in-page anchor for a variety group, e.g. "Whole grains" → "whole-grains". */
+export const anchorId = (text: string) => text.replace(/\W+/g, "-").toLocaleLowerCase();
 export const varietyName = (product: Product) => product.variety_name || product.name;
 
 /** best_for is free text such as "Rasam, dal & sambar"; commas separate uses, "&" stays inside one use. */

@@ -6,7 +6,7 @@ export function HeaderScrollOffset() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>(".site-header");
     if (!header) return;
-    const measure = () => document.documentElement.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+    const measure = () => document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(header);

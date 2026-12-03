@@ -35,6 +35,7 @@ export function CatalogWorkspace({ initialFilters, initialData, initialError = "
   const [filters, setFilters] = useState(initialFilters), [applied, setApplied] = useState(initialFilters);
   const [data, setData] = useState(initialData), [loading, setLoading] = useState(false), [error, setError] = useState(initialError);
   const [priceError, setPriceError] = useState(catalogPriceError(initialFilters));
+  const sectionRef = useRef<HTMLElement>(null);
   const draft = useRef(initialFilters), controller = useRef<AbortController | null>(null);
   const lastResolved = useRef(initialFilters);
   const initialQuery = useRef(catalogQuery(initialFilters).toString());
@@ -113,7 +114,17 @@ export function CatalogWorkspace({ initialFilters, initialData, initialError = "
   const categoryOptions=categoryEntries.filter(category=>(!currentAisle||shoppingDepartment(currentAisle)?.categories.includes(category.name))&&(!filters.department||departmentFor(category.name)===filters.department));
   const range = `${data.total ? (data.page - 1) * data.page_size + 1 : 0}–${Math.min(data.page * data.page_size, data.total)} of ${data.total} ${data.total === 1 ? "product" : "products"}`;
 
-  return <section id="catalog" className="catalog-section">
+  // Measure the pinned title bar so the filter chips and sidebar always sit exactly beneath it, even when it wraps.
+  useEffect(() => {
+    const section = sectionRef.current, bar = section?.querySelector<HTMLElement>(".catalog-topline");
+    if (!section || !bar) return;
+    const measure = () => section.style.setProperty("--catalog-bar", `${bar.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
+  return <section id="catalog" className="catalog-section" ref={sectionRef}>
     <div className="catalog-topline"><div className="catalog-title">{family?<h2>Explore the varieties</h2>:<h1>{heading}</h1>}<span>{loading ? "Updating products…" : error ? "Temporarily unavailable" : range}</span></div>
       <div className="catalog-sort"><div className="catalog-sort-controls"><span className="catalog-sort-label">Sort</span><CatalogSelect name="sort" label="Sort products" value={filters.sort} onChange={sort => update({ sort })} options={[{value:"featured",label:"Featured"},{value:"price-asc",label:"Price: low to high"},{value:"price-desc",label:"Price: high to low"},{value:"name",label:"Name: A–Z"}]}/></div></div>
     </div>

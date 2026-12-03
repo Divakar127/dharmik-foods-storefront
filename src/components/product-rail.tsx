@@ -7,7 +7,11 @@ import { Icon } from "./icons";
 
 export function ProductRail({ products, title = "From our shelves", eyebrow = "EXPLORE THE PANTRY", description = "Everyday essentials, ready for your next shop.", href = "/products" }: { products:Product[]; title?:string; eyebrow?:string; description?:string; href?:string }) {
   const id = useId(), root = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null);
-  const [paused,setPaused] = useState(false), [hovered,setHovered] = useState(false), [focused,setFocused] = useState(false);
+  const [paused,setPaused] = useState(false), [hovered,setHovered] = useState(false), [focused,setFocused] = useState(false), [resting,setResting] = useState(false), [ready,setReady] = useState(false);
+  const restTimer = useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+  // Touching, scrolling or clicking arrows pauses autoplay briefly; the pause button pauses it until pressed again.
+  function rest(){ setResting(true); clearTimeout(restTimer.current); restTimer.current=setTimeout(()=>setResting(false),6000); }
+  useEffect(()=>{setReady(true);return()=>clearTimeout(restTimer.current);},[]);
   const [visible,setVisible] = useState(false), [hidden,setHidden] = useState(false), [reduced,setReduced] = useState(false);
   const [overflow,setOverflow] = useState(false), [position,setPosition] = useState(0);
   const movingUntil = useRef(0), direction = useRef(1);
@@ -30,15 +34,15 @@ export function ProductRail({ products, title = "From our shelves", eyebrow = "E
   function move(direction:number, manual=false) {
     const element=track.current, first=element?.firstElementChild as HTMLElement|null;
     if(!element||!first||performance.now()<movingUntil.current)return;
-    if(manual)setPaused(true);
-    const step=first.getBoundingClientRect().width+parseFloat(getComputedStyle(element).gap||"0");
+    if(manual)rest();
+    const step=first.offsetWidth+parseFloat(getComputedStyle(element).gap||"0");
     const end=element.scrollWidth-element.clientWidth;
     const next=direction>0 ? (element.scrollLeft>=end-2?0:Math.min(end,element.scrollLeft+step)) : Math.max(0,element.scrollLeft-step);
     movingUntil.current=performance.now()+650;
     // Restart the row without animating backwards across the entire collection.
     element.scrollTo({left:next,behavior:reduced||(!next&&direction>0)?"instant":"smooth"});
   }
-  const playing=overflow&&!paused&&!hovered&&!focused&&!reduced&&visible&&!hidden;
+  const playing=overflow&&!paused&&!resting&&!hovered&&!focused&&!reduced&&visible&&!hidden;
   useEffect(() => {
     if(!playing)return;
     const timer=setInterval(()=>{
@@ -51,9 +55,9 @@ export function ProductRail({ products, title = "From our shelves", eyebrow = "E
   },[playing,products.length]);
 
   if(!products.length)return null;
-  return <section ref={root} className="product-rail" aria-labelledby={`${id}-heading`} aria-roledescription="carousel"><div className="product-rail-heading"><div><p className="eyebrow">{eyebrow}</p><h2 id={`${id}-heading`}>{title}</h2><p>{description}</p></div><Link className="text-link" href={href}>View all <Icon name="arrow" size={16}/></Link></div>
-    <div className="product-rail-track" id={`${id}-track`} ref={track} onScroll={event=>setPosition(event.currentTarget.scrollLeft)} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}} onPointerDown={()=>setPaused(true)} onWheel={()=>setPaused(true)}>
-      {products.map(product=><div className="product-rail-item" key={product.id}><ProductCard product={product}/></div>)}
+  return <section ref={root} className={`product-rail${ready?" is-ready":""}${visible?" is-in-view":""}`} aria-labelledby={`${id}-heading`} aria-roledescription="carousel"><div className="product-rail-heading"><div><p className="eyebrow">{eyebrow}</p><h2 id={`${id}-heading`}>{title}</h2><p>{description}</p></div><Link className="text-link" href={href}>View all <Icon name="arrow" size={16}/></Link></div>
+    <div className="product-rail-track" id={`${id}-track`} ref={track} onScroll={event=>setPosition(event.currentTarget.scrollLeft)} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}} onPointerDown={rest} onWheel={rest}>
+      {products.map((product,index)=><div className="product-rail-item" key={product.id} style={{["--rail-i" as string]:Math.min(index,5)}}><ProductCard product={product}/></div>)}
     </div>
     {overflow&&<div className="product-rail-footer"><span>Swipe or use the arrows to explore</span><div className="product-rail-controls" aria-label={`${title} controls`}><button type="button" aria-label="Previous products" aria-controls={`${id}-track`} disabled={position<2} onClick={()=>move(-1,true)}><Icon name="arrow" size={17}/></button>{!reduced&&<button type="button" aria-label={paused?"Play automatic products":"Pause automatic products"} aria-pressed={!paused} onClick={()=>setPaused(value=>!value)}>{paused?<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>:<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>}</button>}<button type="button" aria-label="Next products" aria-controls={`${id}-track`} onClick={()=>move(1,true)}><Icon name="arrow" size={17}/></button></div></div>}
   </section>;

@@ -23,3 +23,22 @@
 @media(max-width:750px) { .product-rail-item { flex-basis:calc((100% - 18px)/2); }.product-rail-heading h2 { font-size:25px; } }
 @media(max-width:480px) { .product-rail { padding-top:22px; }.product-rail-item { flex-basis:78%; }.product-rail-track { gap:12px; }.product-rail-heading { gap:12px; align-items:center; }.product-rail-heading h2 { font-size:24px; }.product-rail-heading>.text-link { font-size:12px; gap:5px; }.product-rail-heading>div>p:last-child { font-size:12px; }.product-rail-footer>span { max-width:140px; line-height:1.5; }.product-rail-controls button { width:44px; height:44px; } }
 @media(prefers-reduced-motion:reduce) { .product-rail-controls button { transition:none; }.product-rail-track { scroll-behavior:auto; } }
+
+/* Family cards: one compact row for variety link, form and unit price, so rails keep an even height. */
+.variety-card-differences { align-items: center; }
+.variety-card-differences > .card-family-link { margin: 0; min-height: 26px; padding: 0 9px; font-size: 11px; }
+.variety-card-differences > small { flex: 0 0 auto; margin-left: auto; }
+.product-rail .product-description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Cards rise in, one after another, the first time the rail scrolls into view. */
+@keyframes rail-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.product-rail.is-ready:not(.is-in-view) .product-rail-item { opacity: 0; }
+.product-rail.is-in-view .product-rail-item { animation: rail-rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--rail-i, 0) * 70ms); }
+.product-rail .product-rail-item .smooth-product-card { transition: transform .25s ease, box-shadow .25s ease; }
+.product-rail .product-rail-item .smooth-product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px #1b2a201f; }
+@media (prefers-reduced-motion: reduce) { .product-rail.is-ready:not(.is-in-view) .product-rail-item { opacity: 1; } .product-rail.is-in-view .product-rail-item { animation: none; } .product-rail .product-rail-item .smooth-product-card:hover { transform: none; } }
+/* In browsing rails a family card links to its range instead of offering pack chips, keeping card heights even. */
+.product-rail .smooth-product-card:has(.variety-card-differences) .card-varieties { display: none; }
+.product-rail .variety-card-differences { flex-wrap: nowrap; margin-top: 6px; overflow: hidden; }
+.product-rail .variety-card-differences > span { white-space: nowrap; }
+.variety-card-differences > .card-family-link { white-space: nowrap; flex: none; }

@@ -111,3 +111,17 @@
 @keyframes catalog-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
 @media(max-width:420px) { .catalog-sort-controls { justify-content:flex-end; } }
 @media(prefers-reduced-motion:reduce) { .catalog-skeleton-block { animation:none; } }
+
+/* Pinned catalog header: title, count and Sort stay under the site header, the selected-filter chips stay
+   under that, and only the product cards scroll. Sticky (not a nested scroll box) keeps normal page scrolling. */
+.catalog-section { --catalog-bar: 64px; } /* replaced by the measured height at runtime */
+.catalog-topline { position: sticky; top: var(--site-header-height, 0px); z-index: 12; min-height: 64px; margin: 0 -12px; padding: 0 12px; background: var(--surface); box-shadow: 0 10px 14px -12px #1b2a2033; }
+.catalog-topline::before { content: ""; position: absolute; inset: -12px 0 auto; height: 12px; background: var(--surface); }
+.catalog-layout .active-filters { position: sticky; top: calc(var(--site-header-height, 0px) + var(--catalog-bar)); z-index: 10; margin: 0 0 12px; padding: 10px 0 10px; background: var(--surface); box-shadow: 0 10px 12px -12px #1b2a2026; }
+.catalog-layout .filter-sidebar { position: sticky; top: calc(var(--site-header-height, 0px) + var(--catalog-bar) + 12px); max-height: calc(100vh / var(--site-zoom, 1) - var(--site-header-height, 0px) - var(--catalog-bar) - 24px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.catalog-results { scroll-margin-top: calc(var(--site-header-height, 0px) + var(--catalog-bar) + 12px); }
+@media (max-width: 900px) {
+  .catalog-topline { margin: 0 -16px; padding: 10px 16px; min-height: 0; }
+  .catalog-layout .active-filters { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .catalog-layout .filter-sidebar { position: static; max-height: none; overflow: visible; }
+}

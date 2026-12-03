@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Footer } from "../../components/shell";
-import { BrandMark, Icon } from "../../components/icons";
-import { HeritageTimeline } from "../../components/heritage-timeline";
+import { Icon } from "../../components/icons";
+import { JourneyStory } from "../../components/journey-story";
 import { storySources } from "../../shared/business-story";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
@@ -9,17 +9,68 @@ import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
 import "../business-home.css";
 import "../about/about-story.css";
-import "../story-pages.css";
+import "./journey.css";
 
-export const metadata = { title: "Our Journey | Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in 1985 and Shri Kannan to Dharmik Foods today." };
+export const metadata = { title: "Our Journey | About Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in Erode in 1985 and Shri Kannan to Dharmik Foods today." };
+
+const facts = [
+  { value: "1985", label: "First store, Sangeetha Shopping Center, Erode" },
+  { value: "1999", label: "Shri Kannan Departmental Store founded" },
+  { value: "32", label: "Kannan stores across Tamil Nadu, as reported in 2018" },
+  { value: "Today", label: "Dharmik Foods: organic, health & beauty" },
+];
+const carried = [
+  { icon: "heart" as const, title: "Knowing the household", text: "Decades of serving families in Erode, Coimbatore and across Tamil Nadu shaped an understanding of what households need every day." },
+  { icon: "grain" as const, title: "Everyday essentials, together", text: "The family-shopping format brought groceries and household essentials under one roof. Dharmik keeps that idea at its core." },
+  { icon: "leaf" as const, title: "A new focus on care", text: "The new chapter centres organic products, health essentials and beauty care: what we eat, and how we look after ourselves." },
+];
+const press = [
+  { outlet: "Acuitas retail study", date: "2014", title: "The founder’s early retail journey, from Sangeetha in Erode", href: storySources.earlyJourney },
+  { outlet: "Progressive Grocer", date: "December 2018", title: "Shri Kannan Departmental Stores and its 32-store network", href: storySources.profile },
+  { outlet: "Retail4Growth", date: "May 2019", title: "Founder interview on health and wellness as priority categories", href: storySources.interview },
+  { outlet: "The News Minute", date: "March 2020", title: "A new owner for Coimbatore’s Shri Kannan Departmental Store", href: storySources.transition },
+];
 
 export default function JourneyPage() {
- return <><main id="main-content" className="business-home about-business story-page">
-  <header className="story-page-heading container" data-enter><nav className="about-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Our journey</span></nav><p className="eyebrow">1985 — TODAY</p><h1>Our journey.</h1><p>Decades of understanding what families need. A new chapter in organic products, health and beauty.</p></header>
-  <section className="about-founder container" aria-labelledby="founder-title"><div className="about-founder-photo"><img src="/brand/owner-thanushgaran.jpg" width="1155" height="727" alt="T. Thanushgaran, founder of Dharmik Foods, seated at his desk during his retail years" loading="lazy" data-source="client" data-subject="User-selected founder portrait"/></div><div className="about-founder-copy"><p className="eyebrow">THE EXPERIENCE BEHIND THE STORE</p><h2 id="founder-title">A new focus.<br/>A lifetime in retail.</h2><p>Dharmik Foods is led by T. Thanushgaran. His journey began with Sangeetha Shopping Center in Erode in 1985 and continued with Shri Kannan Departmental Store in 1999—a name familiar to many families in Coimbatore and across Tamil Nadu.</p><p>After moving on from Kannan, he brings that experience to Dharmik: a store with a focus on organic products, health and beauty. The thread connecting these businesses is the founder’s understanding of everyday household needs.</p><div className="about-founder-signature"><strong>T. Thanushgaran</strong><span>Founder, Dharmik Foods</span></div><a className="text-link" href="#journey">Explore the milestones <Icon name="arrow" size={16}/></a></div></section>
-  <section className="about-lineage" aria-label="Our founder’s business journey"><div className="container"><a href="#milestone-0"><span>1985 · ERODE</span><strong>Sangeetha Shopping Center</strong></a><span className="about-lineage-arrow" aria-hidden="true">→</span><a href="#milestone-1"><img src="/brand/kannan-restored.webp" alt="Kannan" width="1254" height="1254" loading="lazy"/><span><small>1999 · A FAMILY STORE</small><strong>Shri Kannan</strong></span></a><span className="about-lineage-arrow" aria-hidden="true">→</span><a href="/about#purpose"><BrandMark variant="main"/><span><small>ORGANIC, HEALTH & BEAUTY</small><strong>Dharmik Foods</strong></span></a></div></section>
-  <section id="journey" className="about-journey container" aria-labelledby="journey-title"><div className="about-section-heading"><p className="eyebrow">THE MILESTONES THAT SHAPED US</p><h2 id="journey-title">Retail roots.<br/>A purpose for today.</h2><p>From the first store in Erode to the Kannan years, and now a new focus at Dharmik. Follow the founder’s journey, one milestone at a time.</p></div><HeritageTimeline/></section>
-  <aside className="about-story-sources container"><h2>Our journey, in the archives</h2><p>The founder’s early retail milestones are documented in these published profiles. Kannan photographs show the business during those years.</p><a href={storySources.earlyJourney} target="_blank" rel="noopener noreferrer">Acuitas retail study, 2014 <Icon name="arrow" size={14}/></a><a href={storySources.profile} target="_blank" rel="noopener noreferrer">Progressive Grocer, December 2018 <Icon name="arrow" size={14}/></a><a href={storySources.interview} target="_blank" rel="noopener noreferrer">Retail4Growth founder interview, May 2019 <Icon name="arrow" size={14}/></a><a href={storySources.transition} target="_blank" rel="noopener noreferrer">The News Minute, March 2020 <Icon name="arrow" size={14}/></a><Link href="/image-credits">Photography and brand sources <Icon name="arrow" size={14}/></Link></aside>
-  <section className="story-page-next container"><div><h2>Discover the store today.</h2><p>Explore the departments and varieties that make up Dharmik.</p></div><Link className="button" href="/range">Explore our range <Icon name="arrow" size={16}/></Link></section>
- </main><Footer/></>;
+  return <><main id="main-content" className="business-home about-business journey-page">
+    <header className="jr-hero">
+      <div className="container jr-hero-grid">
+        <div className="jr-hero-copy" data-enter>
+          <nav className="about-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about">About Us</Link><span aria-hidden="true">/</span><span aria-current="page">Our journey</span></nav>
+          <p className="eyebrow">OUR JOURNEY · SINCE 1985</p>
+          <h1>Four decades of knowing what families need.</h1>
+          <p className="jr-lead">From a single store in Erode to a name Coimbatore came to know, and now a new chapter in organic products, health and beauty.</p>
+          <div className="jr-hero-actions"><a className="button" href="#chapter-0">Start the story <Icon name="arrow" size={16} /></a><Link className="text-link" href="/about">Back to About Us <Icon name="arrow" size={16} /></Link></div>
+        </div>
+        <figure className="jr-portrait">
+          <span className="jr-portrait-year" aria-hidden="true">1985</span>
+          <img src="/brand/owner-thanushgaran.jpg" width="1155" height="727" alt="T. Thanushgaran, founder of Dharmik Foods, seated at his desk" fetchPriority="high" />
+          <figcaption><strong>T. Thanushgaran</strong><span>Founder, Dharmik Foods</span></figcaption>
+        </figure>
+      </div>
+      <ul className="container jr-facts" aria-label="The journey in numbers">{facts.map(fact => <li key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></li>)}</ul>
+    </header>
+
+    <JourneyStory />
+
+    <section className="jr-carried" aria-labelledby="carried-title">
+      <div className="container">
+        <div className="jr-section-head"><p className="eyebrow">WHAT CARRIED FORWARD</p><h2 id="carried-title">The businesses changed.<br />The understanding stayed.</h2></div>
+        <ol className="jr-carried-grid">{carried.map((item, index) => <li key={item.title}><span className="jr-carried-index">{String(index + 1).padStart(2, "0")}</span><Icon name={item.icon} size={26} /><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section className="jr-press container" aria-labelledby="press-title">
+      <div className="jr-section-head"><p className="eyebrow">IN THE ARCHIVES</p><h2 id="press-title">Our journey, as it was reported.</h2><p>The founder’s milestones are documented in these published profiles and reports.</p></div>
+      <ul className="jr-press-grid">{press.map(item => <li key={item.href}><a href={item.href} target="_blank" rel="noopener noreferrer"><span className="jr-press-outlet">{item.outlet}</span><span className="jr-press-date">{item.date}</span><strong>{item.title}</strong><span className="jr-press-read">Read the original <Icon name="arrow" size={14} /><span className="sr-only"> (opens in a new tab)</span></span></a></li>)}</ul>
+      <p className="jr-credits"><Link href="/image-credits">Photography and brand sources <Icon name="arrow" size={14} /></Link></p>
+    </section>
+
+    <section className="jr-next">
+      <div className="container jr-next-inner">
+        <div><p className="eyebrow">THE CHAPTER WE SHARE TODAY</p><h2>Discover the store this journey built.</h2><p>Organic products, health essentials and beauty care, chosen with a lifetime of retail experience.</p></div>
+        <div className="jr-next-actions"><Link className="button" href="/shop">Explore the online store <Icon name="arrow" size={16} /></Link><Link className="text-link" href="/range">See our range <Icon name="arrow" size={16} /></Link></div>
+      </div>
+    </section>
+  </main><Footer /></>;
 }

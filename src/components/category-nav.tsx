@@ -22,10 +22,12 @@ export function CategoryNav(){
   const label=open==="all"?"All departments":departmentMenus.find(section=>section.id===open)?.label || "";
   function toggle(value:string,button:HTMLButtonElement){
     lastTrigger.current=button;
-    const host=button.closest(".department-nav-inner")!.getBoundingClientRect(), trigger=button.getBoundingClientRect();
+    const hostElement=button.closest<HTMLElement>(".department-nav-inner")!, host=hostElement.getBoundingClientRect(), trigger=button.getBoundingClientRect();
+    // Rects are in on-screen pixels; the panel is positioned in layout pixels (they differ under the desktop zoom).
+    const scale=host.width/(hostElement.offsetWidth||host.width)||1, hostWidth=hostElement.offsetWidth||host.width;
     const count=value==="all"?allDepartmentColumns.length:departmentMenus.find(menu=>menu.id===value)!.columns.length;
-    const width=count<=3?Math.min(host.width,count*260+56):host.width;
-    setPanelLeft(Math.max(0,Math.min(host.width-width,trigger.left-host.left+trigger.width/2-width/2)));
+    const width=count<=3?Math.min(hostWidth,count*260+56):hostWidth;
+    setPanelLeft(Math.max(0,Math.min(hostWidth-width,(trigger.left-host.left+trigger.width/2)/scale-width/2)));
     setOpen(current=>current===value?null:value);
   }
   return <nav ref={root} className="department-navigation" aria-label="Shop departments" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(null);}}>

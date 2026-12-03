@@ -4,14 +4,13 @@ import { useMemo, useState } from "react";
 import { imageFor, money, type Product } from "../shared/catalog";
 import { axisLabels, displayFor, type FamilyAxis, type FamilyDisplay, type ProductFamily, type ScaleSetting } from "../shared/families";
 import { unitPrice } from "../shared/unit-price";
-import { axisValue, groupVarieties, levelOf, levelWord, resolveLens, swatchFor, usesOf, varietyName } from "../shared/variety";
+import { anchorId as slug, axisValue, groupVarieties, levelOf, levelWord, resolveLens, swatchFor, usesOf, varietyName } from "../shared/variety";
 import { CatalogSelect } from "./catalog-select";
 import { AddToCart } from "./commerce";
 import { FamilyComparison, comparisonKey } from "./family-comparison";
 import { Icon } from "./icons";
 
 const anchor = (product: Product) => `variety-${product.id}`;
-const slug = (text: string) => text.replace(/\W+/g, "-").toLocaleLowerCase();
 
 function Meter({ scale, level }: { scale: ScaleSetting; level: number }) {
   if (!level) return null;
@@ -172,6 +171,7 @@ export function FamilyRange({ family, items }: { family: ProductFamily; items: P
   }
   function updatePack(product: Product) { setCompared(current => current.map(item => comparisonKey(item) === comparisonKey(product) ? product : item)); }
   return <>
+    <span id="compare" className="family-anchor" aria-hidden="true" />
     {lens === "spectrum" && <SpectrumLens items={items} display={display} />}
     {lens === "map" && <MapLens items={items} display={display} />}
     {lens === "table" && <TableLens items={items} display={display} />}
@@ -182,6 +182,7 @@ export function FamilyRange({ family, items }: { family: ProductFamily; items: P
       {lens === "use" && display.subtitle && <p>{display.subtitle}</p>}
       <div role="group" aria-labelledby="variety-uses-title"><button type="button" aria-pressed={!use} onClick={() => setUse("")}>All {items.length}</button>{uses.map(value => <button type="button" key={value} aria-pressed={use === value} onClick={() => setUse(use === value ? "" : value)}>{value}</button>)}</div>
     </section>}
+    <span id="varieties" className="family-anchor" aria-hidden="true" />
     <div className="variety-toolbar">
       <p role="status">{use ? `${visible.length} of ${items.length} varieties suit ${use.toLocaleLowerCase()}` : `${visible.length} ${visible.length === 1 ? "variety" : "varieties"}`}</p>
       {lens !== "tabs" && groups.length > 1 && <nav aria-label="Jump to a group">{groups.map(group => <a key={group.title} href={`#group-${slug(group.title)}`}>{group.title} <small>{group.products.length}</small></a>)}</nav>}
