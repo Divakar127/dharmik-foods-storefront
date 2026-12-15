@@ -5,14 +5,14 @@ export function LiveChat() {
     (function(w,d,s){
       w.BquileChat = w.BquileChat || {
         key: "wc_qnZ2DN6KYPhM78KywyTHlA",
-        api: "https://bquile-api-new-dchubvfjhxdwatgr.southeastasia-01.azurewebsites.net",
+        api: "https://api.bquile.dev",
         type: "ecommerce"
       };
       if (d.querySelector('script[data-bquile-chat-widget]')) return;
       var j = d.createElement(s);
       j.async = true;
       j.setAttribute("data-bquile-chat-widget", "true");
-      j.src = "https://bquile-front-new-dub8atccamfsd6eu.southeastasia-01.azurewebsites.net/widget/bquile-widget.js";
+      j.src = "https://bquile.dev/widget/bquile-widget.js";
       d.head.appendChild(j);
     })(window, document, "script");
   `}</Script>;
