@@ -12,7 +12,7 @@ export function LiveChat() {
       var j = d.createElement(s);
       j.async = true;
       j.setAttribute("data-bquile-chat-widget", "true");
-      j.src = "https://api.bquile.dev/widget/bquile-widget.js";
+      j.src = "https://bquile.dev/widget/bquile-widget.js"; // The loader is served by the web host; api.bquile.dev only serves the chat API.
       d.head.appendChild(j);
     })(window, document, "script");
   `}</Script>;
