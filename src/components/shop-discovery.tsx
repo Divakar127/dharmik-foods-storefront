@@ -17,7 +17,7 @@ const lifestylePhotos = ["/food/photos/traditional-meal.webp", "/food/photos/oat
 const collectionCopy = ["Simple ingredients for everyday meals", "Explore foods with sugar in mind", "Water and your daily drink ritual", "Add more variety to your plate", "Compare ingredients and nutrition with care"];
 export async function ShopDiscovery() {
   const [homeResult, sugarResult, featuredResult] = await Promise.allSettled([getHomepage(), getProducts(new URLSearchParams({collection:"Diabetes-Friendly Picks",page_size:"4"})), getProducts(new URLSearchParams({page_size:"12"}))]);
-  const home = homeResult.status === "fulfilled" ? homeResult.value : {version:1,interval_seconds:8,slides:[{id:"everyday",title:"Real ingredients. Better everyday food choices.",description:"Traditional staples and thoughtful choices for your everyday pantry.",image_url:"/campaigns/promo-v3/everyday.webp",alt:"Everyday food. Rooted in tradition. Shop the pantry — illustrative idli, sambar and chutney",href:"/products#catalog",link_label:"Explore the range",enabled:true}]};
+  const home = homeResult.status === "fulfilled" ? homeResult.value : {version:1,interval_seconds:8,slides:[{id:"everyday",title:"Real ingredients. Better everyday food choices.",description:"Traditional staples and thoughtful choices for your everyday pantry.",image_url:"/campaigns/promo-v3/everyday.webp",alt:"Everyday food. Rooted in tradition. Shop the pantry — idli, sambar and chutney",href:"/products#catalog",link_label:"Explore the range",enabled:true}]};
   const sugarProducts = sugarResult.status === "fulfilled" ? sugarResult.value.items : [];
   // The shelf rail never repeats the diabetes-friendly products shown just below it.
   const sugarIds = new Set(sugarProducts.map(product => product.id));

@@ -45,6 +45,6 @@ They communicate through HTTP APIs. You do not need either companion repository'
 
 ## Images and current scope
 
-`public` includes representative catalog photographs and illustrative campaign images. `/image-credits` and `src/shared/photo-manifest.json` document sources and licenses. These are demo ingredients and AI campaign scenes, not verified supplier pack photographs. The six panoramic campaigns are 1500 × 536px; upload matching proportions through warehouse to avoid cropping. Card photos fill their frames.
+`public` includes representative catalog photographs and campaign images. `/image-credits` and `src/shared/photo-manifest.json` document sources and licenses. These are demo ingredients and styled campaign scenes, not verified supplier pack photographs. The six panoramic campaigns are 1500 × 536px; upload matching proportions through warehouse to avoid cropping. Card photos fill their frames.
 
 Google authentication needs real credentials. Payments, phone verification, stock reservation and dispatch are not implemented. Billing prepares unpaid orders; it does not simulate a payment. Do not commit `.env.local`, secrets or customer data. GitHub Actions builds the app without private configuration.
