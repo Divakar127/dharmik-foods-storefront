@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId } from "react";
 import { backdropScenes, type BackdropScene } from "../shared/backdrop-scenes";
+import { OptimizedImage } from "./optimized-image";
 
 export function BackgroundChooser({ selected, choose }: { selected: BackdropScene; choose: (scene: BackdropScene) => void }) {
   const id = useId();
@@ -15,7 +16,7 @@ export function BackgroundChooser({ selected, choose }: { selected: BackdropScen
       <p>Choose a scene. Your preference stays on this device.</p>
       <div className="background-style-options" role="group" aria-label="Background illustrations">
         {backdropScenes.map(scene => <button type="button" key={scene.id} data-motion={!!scene.video} aria-pressed={selected === scene.id} onClick={() => choose(scene.id)}>
-          <span className="background-scene-preview"><img src={scene.src} alt="" width="180" height="120" loading="lazy"/></span>
+          <span className="background-scene-preview"><OptimizedImage src={scene.src} alt="" width={180} height={120} sizes="180px" quality={75} loading="lazy"/></span>
           <strong>{scene.name}</strong><small>{scene.description}</small><span className="background-selected-mark" aria-hidden="true">{selected === scene.id ? "✓ Selected" : "Preview"}</span>
         </button>)}
       </div>

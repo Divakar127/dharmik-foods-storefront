@@ -13,7 +13,8 @@ import "@fontsource/instrument-sans/latin-700.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/noto-sans-tamil/400.css";
 import "@fontsource/noto-sans-tamil/600.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { defaultShareImage, siteName, siteUrl } from "../lib/site";
 import { SavedProvider } from "../components/saved";
 import { CommerceProvider } from "../components/commerce";
 import "./globals.css";
@@ -45,5 +46,16 @@ import "./variety-range.css";
 import "./variety-lenses.css";
 import "./discovery.css";
 import "./mobile-app.css";
-export const metadata: Metadata = { title: "Dharmik Foods | Groceries, Health & Beauty", description: "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday." };
+const siteDescription = "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday.";
+// Defaults for every page; pages override title, description, canonical and share image.
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: "Dharmik Foods | Groceries, Health & Beauty",
+  description: siteDescription,
+  applicationName: siteName,
+  openGraph: { type: "website", siteName, locale: "en_IN", images: [defaultShareImage] },
+  twitter: { card: "summary_large_image", images: [defaultShareImage.url] },
+  formatDetection: { telephone: false },
+};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f8f0" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider><LiveChat/></body></html>; }

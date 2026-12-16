@@ -5,6 +5,7 @@ import type { ProductFamily } from "../shared/families";
 import { rangeMatches } from "../shared/family-search";
 import { swatchFor } from "../shared/variety";
 import { Icon } from "./icons";
+import { OptimizedImage } from "./optimized-image";
 
 let familiesRequest: Promise<ProductFamily[]> | null = null;
 function loadFamilies() {
@@ -29,7 +30,7 @@ export function SearchRangeBanner({ query }: { query: string }) {
   return <div className={`search-range-banners${matches.length > 1 ? " has-two" : ""}`} aria-label="Matching ranges" role="region">{matches.map(({ family, varieties }, index) => {
     const dots = (varieties.length ? varieties : family.varieties || []).slice(0, 7);
     return <Link key={family.slug} href={`/families/${family.slug}${varieties.length ? "#varieties" : ""}`} className="search-range-banner" style={{ "--i": index } as CSSProperties}>
-      <span className="search-range-media"><img src={family.image_url || "/food/placeholder.svg"} alt="" width="320" height="240"/></span>
+      <span className="search-range-media"><OptimizedImage src={family.image_url || "/food/placeholder.svg"} alt="" width={320} height={240} sizes="320px" quality={75}/></span>
       <span className="search-range-copy">
         <span className="search-range-eyebrow">Range{family.local_name ? ` · ${family.local_name.split("·")[0].trim()}` : ""}</span>
         <strong>{family.name}</strong>

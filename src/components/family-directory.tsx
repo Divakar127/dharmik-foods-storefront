@@ -4,6 +4,8 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { familyFacetLabels, type FamilyVariety, type ProductFamily } from "../shared/families";
 import { highlightParts, searchFamilies } from "../shared/family-search";
 import { Icon } from "./icons";
+import { getImageProps } from "next/image";
+import { OptimizedImage, canOptimize } from "./optimized-image";
 
 function differBy(family: ProductFamily) {
   if (family.groups && family.groups.length > 1) return family.groups.slice(0, 3).join(" · ").toLocaleLowerCase();
@@ -55,20 +57,34 @@ export function VarietyStrip({ family, dots, cycle }: { family: ProductFamily; d
   </span>;
 }
 
+const cardSizes = "(max-width: 640px) 100vw, 480px";
+const heroSizes = "(max-width: 900px) 100vw, 720px";
+
 /** The card photo. When the active variety has its own photo it crossfades in; otherwise the family photo stays. */
-export function CardMedia({ family, dots, view }: { family: ProductFamily; dots: FamilyVariety[]; view: CycleView }) {
+export function CardMedia({ family, dots, view, priority = false }: { family: ProductFamily; dots: FamilyVariety[]; view: CycleView; priority?: boolean }) {
   const swatches = family.swatches || [];
   const imageFor = (index: number) => dots[index]?.image || family.image_url;
   const current = imageFor(view.index), previous = view.previous >= 0 ? imageFor(view.previous) : "";
+  const sizes = priority ? heroSizes : cardSizes;
   useEffect(() => {
     // Warm the cache with every variety photo so each crossfade starts with the image ready.
+    // Uses the same optimized srcset as the visible photo (not the full-size original) and
+    // waits until the browser is idle so it never competes with the first paint.
     const sources = [...new Set(dots.map(variety => variety.image).filter(Boolean))] as string[];
-    sources.forEach(source => { const image = new Image(); image.decoding = "async"; image.src = source; });
-  }, [dots]);
+    if (!sources.length) return;
+    const warm = () => sources.forEach(source => {
+      const { props } = getImageProps({ src: source, alt: "", width: 480, height: 300, sizes, quality: 75, unoptimized: !canOptimize(source) });
+      const image = new Image(); image.decoding = "async";
+      if (props.srcSet) { image.sizes = sizes; image.srcset = props.srcSet; }
+      image.src = props.src;
+    });
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 4000 }) : window.setTimeout(warm, 1500);
+    return () => { if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else window.clearTimeout(idle); };
+  }, [dots, sizes]);
   if (!current) return <span className="family-card-art" aria-hidden="true">{(swatches.length ? swatches : ["#c9b99a", "#a8865a", "#7a5236"]).map((colour, index) => <i key={index} style={{ background: colour }} />)}<b>{family.name.slice(0, 1)}</b></span>;
   return <>
-    {previous && previous !== current && <img key={`out-${view.step}`} className="family-card-photo is-out" src={previous} alt="" width="480" height="300" />}
-    <img key={current} className={`family-card-photo${view.step && previous !== current ? " is-in" : ""}`} src={current} alt="" width="480" height="300" loading="lazy" decoding="async" />
+    {previous && previous !== current && <OptimizedImage key={`out-${view.step}`} className="family-card-photo is-out" src={previous} alt="" width={480} height={300} sizes={sizes} quality={75} />}
+    <OptimizedImage key={current} className={`family-card-photo${view.step && previous !== current ? " is-in" : ""}`} src={current} alt="" width={480} height={300} sizes={sizes} quality={75} {...(priority && !view.step ? { fetchPriority: "high" as const, loading: "eager" as const } : { loading: "lazy" as const })} />
   </>;
 }
 

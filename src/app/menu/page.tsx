@@ -4,8 +4,10 @@ import { departmentMenus } from "../../shared/department-menu";
 import { shoppingHref } from "../../shared/taxonomy";
 import { Icon } from "../../components/icons";
 import "./menu.css";
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Shop | Dharmik Foods", description: "Browse our ranges and departments." };
+import { OptimizedImage } from "../../components/optimized-image";
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
+export const metadata = { alternates: { canonical: "/menu" }, title: "Shop | Dharmik Foods", description: "Browse our ranges and departments." };
 
 /** The Shop tab: ranges first, then every department as an expandable list. Built for phones; works anywhere. */
 export default async function ShopMenu() {
@@ -15,7 +17,7 @@ export default async function ShopMenu() {
     {families.length > 0 && <section className="shop-menu-ranges" aria-labelledby="menu-ranges">
       <div className="container shop-menu-section-head"><h2 id="menu-ranges">Our ranges</h2><Link href="/families">See all</Link></div>
       <ul className="shop-menu-range-list">{families.map(family => <li key={family.slug}><Link href={`/families/${family.slug}`}>
-        <img src={family.image_url || "/food/placeholder.svg"} alt="" loading="lazy"/><span>{family.name}</span><small>{family.variety_count} varieties</small>
+        <OptimizedImage src={family.image_url || "/food/placeholder.svg"} alt="" width={64} height={64} sizes="64px" quality={75} loading="lazy"/><span>{family.name}</span><small>{family.variety_count} varieties</small>
       </Link></li>)}</ul>
     </section>}
     <section className="container shop-menu-departments" aria-labelledby="menu-departments">

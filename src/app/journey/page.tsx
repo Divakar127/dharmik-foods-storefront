@@ -10,8 +10,9 @@ import "@fontsource/poppins/latin-700.css";
 import "../business-home.css";
 import "../about/about-story.css";
 import "./journey.css";
+import { OptimizedImage } from "../../components/optimized-image";
 
-export const metadata = { title: "Our Journey | About Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in Erode in 1985 and Shri Kannan to Dharmik Foods today." };
+export const metadata = { alternates: { canonical: "/journey" }, title: "Our Journey | About Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in Erode in 1985 and Shri Kannan to Dharmik Foods today." };
 
 const facts = [
   { value: "1985", label: "First store, Sangeetha Shopping Center, Erode" },
@@ -44,7 +45,7 @@ export default function JourneyPage() {
         </div>
         <figure className="jr-portrait">
           <span className="jr-portrait-year" aria-hidden="true">1985</span>
-          <img src="/brand/owner-thanushgaran.jpg" width="1155" height="727" alt="T. Thanushgaran, founder of Dharmik Foods, seated at his desk" fetchPriority="high" />
+          <OptimizedImage src="/brand/owner-thanushgaran.jpg" width={1155} height={727} alt="T. Thanushgaran, founder of Dharmik Foods, seated at his desk" sizes="(max-width: 900px) 100vw, 640px" quality={75} fetchPriority="high" loading="eager" />
           <figcaption><strong>T. Thanushgaran</strong><span>Founder, Dharmik Foods</span></figcaption>
         </figure>
       </div>

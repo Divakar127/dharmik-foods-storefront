@@ -12,7 +12,7 @@ export function FamilyHeroMedia({ family }: { family: ProductFamily }) {
   const cycle = useVarietyCycle(dots.length, 0);
   return <figure className="fh-media">
     <div className="fh-photo" role="img" aria-label={family.image_alt || `${family.name} varieties`}>
-      <CardMedia family={family} dots={dots} view={cycle.view} />
+      <CardMedia family={family} dots={dots} view={cycle.view} priority />
     </div>
     {dots.length > 1 && <div className="fh-float"><VarietyStrip family={family} dots={dots} cycle={cycle} /></div>}
   </figure>;

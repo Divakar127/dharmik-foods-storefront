@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BackgroundChooser } from "./background-chooser";
+import { OptimizedImage } from "./optimized-image";
+import { getImageProps } from "next/image";
 import { backdropScenes, backdropPreferenceKey, type BackdropScene } from "../shared/backdrop-scenes";
 
 // A single connected pantry illustration stays behind the readable content.
@@ -87,7 +89,7 @@ export function BotanicalBackdrop() {
   if (!active) return null;
   return <>
     <div ref={scene} className={`botanical-backdrop${paused ? " is-paused" : ""}`} aria-hidden="true">
-      <div className="botanical-scene">{selectedScene.video && !reduced && !videoFailed ? <video key={selected} ref={video} src={selectedScene.video} poster={selectedScene.src} muted playsInline loop preload="metadata" width="1280" height="854" tabIndex={-1} onError={() => setVideoFailed(true)}/> : <img src={selectedScene.src} alt="" width="1536" height="1024" fetchPriority="low"/>}</div>
+      <div className="botanical-scene">{selectedScene.video && !reduced && !videoFailed ? <video key={selected} ref={video} src={selectedScene.video} poster={getImageProps({ src: selectedScene.src, alt: "", width: 1280, height: 854, quality: 45 }).props.src} muted playsInline loop preload="metadata" width="1280" height="854" tabIndex={-1} onError={() => setVideoFailed(true)}/> : <OptimizedImage src={selectedScene.src} alt="" width={1536} height={1024} sizes="(max-width: 828px) 60vw, 1080px" quality={45} fetchPriority="low" loading="eager"/>}</div>
     </div>
     <BackgroundChooser selected={selected} choose={choose}/>
     {!reduced && <button type="button" className="background-motion-toggle" aria-label={paused ? "Play background animation" : "Pause background animation"} title={paused ? "Play background animation" : "Pause background animation"} onClick={() => {

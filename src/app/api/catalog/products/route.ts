@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { getProducts } from "../../../../lib/api";
 import { readCatalogFilters, catalogQuery, catalogPriceError } from "../../../../shared/catalog-state";
 
-export const dynamic = "force-dynamic";
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
 export async function GET(request: Request) {
   const filters = readCatalogFilters(new URL(request.url).searchParams);
   const error = catalogPriceError(filters);

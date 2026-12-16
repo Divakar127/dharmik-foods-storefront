@@ -1,2 +1,3 @@
 export { default } from "../../components/store-catalog";
-export const dynamic = "force-dynamic";
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;

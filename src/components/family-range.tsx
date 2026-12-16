@@ -9,6 +9,7 @@ import { CatalogSelect } from "./catalog-select";
 import { AddToCart } from "./commerce";
 import { FamilyComparison, comparisonKey } from "./family-comparison";
 import { Icon } from "./icons";
+import { OptimizedImage } from "./optimized-image";
 
 const anchor = (product: Product) => `variety-${product.id}`;
 
@@ -29,7 +30,7 @@ export function VarietyCard({ product, display, comparing, onCompare, onPackChan
     <div className="variety-card-band">
       {tag && <span>{tag}</span>}
       {selected.brand && <span className="variety-card-brand">{selected.brand}</span>}
-      <img src={imageFor(selected)} alt="" width="96" height="96" loading="lazy" />
+      <OptimizedImage src={imageFor(selected)} alt="" width={96} height={96} sizes="96px" quality={75} loading="lazy" />
     </div>
     <div className="variety-card-body">
       <h3><Link href={`/products/${selected.id}`}>{name}</Link></h3>

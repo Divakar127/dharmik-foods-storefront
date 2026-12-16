@@ -7,12 +7,18 @@ import { Icon } from "../../../components/icons";
 import { displayFor } from "../../../shared/families";
 import { anchorId, resolveLens } from "../../../shared/variety";
 import { Footer } from "../../../components/shell";
+import { absoluteUrl, defaultShareImage, siteName } from "../../../lib/site";
 import { money, type Product } from "../../../shared/catalog";
-export const dynamic = "force-dynamic";
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const family = await getFamily((await params).slug).catch(() => null);
-  return { title: family ? `${family.name}: ${family.variety_count} varieties | Dharmik Foods` : "Product family | Dharmik Foods", description: family?.introduction };
+  if (!family) return { title: "Product family | Dharmik Foods" };
+  const title = `${family.name}: ${family.variety_count} varieties | Dharmik Foods`;
+  const image = family.image_url && !/\.svg$/i.test(family.image_url) ? [{ url: absoluteUrl(family.image_url), alt: family.image_alt || family.name }] : [defaultShareImage];
+  return { title, description: family.introduction, alternates: { canonical: `/families/${family.slug}` },
+    openGraph: { type: "website", siteName, locale: "en_IN", title, description: family.introduction, url: `/families/${family.slug}`, images: image } };
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -5,9 +5,13 @@ export function hasCatalogQuery(params: BrowseParams) {
   return catalogKeys.some(key => key in params);
 }
 
+// Ad-click and campaign identifiers survive the redirect so ad platforms and
+// analytics can still attribute the visit.
+const campaignKey = /^(utm_[a-z_]+|gclid|gbraid|wbraid|fbclid|msclkid|ttclid)$/;
+
 export function catalogDestination(params: BrowseParams) {
   const query = new URLSearchParams();
-  for (const key of catalogKeys) {
+  for (const key of [...catalogKeys, ...Object.keys(params).filter(key => campaignKey.test(key))]) {
     const value = params[key];
     if (typeof value === "string") query.set(key, value);
     else if (value?.length) query.set(key, value[0]);

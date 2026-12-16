@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { shoppingDepartments, shoppingHref, featuredDepartments } from "../shared/taxonomy";
 import { Icon } from "./icons";
+import { OptimizedImage } from "./optimized-image";
 
 export function DepartmentBrowser({ compact=false }: { compact?:boolean }) {
   const groups = compact ? featuredDepartments.map(id=>shoppingDepartments.find(group=>group.id===id)!) : shoppingDepartments;
@@ -18,5 +19,5 @@ export function RangeStories() {
     {id:"pantry",eyebrow:"FOR THE EVERYDAY KITCHEN",title:"Start with the essentials.",image:"/food/photos/millet.webp",alt:"Millet grains",copy:"Grains, spices, oils and familiar ingredients for home cooking."},
     {id:"beauty",eyebrow:"A LITTLE EVERYDAY CARE",title:"Care, from head to toe.",image:"/about/beauty-care.webp",alt:"Illustrative personal care arrangement",copy:"Explore beauty and personal care for your daily routine."},
     {id:"fresh",eyebrow:"FROM THE PRODUCE AISLE",title:"Bring a little fresh home.",image:"/departments/fresh-produce.webp",alt:"Representative fresh vegetables in a woven basket",copy:"Find fruits and vegetables for the meals you love to make."}
-  ].map((story,index)=><Link href={shoppingHref(story.id)} key={story.id} className={`range-story range-story-${story.id}`} data-reveal style={{"--i":index} as CSSProperties}><div className="range-story-image"><img src={story.image} alt={story.alt} width="600" height="450" loading="lazy"/></div><div className="range-story-copy"><span className="eyebrow">{story.eyebrow}</span><h3>{story.title}</h3><p>{story.copy}</p><span className="range-story-action">Explore {shoppingDepartments.find(group=>group.id===story.id)!.short_name.toLowerCase()}<Icon name="arrow" size={16}/></span></div></Link>)}</div>;
+  ].map((story,index)=><Link href={shoppingHref(story.id)} key={story.id} className={`range-story range-story-${story.id}`} data-reveal style={{"--i":index} as CSSProperties}><div className="range-story-image"><OptimizedImage src={story.image} alt={story.alt} width={600} height={450} sizes="(max-width: 640px) 100vw, 460px" quality={75} loading="lazy"/></div><div className="range-story-copy"><span className="eyebrow">{story.eyebrow}</span><h3>{story.title}</h3><p>{story.copy}</p><span className="range-story-action">Explore {shoppingDepartments.find(group=>group.id===story.id)!.short_name.toLowerCase()}<Icon name="arrow" size={16}/></span></div></Link>)}</div>;
 }

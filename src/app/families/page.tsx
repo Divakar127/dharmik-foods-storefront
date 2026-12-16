@@ -2,8 +2,9 @@ import Link from "next/link";
 import { getFamilies } from "../../lib/api";
 import { FamilyDirectory } from "../../components/family-directory";
 import { Footer } from "../../components/shell";
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Product families | Dharmik Foods", description: "Search every variety we stock: horse gram, honey, heritage rice, millets, eggs and more." };
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
+export const metadata = { alternates: { canonical: "/families" }, title: "Product families | Dharmik Foods", description: "Search every variety we stock: horse gram, honey, heritage rice, millets, eggs and more." };
 
 export default async function Families() {
   let families: Awaited<ReturnType<typeof getFamilies>>["items"] = [], error = false;

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandMark, Icon } from "./icons";
 import { milestones } from "../shared/business-story";
+import { OptimizedImage } from "./optimized-image";
 
 type Visual = "founder" | "kannan" | "aisle" | "words" | "today";
 type Chapter = { label: string; heading: string; role: string; place: string; fact: [string, string]; visual: Visual; cta: string };
@@ -15,12 +16,12 @@ const chapters: Chapter[] = [
 
 /** Every visual sits in the same 4:3 frame, so photos, logos and mosaics can never stretch or overflow. */
 function Frame({ kind }: { kind: Visual }) {
-  if (kind === "founder") return <figure className="jr-frame jr-frame-photo"><img src="/brand/founder-in-store.jpg" alt="Archival portrait of founder T. Thanushgaran in a store aisle" width="715" height="440" loading="lazy" /><figcaption>From the archive</figcaption></figure>;
-  if (kind === "kannan") return <figure className="jr-frame jr-frame-logo"><span className="jr-frame-rings" aria-hidden="true" /><img src="/brand/kannan-restored.webp" alt="Restored historical Shri Kannan Departmental Store brand mark" width="1254" height="1254" loading="lazy" /><figcaption>The Shri Kannan mark, restored</figcaption></figure>;
-  if (kind === "aisle") return <figure className="jr-frame jr-frame-photo"><img src="/brand/retail-aisle.jpg" alt="Archival food and household-product aisles inside Shri Kannan" width="900" height="450" loading="lazy" /><figcaption>Inside Shri Kannan</figcaption></figure>;
+  if (kind === "founder") return <figure className="jr-frame jr-frame-photo"><OptimizedImage src="/brand/founder-in-store.jpg" alt="Archival portrait of founder T. Thanushgaran in a store aisle" width={715} height={440} sizes="(max-width: 900px) 100vw, 715px" quality={75} loading="lazy" /><figcaption>From the archive</figcaption></figure>;
+  if (kind === "kannan") return <figure className="jr-frame jr-frame-logo"><span className="jr-frame-rings" aria-hidden="true" /><OptimizedImage src="/brand/kannan-restored.webp" alt="Restored historical Shri Kannan Departmental Store brand mark" width={1254} height={1254} sizes="(max-width: 900px) 90vw, 560px" quality={75} loading="lazy" /><figcaption>The Shri Kannan mark, restored</figcaption></figure>;
+  if (kind === "aisle") return <figure className="jr-frame jr-frame-photo"><OptimizedImage src="/brand/retail-aisle.jpg" alt="Archival food and household-product aisles inside Shri Kannan" width={900} height={450} sizes="(max-width: 900px) 100vw, 900px" quality={75} loading="lazy" /><figcaption>Inside Shri Kannan</figcaption></figure>;
   if (kind === "words") return <figure className="jr-frame jr-frame-words"><div aria-hidden="true"><span>1985</span><i /><span>2020</span></div><p>Thirty-five years of building and running stores for Tamil Nadu’s households.</p></figure>;
   return <figure className="jr-frame jr-frame-today">
-    <div className="jr-mosaic"><img src="/food/photos/millet.webp" alt="" width="1000" height="667" loading="lazy" /><img src="/about/beauty-care.webp" alt="" width="1200" height="960" loading="lazy" /><img src="/food/photos/tea.webp" alt="" width="1000" height="667" loading="lazy" /></div>
+    <div className="jr-mosaic"><OptimizedImage src="/food/photos/millet.webp" alt="" width={1000} height={667} sizes="(max-width: 900px) 50vw, 400px" quality={75} loading="lazy" /><OptimizedImage src="/about/beauty-care.webp" alt="" width={1200} height={960} sizes="(max-width: 900px) 50vw, 400px" quality={75} loading="lazy" /><OptimizedImage src="/food/photos/tea.webp" alt="" width={1000} height={667} sizes="(max-width: 900px) 50vw, 400px" quality={75} loading="lazy" /></div>
     <span className="jr-frame-brand"><BrandMark variant="main" /></span>
     <figcaption>Organic · Health · Beauty</figcaption>
   </figure>;

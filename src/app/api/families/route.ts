@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getFamilies } from "../../../lib/api";
-export const dynamic = "force-dynamic";
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
 
 /** Published product families for client-side search (the phone search screen). Briefly cacheable. */
 export async function GET() {

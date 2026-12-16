@@ -11,8 +11,9 @@ import "../business-home.css";
 import "../about/about-story.css";
 import "../story-pages.css";
 
-export const dynamic = "force-dynamic";
-export const metadata = { title: "Our Range | Dharmik Foods", description: "Explore Dharmik’s fresh produce, pantry staples, wellness, beauty and household departments, with varieties to suit your everyday needs." };
+// Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
+export const revalidate = 0;
+export const metadata = { alternates: { canonical: "/range" }, title: "Our Range | Dharmik Foods", description: "Explore Dharmik’s fresh produce, pantry staples, wellness, beauty and household departments, with varieties to suit your everyday needs." };
 
 export default function RangePage() {
  return <><main id="main-content" className="business-home about-business story-page">

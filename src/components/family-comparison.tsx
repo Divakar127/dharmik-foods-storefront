@@ -5,6 +5,7 @@ import { unitPrice } from "../shared/unit-price";
 import { defaultDisplay, type FamilyDisplay } from "../shared/families";
 import { levelOf, levelWord, swatchFor, varietyName } from "../shared/variety";
 import { Icon } from "./icons";
+import { OptimizedImage } from "./optimized-image";
 
 export const comparisonKey = (product: Product) => product.variant_group || String(product.id);
 
@@ -48,7 +49,7 @@ export function FamilyComparison({ products, onRemove, onClear, limit = 3, displ
       <header><div><p className="eyebrow">SIDE BY SIDE</p><h2 id={`${id}-title`}>Find your favourite</h2></div><label className="variety-compare-toggle"><input type="checkbox" checked={onlyDiff} onChange={event => setOnlyDiff(event.target.checked)} />Show only what differs</label><button type="button" className="variety-compare-close" aria-label="Close comparison" onClick={() => setOpen(false)}><Icon name="close" size={21} /></button></header>
       <div className="variety-compare-scroll">
         <table>
-          <thead><tr><td />{products.map(product => <th key={comparisonKey(product)} scope="col"><img src={imageFor(product)} alt="" width="120" height="120" /><span><i style={{ background: swatchFor(product) }} aria-hidden="true" />{varietyName(product)}</span><button type="button" onClick={() => onRemove(product)}>Remove</button></th>)}</tr></thead>
+          <thead><tr><td />{products.map(product => <th key={comparisonKey(product)} scope="col"><OptimizedImage src={imageFor(product)} alt="" width={120} height={120} sizes="120px" quality={75} /><span><i style={{ background: swatchFor(product) }} aria-hidden="true" />{varietyName(product)}</span><button type="button" onClick={() => onRemove(product)}>Remove</button></th>)}</tr></thead>
           <tbody>{rows.map(row => <tr key={row.label} className={row.differs ? "is-different" : undefined}><th scope="row">{row.label}{row.differs && <small>differs</small>}</th>{row.values.map((value, index) => <td key={index}>{value || "—"}</td>)}</tr>)}</tbody>
         </table>
         {!rows.length && <p className="variety-compare-same">These varieties match on every detail we hold.</p>}
