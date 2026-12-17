@@ -9,6 +9,7 @@ import type { ProductFamily } from "../shared/families";
 import { rangeMatches } from "../shared/family-search";
 import { swatchFor } from "../shared/variety";
 import { OptimizedImage } from "./optimized-image";
+import { allDepartmentColumns } from "../shared/department-menu";
 
 type Suggestion = { id: number; name: string; image_url: string; sku: string };
 export function SearchBox({ initial = "" }: { initial?: string }) {
@@ -29,6 +30,19 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
   const ranges = term.length >= 2 && families.length ? rangeMatches(families, term).slice(0, 2) : [];
   const options = [...ranges.map(({ family, varieties }) => ({ key:`range-${family.slug}`, href:`/families/${family.slug}${varieties.length ? "#varieties" : ""}` })), ...items.slice(0, 5).map(product => ({ key:`product-${product.id}`, href:`/products/${product.id}` }))];
   useEffect(() => { setQuery(initial); }, [initial]);
+  // "/" focuses search from anywhere on the page, as on most modern stores.
+  useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      const input = document.getElementById("site-search") as HTMLInputElement | null;
+      if (!input || !input.offsetParent) return;
+      event.preventDefault(); input.focus(); input.select();
+    };
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
   useEffect(() => {
     const sync = (event: Event) => { if (typeof (event as CustomEvent).detail === "string") setQuery((event as CustomEvent<string>).detail); };
     window.addEventListener(catalogQueryEvent, sync);
@@ -73,6 +87,10 @@ export function SearchBox({ initial = "" }: { initial?: string }) {
       {query && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => { change(""); document.getElementById("site-search")?.focus(); }}><Icon name="close" size={17}/></button>}
       <button type="submit" className="search-submit" aria-label="Search catalog"><span>Search</span><Icon name="arrow" size={18}/></button>
     </form>
+    {open && term.length < 2 && <div className="search-suggestions search-panel search-browse" aria-label="Browse departments">
+      <p className="search-group-title">Browse departments</p>
+      <div className="search-browse-chips">{allDepartmentColumns.map(column => column.href && <Link key={column.title} href={column.href} onClick={() => setOpen(false)}>{column.title}</Link>)}</div>
+    </div>}
     {open && term.length >= 2 && (ranges.length > 0 || pending || error || items.length > 0 || queried) && <div className="search-suggestions search-panel" id="search-suggestions" role="listbox" aria-label="Search suggestions">
       {ranges.length > 0 && <div role="group" aria-labelledby="search-ranges-title"><p className="search-group-title" id="search-ranges-title">Ranges</p>{ranges.map(({ family, varieties }, index) => <Link key={family.slug} ref={element => { links.current[index] = element; }} id={`suggestion-${index}`} role="option" aria-selected={active === index} className="search-range-option" href={options[index].href} onClick={() => setOpen(false)}><OptimizedImage src={family.image_url || "/food/placeholder.svg"} alt="" width={52} height={52} sizes="52px" quality={75}/><span><strong>{family.name}</strong><small>{varieties.length ? `${varieties.slice(0, 3).map(variety => variety.name).join(", ")}${varieties.length > 3 ? ` +${varieties.length - 3}` : ""}` : `${family.variety_count} varieties to compare`}</small></span><span className="search-range-dots" aria-hidden="true">{(varieties.length ? varieties : family.varieties || []).slice(0, 5).map(variety => <i key={variety.name} style={{ background:swatchFor({ swatch:variety.swatch, variety_name:variety.name, name:variety.name }) }}/>)}</span><span className="search-range-cta">View range <Icon name="arrow" size={15}/></span></Link>)}</div>}
       {(items.length > 0 || pending || error || queried) && <div role="group" aria-labelledby="search-products-title"><p className="search-group-title" id="search-products-title">Products</p>

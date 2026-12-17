@@ -1,0 +1,18 @@
+/* Department circles: one shared, polished interaction — lift, ring, image zoom and a "go" badge. */
+.category-circle-link { display:grid; grid-template-areas:"media" "label"; justify-items:center; align-content:start; row-gap:10px; }
+.category-circle-media { grid-area:media; position:relative; border:0; outline:0; box-shadow:0 0 0 1px var(--border); transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1); }
+.category-circle-media>img { transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .35s; }
+.category-circle-label { grid-area:label; transition:color .2s; }
+.category-circle-go { grid-area:media; align-self:center; justify-self:center; z-index:1; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--surface); color:var(--control-ink); box-shadow:0 8px 20px -6px #0007; opacity:0; transform:scale(.6) rotate(-45deg); transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
+.category-circle-link:hover .category-circle-label,.category-circle-link:focus-visible .category-circle-label { color:var(--control-ink); text-decoration:none; }
+@media(hover:hover) {
+  .category-circle-link:hover .category-circle-media { transform:translateY(-6px); outline:0; box-shadow:0 0 0 3px var(--page-bg,#f8f8f0),0 0 0 5px var(--control-ink),0 18px 34px -14px #1a2a1f99; }
+  .category-circle-link:hover .category-circle-media>img { transform:scale(1.1); filter:brightness(.78) saturate(1.1); }
+  .category-circle-link:hover .category-circle-go { opacity:1; transform:translateY(-6px) scale(1) rotate(0); }
+}
+.category-circle-link:active .category-circle-media { transform:scale(.97); transition-duration:.1s; }
+.category-circle-link:focus-visible { outline:0; }
+.category-circle-link:focus-visible .category-circle-media { box-shadow:0 0 0 3px var(--page-bg,#f8f8f0),0 0 0 5px var(--control-ink); }
+.category-circle-assortment { box-shadow:0 0 0 1px var(--border); }
+@media(max-width:640px) { .category-circle-go { width:32px; height:32px; } .category-circle-link { row-gap:6px; } }
+@media(prefers-reduced-motion:reduce) { .category-circle-media,.category-circle-media>img,.category-circle-go { transition:none; } .category-circle-link:hover .category-circle-media { transform:none; } }

@@ -515,3 +515,49 @@
   .fh-stats dd { font-size: 20px; }
 }
 @media (max-width: 520px) { .fh-float .variety-strip-dots small { display: none; } .fh-float { width: calc(100% - 20px); } }
+
+/* Family carousel: smaller cards (5 across on laptops), continuous drift, edge fades and side arrows. */
+.family-carousel { position:relative; }
+.family-carousel.is-looping .family-carousel-track { scroll-snap-type:none; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%); mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%); }
+.family-carousel-track { gap:16px; padding:6px 2px 14px; }
+.family-carousel-item { flex:0 0 calc((100% - 64px) / 5); }
+.family-carousel .family-card { border-radius:16px; }
+.family-carousel .family-card-media { aspect-ratio:4 / 3; }
+.family-carousel .family-card-body { gap:6px; padding:12px 14px 14px; }
+.family-carousel .family-card-body > strong { font-size:16px; }
+.family-carousel .family-card-body > small { margin-top:-3px; font-size:12px; }
+.family-carousel .family-card-differ { font-size:12px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.family-carousel .family-card-swatches i { width:18px; height:18px; }
+.family-carousel .family-card-count { top:10px; left:10px; padding:4px 10px; font-size:12px; }
+.family-carousel .family-card-cta { padding-top:4px; font-size:13px; }
+.family-carousel .family-card-art b { font-size:64px; }
+.family-carousel-nav { position:absolute; top:calc(50% - 30px); z-index:3; display:grid; place-items:center; width:42px; height:42px; padding:0; border:0; border-radius:50%; background:var(--surface); color:var(--control-ink); box-shadow:0 8px 22px -8px #0006,0 0 0 1px var(--border); cursor:pointer; opacity:0; transition:opacity .2s,transform .2s,background .15s; }
+.family-carousel-nav.is-prev { left:-8px; } .family-carousel-nav.is-prev>svg { transform:rotate(180deg); }
+.family-carousel-nav.is-next { right:-8px; }
+.family-carousel:hover .family-carousel-nav,.family-carousel-nav:focus-visible { opacity:1; }
+.family-carousel-nav:hover { background:var(--control-ink); color:var(--surface); }
+.family-carousel-nav:active { transform:scale(.94); }
+.family-carousel-nav:focus-visible { outline:2px solid var(--control-ink); outline-offset:3px; }
+.family-carousel.is-in-view .family-carousel-item { animation-duration:.45s; animation-delay:calc(var(--fc-i, 0) * 50ms); }
+@media (max-width:1100px) { .family-carousel-item { flex-basis:calc((100% - 32px) / 3.3); } }
+@media (max-width:750px) { .family-carousel-item { flex-basis:calc((100% - 16px) / 2.3); } }
+@media (max-width:480px) { .family-carousel-track { gap:10px; } .family-carousel-item { flex-basis:58%; } .family-carousel .family-card-body > strong { font-size:15px; } .family-carousel-nav { display:none; } .family-carousel.is-looping .family-carousel-track { -webkit-mask-image:none; mask-image:none; } }
+@media (hover:none) { .family-carousel-nav { display:none; } }
+/* Compact carousel cards: shorter image, tight variety strip, no secondary copy. */
+.family-carousel .family-card-media { aspect-ratio:16 / 10; }
+.family-carousel .family-card-differ { display:none; }
+.family-carousel .variety-strip { gap:4px; padding:7px 10px 8px; border-radius:12px; }
+.family-carousel .variety-strip-dots { min-height:24px; gap:6px; }
+.family-carousel .variety-strip-stack { --dot:18px; --overlap:5px; }
+.family-carousel .variety-strip-glider { --dot:18px; }
+.family-carousel .variety-strip-name { height:20px; }
+.family-carousel .variety-strip-name em { font-size:13px; line-height:20px; }
+.family-carousel .family-card-cta { padding-top:2px; }
+/* Section heading on one tighter line. */
+.family-discovery { padding:24px 0; }
+.family-discovery .family-section-heading { align-items:center; margin-bottom:12px; }
+.family-discovery .family-section-heading h2 { font-size:clamp(22px,2.2vw,30px); line-height:1.2; }
+.family-discovery .family-section-heading h2 br { display:none; }
+.family-discovery .family-section-heading>p { max-width:420px; font-size:13px; line-height:1.6; }
+.family-discovery .family-carousel { margin-top:12px; }
+@media (max-width:640px) { .family-discovery .family-section-heading>p { margin-top:8px; } .family-discovery .family-section-heading h2 { font-size:21px; } }

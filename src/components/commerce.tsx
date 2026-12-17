@@ -4,8 +4,18 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import type { Cart, Customer } from "../shared/commerce";
 import { Icon } from "./icons";
 
+// Requests never hang silently: after 20 seconds they fail with a clear, retryable message.
+const requestTimeout = 20_000;
 export async function shopRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`/api/shop/${path}`, { ...init, headers: { "Content-Type": "application/json", ...init?.headers }, cache: "no-store" });
+  const timeout = AbortSignal.timeout(requestTimeout);
+  const signal = init?.signal && "any" in AbortSignal ? AbortSignal.any([init.signal, timeout]) : init?.signal || timeout;
+  let response: Response;
+  try { response = await fetch(`/api/shop/${path}`, { ...init, signal, headers: { "Content-Type": "application/json", ...init?.headers }, cache: "no-store" }); }
+  catch(reason) {
+    if (timeout.aborted && !init?.signal?.aborted) throw new Error("This is taking longer than usual. Check your connection and try again.");
+    if ((reason as Error).name === "AbortError") throw reason;
+    throw new Error("We couldn’t reach the store. Check your connection and try again.");
+  }
   const body = response.status === 204 ? null : await response.json();
   if (!response.ok) {
     const detail = body?.detail;

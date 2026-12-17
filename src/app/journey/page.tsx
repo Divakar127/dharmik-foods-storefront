@@ -12,10 +12,10 @@ import "../about/about-story.css";
 import "./journey.css";
 import { OptimizedImage } from "../../components/optimized-image";
 
-export const metadata = { alternates: { canonical: "/journey" }, title: "Our Journey | About Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in Erode in 1985 and Shri Kannan to Dharmik Foods today." };
+export const metadata = { alternates: { canonical: "/journey" }, title: "Our Journey | About Dharmik Foods", description: "Follow T. Thanushgaran’s retail journey, from Sangeetha in Erode in 1977 and Shri Kannan to Dharmik Foods today." };
 
 const facts = [
-  { value: "1985", label: "First store, Sangeetha Shopping Center, Erode" },
+  { value: "1977", label: "First store, Sangeetha Shopping Center, Erode" },
   { value: "1999", label: "Shri Kannan Departmental Store founded" },
   { value: "32", label: "Kannan stores across Tamil Nadu, as reported in 2018" },
   { value: "Today", label: "Dharmik Foods: organic, health & beauty" },
@@ -38,13 +38,13 @@ export default function JourneyPage() {
       <div className="container jr-hero-grid">
         <div className="jr-hero-copy" data-enter>
           <nav className="about-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/about">About Us</Link><span aria-hidden="true">/</span><span aria-current="page">Our journey</span></nav>
-          <p className="eyebrow">OUR JOURNEY · SINCE 1985</p>
+          <p className="eyebrow">OUR JOURNEY · SINCE 1977</p>
           <h1>Four decades of knowing what families need.</h1>
           <p className="jr-lead">From a single store in Erode to a name Coimbatore came to know, and now a new chapter in organic products, health and beauty.</p>
           <div className="jr-hero-actions"><a className="button" href="#chapter-0">Start the story <Icon name="arrow" size={16} /></a><Link className="text-link" href="/about">Back to About Us <Icon name="arrow" size={16} /></Link></div>
         </div>
         <figure className="jr-portrait">
-          <span className="jr-portrait-year" aria-hidden="true">1985</span>
+          <span className="jr-portrait-year" aria-hidden="true">1977</span>
           <OptimizedImage src="/brand/owner-thanushgaran.jpg" width={1155} height={727} alt="T. Thanushgaran, founder of Dharmik Foods, seated at his desk" sizes="(max-width: 900px) 100vw, 640px" quality={75} fetchPriority="high" loading="eager" />
           <figcaption><strong>T. Thanushgaran</strong><span>Founder, Dharmik Foods</span></figcaption>
         </figure>

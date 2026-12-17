@@ -2,19 +2,20 @@
 import { useEffect, useRef, useState } from "react";
 import type { ProductFamily } from "../shared/families";
 import { FamilyCard } from "./family-directory";
+import { Icon } from "./icons";
 
 /**
- * Product families in a continuous, looping row. With more than `loopAfter` families it advances one
- * card every `interval` ms and wraps seamlessly: the set is rendered twice, and whenever scrolling
- * settles inside the second copy the position jumps back by one set (an identical view), so every
- * card stays fully interactive on every lap. It keeps moving under the mouse; keyboard focus pauses
- * it, and touch or manual scrolling pause it briefly. Reduced-motion users get a still, swipeable row.
+ * Product families in a continuous, looping row. With more than `loopAfter` families the row drifts
+ * sideways at a steady pace from the moment it comes into view, so it is immediately clear there is
+ * more to see. The set is rendered twice and the position wraps by one set, so the loop is seamless and
+ * every card stays clickable. It keeps moving under the mouse; keyboard focus and touch pause it; manual scrolling pauses it
+ * briefly and it then resumes from wherever the reader left it. Reduced-motion users get a still row.
  */
-export function FamilyCarousel({ families, loopAfter = 5, interval = 4000 }: { families: ProductFamily[]; loopAfter?: number; interval?: number }) {
+export function FamilyCarousel({ families, loopAfter = 4, speed = 75 }: { families: ProductFamily[]; loopAfter?: number; speed?: number }) {
   const loop = families.length > loopAfter;
   const items = loop ? [...families, ...families] : families;
   const track = useRef<HTMLDivElement>(null);
-  const state = useRef({ focused: false, restUntil: 0, visible: false, animatingUntil: 0 });
+  const state = useRef({ focused: false, visible: false, restUntil: 0, position: 0 });
   const [ready, setReady] = useState(false), [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -22,52 +23,60 @@ export function FamilyCarousel({ families, loopAfter = 5, interval = 4000 }: { f
     if (!element) return;
     setReady(true);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const step = () => { const first = element.firstElementChild as HTMLElement | null; return first ? first.offsetWidth + parseFloat(getComputedStyle(element).columnGap || "0") : 0; };
-    const half = () => step() * families.length;
-
-    // Keep the reader on the original set: when scrolling settles in the copy, jump back by one set.
-    let settle: ReturnType<typeof setTimeout> | undefined;
-    const normalize = () => {
-      if (!loop || performance.now() < state.current.animatingUntil) return;
-      const width = half();
-      if (width && element.scrollLeft >= width - 2) element.scrollLeft -= width;
+    const half = () => {
+      const copy = element.children[families.length] as HTMLElement | undefined;
+      return copy ? copy.offsetLeft - (element.firstElementChild as HTMLElement).offsetLeft : 0;
     };
-    const onScroll = () => { clearTimeout(settle); settle = setTimeout(normalize, 140); };
+
+    // Manual scrolling (wheel, drag, arrows) takes over; the drift picks up from the new position.
+    const onScroll = () => {
+      const s = state.current;
+      // Our own writes land within a pixel of the tracked position; anything else is the reader.
+      if (Math.abs(element.scrollLeft - s.position) <= 2) return;
+      s.position = element.scrollLeft;
+      s.restUntil = performance.now() + 2500;
+    };
     element.addEventListener("scroll", onScroll, { passive: true });
 
-    const advance = () => {
-      const width = step();
-      if (!width) return;
-      if (element.scrollLeft >= half() - 2) element.scrollLeft -= half();
-      state.current.animatingUntil = performance.now() + 900;
-      element.scrollBy({ left: width, behavior: reduced.matches ? "instant" : "smooth" });
+    let frame = 0, last = performance.now();
+    const run = (now: number) => {
+      const s = state.current, delta = Math.min(now - last, 64); last = now;
+      const paused = !loop || reduced.matches || document.hidden || !s.visible || s.focused || now < s.restUntil;
+      if (!paused) {
+        const width = half();
+        s.position += speed * delta / 1000;
+        if (width && s.position >= width) s.position -= width;
+        element.scrollLeft = s.position;
+      }
+      frame = requestAnimationFrame(run);
     };
+    frame = requestAnimationFrame(run);
 
-    // One self-checking timer: it never stops, it just skips a beat whenever something should pause it.
-    let elapsed = 0;
-    const tick = setInterval(() => {
-      const s = state.current;
-      const paused = !loop || reduced.matches || document.hidden || !s.visible || s.focused || performance.now() < s.restUntil;
-      elapsed = paused ? 0 : elapsed + 250;
-      if (elapsed >= interval) { elapsed = 0; advance(); }
-    }, 250);
-
-    const observer = new IntersectionObserver(([entry]) => { state.current.visible = entry.isIntersecting; setInView(value => value || entry.isIntersecting); }, { threshold: .2 });
+    const observer = new IntersectionObserver(([entry]) => { state.current.visible = entry.isIntersecting; setInView(value => value || entry.isIntersecting); }, { threshold: .15 });
     observer.observe(element);
-    return () => { clearInterval(tick); clearTimeout(settle); observer.disconnect(); element.removeEventListener("scroll", onScroll); };
-  }, [loop, families.length, interval]);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); element.removeEventListener("scroll", onScroll); };
+  }, [loop, families.length, speed]);
 
-  const rest = (ms = 5000) => { state.current.restUntil = performance.now() + ms; };
+  const nudge = (direction: 1 | -1) => {
+    const element = track.current, card = element?.firstElementChild as HTMLElement | null;
+    if (!element || !card) return;
+    state.current.restUntil = performance.now() + 4000;
+    element.scrollBy({ left: direction * (card.offsetWidth + 16) * 2, behavior: "smooth" });
+  };
   if (!families.length) return null;
-  return <div className={`family-carousel${ready ? " is-ready" : ""}${inView ? " is-in-view" : ""}${loop ? " is-looping" : ""}`} aria-roledescription="carousel" aria-label="Product families">
+  return <div className={`family-carousel${ready ? " is-ready" : ""}${inView ? " is-in-view" : ""}${loop ? " is-looping" : ""}`} aria-roledescription="carousel" aria-label="Product families"
+>
+    {loop && <>
+      <button type="button" className="family-carousel-nav is-prev" aria-label="Previous product families" onClick={() => nudge(-1)}><Icon name="arrow" size={18}/></button>
+      <button type="button" className="family-carousel-nav is-next" aria-label="Next product families" onClick={() => nudge(1)}><Icon name="arrow" size={18}/></button>
+    </>}
     <div className="family-carousel-track" ref={track}
-      onPointerDown={event => { if (event.pointerType !== "mouse") rest(); }}
-      onWheel={() => rest()} onTouchMove={() => rest()}
+      onTouchStart={() => { state.current.restUntil = performance.now() + 4000; }}
       onFocus={event => { state.current.focused = event.target.matches(":focus-visible"); }}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) state.current.focused = false; }}>
       {items.map((family, index) => {
         const copy = index >= families.length;
-        return <div className="family-carousel-item" key={`${family.slug}-${index}`} style={{ ["--fc-i" as string]: Math.min(index, 5) }} aria-hidden={copy || undefined}
+        return <div className="family-carousel-item" key={`${family.slug}-${index}`} style={{ ["--fc-i" as string]: Math.min(index, 6) }} aria-hidden={copy || undefined}
           role={copy ? undefined : "group"} aria-roledescription={copy ? undefined : "slide"} aria-label={copy ? undefined : `${index + 1} of ${families.length}`}>
           <FamilyCard family={family} copy={copy} />
         </div>;

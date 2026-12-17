@@ -15,5 +15,5 @@ export const siteInfo: {
   phone: "",
   email: "",
   socialProfiles: [],
-  acceptedPayments: ["UPI", "Cards", "Cash"],
+  acceptedPayments: ["UPI", "Visa", "Mastercard", "RuPay", "Cash"],
 };

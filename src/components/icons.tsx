@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw" | "home" | "varieties";
+type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw" | "home" | "varieties" | "trash" | "box" | "logout" | "help" | "truck" | "lock" | "store";
 export type IconName = Name;
 const paths: Record<Name, React.ReactNode> = {
   "chevron-down": <path d="m6 9 6 6 6-6"/>,
@@ -25,6 +25,13 @@ const paths: Record<Name, React.ReactNode> = {
   shield: <><path d="m12 2 8 4v6c0 5-8 10-8 10s-8-5-8-10V6l8-4Z"/><path d="m8 12 3 3 5-6"/></>,
   leaf: <><path d="M20 3C8 2 2 8 5 15c3 7 15 2 15-12ZM4 21 15 9"/></>,
   close: <path d="m6 6 12 12M6 18 18 6"/>,
+  trash: <><path d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></>,
+  box: <><path d="m21 8-9-5-9 5 9 5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></>,
+  logout: <><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></>,
+  help: <><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></>,
+  truck: <><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></>,
+  lock: <><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></>,
+  store: <><path d="M3 9 5 4h14l2 5M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V9ZM5 13v8h14v-8M10 21v-5h4v5"/></>,
   filter: <><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/></>,
 };
 export function Icon({ name, size = 20, style }: { name: Name; size?: number; style?: CSSProperties }) {
