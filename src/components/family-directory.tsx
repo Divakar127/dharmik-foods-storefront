@@ -36,7 +36,7 @@ export function useVarietyCycle(count: number, offset: number) {
  * crossfades beneath. Moving the mouse across the circles scrubs to each variety. Decorative for
  * assistive tech: the card label lists the varieties.
  */
-export function VarietyStrip({ family, dots, cycle }: { family: ProductFamily; dots: FamilyVariety[]; cycle: ReturnType<typeof useVarietyCycle> }) {
+export function VarietyStrip({ family, dots, cycle, showName = true }: { family: ProductFamily; dots: FamilyVariety[]; cycle: ReturnType<typeof useVarietyCycle>; showName?: boolean }) {
   const { view, hold, setHold, show } = cycle;
   const extra = Math.max(0, family.variety_count - dots.length);
   const active = dots[view.index] || dots[0], previous = dots[view.previous];
@@ -49,10 +49,10 @@ export function VarietyStrip({ family, dots, cycle }: { family: ProductFamily; d
       {extra > 0 && <b>+{extra}</b>}
       <small>{family.variety_count} {family.variety_count === 1 ? "variety" : "varieties"}</small>
     </span>
-    <span className="variety-strip-name">
+    {showName && <span className="variety-strip-name">
       {previous && <em key={`out-${view.step}`} className="is-out">{previous.name}</em>}
       <em key={`in-${view.step}`} className={view.step ? "is-in" : undefined}>{active.name}</em>
-    </span>
+    </span>}
     {dots.length > 1 && <span className={`variety-strip-progress${hold ? " is-paused" : ""}`}><i key={view.step} /></span>}
   </span>;
 }
@@ -98,6 +98,9 @@ export function FamilyCard({ family, matches = [], query = "", copy = false }: {
   const cycle = useVarietyCycle(dots.length, family.sort_order);
   const varieties = `${family.variety_count} ${family.variety_count === 1 ? "variety" : "varieties"}`;
   const preview = all.slice(0, 3), more = Math.max(0, family.variety_count - preview.length);
+  // Outside search results the title follows the variety shown in the photo; the family name sits beneath.
+  const rolling = !matches.length && dots.length > 0;
+  const active = dots[cycle.view.index] || dots[0], previous = dots[cycle.view.previous];
   return <Link href={`/families/${family.slug}`} tabIndex={copy ? -1 : undefined} className={`family-card${matches.length ? " has-matches" : ""}`} aria-label={`${family.name}, ${varieties}${matches.length ? `, matching ${matches.map(item => item.name).join(", ")}` : all.length ? `: ${all.slice(0, 10).map(item => item.name).join(", ")}${family.variety_count > 10 ? " and more" : ""}` : ""}`}>
     <span className="family-card-media">
       <CardMedia family={family} dots={dots} view={cycle.view} />
@@ -108,10 +111,18 @@ export function FamilyCard({ family, matches = [], query = "", copy = false }: {
       </span>}
     </span>
     <span className="family-card-body">
-      <strong><Marked text={family.name} query={query} /></strong>
-      {family.local_name && <small lang="ta"><Marked text={family.local_name} query={query} /></small>}
+      {rolling ? <>
+        <strong className="family-card-title">
+          {previous && <em key={`out-${cycle.view.step}`} className="is-out">{previous.name}</em>}
+          <em key={`in-${cycle.view.step}`} className={cycle.view.step ? "is-in" : undefined}>{active.name}</em>
+        </strong>
+        <small className="family-card-family">{family.name}{family.local_name && <> · <span lang="ta">{family.local_name}</span></>}</small>
+      </> : <>
+        <strong><Marked text={family.name} query={query} /></strong>
+        {family.local_name && <small lang="ta"><Marked text={family.local_name} query={query} /></small>}
+      </>}
       {matches.length > 0 ? <span className="family-card-matches"><span>Matching {matches.length === 1 ? "variety" : "varieties"}</span>{matches.slice(0, 4).map(variety => <em key={variety.name}><i style={{ background: variety.swatch || "#b7a68a" }} aria-hidden="true" /><Marked text={variety.name} query={query} /></em>)}{matches.length > 4 && <em>+{matches.length - 4}</em>}</span>
-        : dots.length > 0 && <VarietyStrip family={family} dots={dots} cycle={cycle} />}
+        : dots.length > 0 && <VarietyStrip family={family} dots={dots} cycle={cycle} showName={false} />}
       {!matches.length && differ && <span className="family-card-differ">Differ by <b>{differ}</b></span>}
       <span className="family-card-cta">{matches.length ? `View in ${family.name}` : `Explore ${varieties}`}<Icon name="arrow" size={15} /></span>
     </span>

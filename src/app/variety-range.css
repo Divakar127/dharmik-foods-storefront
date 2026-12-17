@@ -561,3 +561,11 @@
 .family-discovery .family-section-heading>p { max-width:420px; font-size:13px; line-height:1.6; }
 .family-discovery .family-carousel { margin-top:12px; }
 @media (max-width:640px) { .family-discovery .family-section-heading>p { margin-top:8px; } .family-discovery .family-section-heading h2 { font-size:21px; } }
+/* Card title follows the variety in the photo; the family name sits beneath it. */
+.family-card-body > .family-card-title { position:relative; display:block; height:1.3em; overflow:hidden; --strip-ease:cubic-bezier(.22,.61,.36,1); }
+.family-card-title em { position:absolute; inset:0; font-style:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.family-card-title em.is-in { animation:strip-in .6s var(--strip-ease) both; }
+.family-card-title em.is-out { animation:strip-out .6s var(--strip-ease) both; }
+.family-card-family { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.family-card .family-card-photo { object-position:center; }
+@media (prefers-reduced-motion:reduce) { .family-card-title em.is-in { animation:none; } .family-card-title em.is-out { display:none; } }
