@@ -1,0 +1,126 @@
+/* Coupons, payment choice, order tracking, returns and reviews. */
+
+/* Promo code */
+.coupon-form { margin:20px 0 4px; }
+.coupon-form label { display:block; font-size:12px; font-weight:600; margin-bottom:8px; }
+.coupon-form>div { display:flex; gap:8px; }
+.coupon-form input { flex:1; min-width:0; border:1px solid var(--border); border-radius:6px; padding:10px 12px; background:var(--paper); color:var(--ink); font-size:13px; letter-spacing:.5px; text-transform:uppercase; }
+.coupon-form .quiet-button { border:1px solid var(--border); border-radius:6px; padding:0 14px; text-decoration:none; font-weight:600; }
+.coupon-error { color:var(--danger-text); font-size:12px; line-height:1.6; margin:8px 0 0; }
+.coupon-applied { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 4px; padding:12px 14px; border:1px dashed var(--success-border, var(--border)); border-radius:8px; background:var(--success-surface, var(--surface)); }
+.coupon-applied strong { display:block; font-size:13px; letter-spacing:.6px; }
+.coupon-applied small { display:block; color:var(--muted); font-size:11px; margin-top:3px; line-height:1.5; }
+.coupon-applied.is-invalid { border-color:var(--danger-text); background:transparent; }
+.coupon-applied.is-invalid small { color:var(--danger-text); }
+.bill-discount dd { color:var(--success-text); }
+.bill-discount small { color:var(--muted); font-weight:400; }
+
+/* Payment method + generic option cards */
+.payment-methods { border:0; padding:0; margin:20px 0; display:grid; gap:10px; }
+.payment-methods legend { font-size:12px; font-weight:600; margin-bottom:10px; padding:0; }
+.payment-methods label { display:flex; gap:12px; align-items:flex-start; padding:13px 14px; border:1px solid var(--border); border-radius:8px; cursor:pointer; font-weight:400; }
+.payment-methods label.is-selected { border-color:var(--brand); box-shadow:0 0 0 1px var(--brand) inset; }
+.payment-methods label:has(input:disabled) { opacity:.55; cursor:default; }
+.payment-methods input { margin-top:3px; accent-color:var(--brand); }
+.payment-methods strong { display:block; font-size:13px; }
+.payment-methods small { display:block; color:var(--muted); font-size:11px; margin-top:3px; line-height:1.5; }
+
+/* Order progress */
+.order-progress { margin:24px 0; }
+.order-progress-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.order-progress-head h2 { margin-bottom:6px; }
+.order-progress-head small { color:var(--muted); font-size:12px; }
+.progress-steps { list-style:none; padding:0; margin:22px 0; display:grid; grid-template-columns:repeat(5,1fr); counter-reset:step; }
+.progress-steps li { position:relative; text-align:center; font-size:11px; color:var(--muted); padding-top:26px; }
+.progress-steps li>span { position:absolute; top:0; left:50%; width:16px; height:16px; margin-left:-8px; border-radius:50%; border:2px solid var(--border); background:var(--paper); z-index:1; }
+.progress-steps li::before { content:""; position:absolute; top:7px; left:-50%; width:100%; height:2px; background:var(--border); }
+.progress-steps li:first-child::before { display:none; }
+.progress-steps li.is-done { color:var(--ink); font-weight:600; }
+.progress-steps li.is-done>span { border-color:var(--brand); background:var(--brand); }
+.progress-steps li.is-done::before { background:var(--brand); }
+.shipment-card { display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; padding:16px 18px; border-radius:8px; background:var(--surface); margin:16px 0; }
+.shipment-card small { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.8px; }
+.shipment-card strong { font-size:14px; }
+.shipment-card .button { margin-left:auto; }
+.shipment-scans { margin:10px 0 16px; font-size:12px; }
+.shipment-scans summary { cursor:pointer; color:var(--accent-text); }
+.shipment-scans ul { list-style:none; padding:0; margin:10px 0 0; }
+.shipment-scans li { padding:8px 0; border-bottom:1px solid var(--line); }
+.shipment-scans small { display:block; color:var(--muted); margin-top:3px; }
+.order-timeline { list-style:none; padding:0; margin:18px 0 0; }
+.order-timeline li { display:flex; gap:12px; position:relative; padding:0 0 16px; }
+.order-timeline li>span { flex:0 0 9px; height:9px; border-radius:50%; background:var(--brand); margin-top:5px; }
+.order-timeline li:not(:first-child)>span { background:var(--border); }
+.order-timeline li:not(:last-child)::after { content:""; position:absolute; left:4px; top:16px; bottom:0; width:1px; background:var(--line); }
+.order-timeline strong { display:block; font-size:13px; font-weight:500; }
+.order-timeline small { display:block; color:var(--muted); font-size:11px; margin-top:3px; }
+.refund-list { border-top:1px solid var(--line); margin-top:12px; padding-top:14px; font-size:13px; }
+.refund-list h3 { font-size:13px; margin-bottom:6px; }
+.refund-list p { margin:4px 0; color:var(--text-secondary); }
+.cancel-panel { margin:20px 0; }
+.cancel-panel label { display:flex; flex-direction:column; gap:8px; font-size:12px; font-weight:600; margin:14px 0; }
+.cancel-panel input,.return-form select,.return-form textarea,.review-form textarea,.review-form input { border:1px solid var(--border); border-radius:5px; padding:11px 12px; background:var(--paper); color:var(--ink); font-size:14px; font-weight:400; }
+.danger-button { background:var(--danger-text)!important; border-color:var(--danger-text)!important; }
+
+/* Returns */
+.returns-panel,.review-prompt { margin:24px 0; }
+.return-row { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+.return-row strong { display:block; font-size:13px; }
+.return-row small { display:block; color:var(--muted); font-size:11px; margin-top:3px; }
+.return-status { font-size:11px; font-weight:600; color:var(--accent-text); text-align:right; }
+.return-status.status-rejected { color:var(--danger-text); }
+.return-status.status-refunded,.return-status.status-replaced { color:var(--success-text); }
+.return-form fieldset { border:0; padding:0; margin:0; }
+.return-form legend { font-size:12px; font-weight:600; margin-bottom:8px; padding:0; }
+.return-item { flex-direction:row!important; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-weight:400!important; }
+.return-item small { display:block; }
+.return-item select { width:76px; }
+.review-prompt-links { display:flex; flex-wrap:wrap; gap:10px 22px; font-size:13px; }
+.review-prompt-links a { color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; }
+
+/* Ratings */
+.stars { position:relative; display:inline-block; line-height:1; letter-spacing:1px; white-space:nowrap; }
+.stars-empty { color:var(--border); }
+.stars-full { position:absolute; inset:0 auto 0 0; overflow:hidden; color:#e2a106; }
+.rating-badge { display:inline-flex; align-items:center; gap:6px; margin-top:6px; }
+.rating-badge small { font-size:11px; color:var(--muted); }
+.detail-rating { display:inline-block; margin:-4px 0 10px; }
+.product-reviews { border-top:1px solid var(--line); margin-top:48px; padding-top:40px; }
+.reviews-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+.reviews-head h2 { font-size:28px; margin-bottom:0; }
+.reviews-summary { display:flex; align-items:center; gap:12px; }
+.reviews-summary strong { font-size:36px; line-height:1; }
+.reviews-summary small { color:var(--muted); font-size:12px; }
+.rating-bars { list-style:none; padding:0; margin:22px 0; max-width:420px; }
+.rating-bars li { display:grid; grid-template-columns:34px 1fr 30px; gap:10px; align-items:center; font-size:12px; margin:6px 0; }
+.rating-bars .bar { height:8px; border-radius:4px; background:var(--surface); overflow:hidden; }
+.rating-bars .bar>span { display:block; height:100%; background:#e2a106; }
+.rating-bars small { color:var(--muted); text-align:right; }
+.review-cta { margin:18px 0; font-size:13px; }
+.review-cta .text-link { background:none; border:0; padding:0; color:var(--accent-text); text-decoration:underline; }
+.review-form { max-width:560px; }
+.star-picker { border:0; padding:0; margin:0; display:flex; gap:4px; align-items:center; }
+.star-picker legend { font-size:12px; font-weight:600; margin-bottom:8px; padding:0; }
+.star-picker label { cursor:pointer; font-size:30px!important; color:var(--border); flex-direction:row!important; }
+.star-picker label.is-on { color:#e2a106; }
+.star-picker input { position:absolute; opacity:0; width:1px; height:1px; }
+.star-picker label:has(input:focus-visible) { outline:3px solid var(--accent-border); outline-offset:2px; border-radius:4px; }
+.reviews-sort { display:flex; justify-content:flex-end; font-size:12px; }
+.reviews-sort select { margin-left:8px; border:1px solid var(--border); border-radius:5px; padding:6px 8px; background:var(--paper); color:var(--ink); }
+.review-list { list-style:none; padding:0; margin:12px 0; }
+.review-list>li { padding:20px 0; border-bottom:1px solid var(--line); }
+.review-meta { display:flex; align-items:center; gap:10px; }
+.review-meta strong { font-size:14px; }
+.review-list small { display:block; color:var(--muted); font-size:11px; margin:6px 0 10px; }
+.review-list p { font-size:14px; line-height:1.8; margin:0; white-space:pre-line; }
+.review-reply { margin:12px 0 0; padding:12px 14px; border-left:3px solid var(--brand); background:var(--surface); border-radius:0 6px 6px 0; }
+.review-reply strong { font-size:12px; }
+.review-reply p { font-size:13px!important; margin-top:4px!important; }
+.review-pages { display:flex; gap:16px; align-items:center; justify-content:center; font-size:12px; margin-top:16px; }
+
+@media(max-width:700px) {
+  .progress-steps li { font-size:9px; }
+  .shipment-card .button { margin-left:0; }
+  .reviews-head h2 { font-size:23px; }
+}
+@media print { .order-progress,.returns-panel,.review-prompt,.cancel-panel { display:none; } }

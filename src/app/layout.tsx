@@ -17,8 +17,12 @@ import type { Metadata, Viewport } from "next";
 import { defaultShareImage, siteName, siteUrl } from "../lib/site";
 import { SavedProvider } from "../components/saved";
 import { CommerceProvider } from "../components/commerce";
+import { LanguageProvider, languageInit } from "../shared/i18n";
+import { InstallApp } from "../components/install-app";
 import "./globals.css";
 import "./commerce.css";
+import "./operations.css";
+import "./growth.css";
 import "./experience.css";
 import "../shared/theme.css";
 import "./polish.css";
@@ -61,6 +65,8 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName, locale: "en_IN", images: [defaultShareImage] },
   twitter: { card: "summary_large_image", images: [defaultShareImage.url] },
   formatDetection: { telephone: false },
+  icons: { icon: [{ url: "/icons/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Dharmik", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f8f0" };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/></head><body><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider><LiveChat/></body></html>; }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/></body></html>; }

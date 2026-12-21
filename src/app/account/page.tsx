@@ -11,6 +11,8 @@ import type { Customer, Order } from "../../shared/commerce";
 import { ThemePreference } from "../../shared/theme";
 import { normalizePhone, validPhone } from "../../shared/phone";
 import { money } from "../../shared/catalog";
+import { BuyAgainRail, RepeatPlansCard, RewardsCard, WhatsAppPreferences } from "../../components/growth";
+import { LanguageSwitcher } from "../../shared/i18n";
 import "./account.css";
 
 function date(value: string) {
@@ -74,8 +76,8 @@ export default function Account() {
     setName(user.name); setPhone(user.phone || ""); setEditing(true); setNotice(""); setError("");
     document.getElementById("details")?.scrollIntoView({ block:"start", behavior:"smooth" });
   }
-  const filteredOrders = orders.filter(order => orderFilter === "all" || (orderFilter === "paid" ? order.payment_status === "paid" : order.payment_status !== "paid"));
-  const awaiting = orders.filter(order => order.payment_status !== "paid").length;
+  const filteredOrders = orders.filter(order => orderFilter === "all" || (orderFilter === "paid" ? order.payment_status !== "unpaid" : order.payment_status === "unpaid"));
+  const awaiting = orders.filter(order => order.payment_status === "unpaid").length;
   const cartCount = cart?.item_count || 0;
   const stats: Stat[] = [
     { label:"Orders placed", value:ordersLoading ? "–" : orders.length, icon:"box", href:"#orders" },
@@ -127,20 +129,27 @@ export default function Account() {
           <section className="account-card account-orders" id="orders" aria-labelledby="account-orders-title">
             <div className="account-card-heading">
               <div><h2 id="account-orders-title">Your orders</h2><p>Payment status, bills and order details.</p></div>
-              {orders.length > 0 && <div className="account-order-tabs" role="group" aria-label="Filter order history">{[{value:"all",label:"All"},{value:"pending",label:"To pay"},{value:"paid",label:"Paid"}].map(option => <button type="button" key={option.value} aria-pressed={orderFilter === option.value} onClick={() => setOrderFilter(option.value)}>{option.label}</button>)}</div>}
+              {orders.length > 0 && <div className="account-order-tabs" role="group" aria-label="Filter order history">{[{value:"all",label:"All"},{value:"pending",label:"To pay"},{value:"paid",label:"Placed"}].map(option => <button type="button" key={option.value} aria-pressed={orderFilter === option.value} onClick={() => setOrderFilter(option.value)}>{option.label}</button>)}</div>}
             </div>
             {ordersLoading ? <div className="account-skeleton is-rows" role="status" aria-label="Loading your orders"><span/><span/><span/></div>
             : ordersError ? <div className="account-orders-empty" role="alert"><h3>We couldn’t load your orders</h3><p>{ordersError}</p><button type="button" className="button" onClick={() => setOrdersAttempt(value => value + 1)}>Try again</button></div>
             : orders.length === 0 ? <div className="account-orders-empty"><span className="account-empty-icon"><Icon name="box" size={28}/></span><h3>No orders yet</h3><p>When you place an order, you can follow its payment and download the bill here.</p><Link href="/products" className="button">Start shopping <Icon name="arrow" size={15}/></Link></div>
             : filteredOrders.length === 0 ? <div className="account-orders-empty"><h3>No matching orders</h3><p>Choose another status to see more.</p></div>
-            : <div className="account-order-list">{filteredOrders.map(order => { const paid = order.payment_status === "paid"; return <Link key={order.id} href={`/orders/${order.id}`} className="account-order-row">
+            : <div className="account-order-list">{filteredOrders.map(order => { const paid = order.payment_status !== "unpaid"; return <Link key={order.id} href={`/orders/${order.id}`} className="account-order-row">
                 <span className="account-order-thumb" aria-hidden="true"><Icon name="box" size={20}/></span>
                 <div className="account-order-info"><strong>Order {order.number}</strong><small>Placed {date(order.created_at)} · {itemLabel(order)}</small></div>
-                <span className={`account-payment-status ${paid ? "paid" : "pending"}`}><i/>{paid ? (order.fulfillment_status === "review_required" ? "Paid · Store review" : "Paid") : "Awaiting payment"}</span>
+                <span className={`account-payment-status ${paid ? "paid" : "pending"}`}><i/>{paid ? (order.status_label || "Paid") + (order.payment_method === "cod" && order.payment_status === "cod_pending" ? " · Pay on delivery" : "") : "Awaiting payment"}</span>
                 <strong className="account-order-total">{money(order.total)}</strong>
                 <Icon name="arrow" size={17}/>
               </Link>; })}</div>}
           </section>
+
+          <RepeatPlansCard/>
+          <BuyAgainRail/>
+          <div className="account-columns">
+            <RewardsCard/>
+            <WhatsAppPreferences/>
+          </div>
 
           <div className="account-columns">
             <section className="account-card" id="details" aria-labelledby="account-details-title">
@@ -160,6 +169,7 @@ export default function Account() {
             <section className="account-card account-preferences" id="preferences" aria-labelledby="account-preferences-title">
               <div className="account-card-heading"><div><h2 id="account-preferences-title">Preferences &amp; security</h2><p>How the store looks and how you sign in.</p></div></div>
               <ThemePreference/>
+              <LanguageSwitcher className="account-language"/>
               <div className="account-security"><span className="account-security-icon"><Icon name="shield" size={18}/></span><div><strong>WhatsApp sign-in</strong><small>{user.phone_verified ? "We send a one-time code to your verified number. No password to remember." : "Verify your number to sign in with a one-time code."}</small></div></div>
               <button type="button" className="account-signout-button" disabled={saving || signingOut} onClick={() => void logout()}><Icon name="logout" size={16}/>{signingOut ? "Signing out…" : "Sign out of this device"}</button>
             </section>

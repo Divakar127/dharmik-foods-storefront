@@ -9,11 +9,16 @@ import { Icon } from "../../components/icons";
 import { money } from "../../shared/catalog";
 import { allDepartmentColumns } from "../../shared/department-menu";
 import { OptimizedImage } from "../../components/optimized-image";
+import { CouponBox, DiscountLine } from "../../components/coupon-box";
+import { PointsLine, PointsToggle, Recommendations } from "../../components/growth";
+import { useT } from "../../shared/i18n";
 
 const steps = ["Cart", "Delivery", "Payment"];
 
 export default function CartPage() {
-  const { cart, loading, error: serviceError, busy, pendingProductIds, change, refresh } = useCommerce();
+  const { cart, user, loading, error: serviceError, busy, pendingProductIds, change, refresh } = useCommerce();
+  const { t } = useT();
+  const itemsLabel = (n: number) => n === 1 ? t("cart.item") : t("cart.items", { n });
   const { ids: savedIds, ready: savedReady, toggle } = useSaved();
   const [error, setError] = useState(""), [refreshing, setRefreshing] = useState(false);
   async function update(id: number, quantity: number) { setError(""); try { await change(id, quantity); } catch(e) { setError((e as Error).message); } }
@@ -30,7 +35,7 @@ export default function CartPage() {
     <div className="cart-topbar">
       <div className="cart-topbar-title">
         <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span>Cart</span></nav>
-        <h1>Your cart {!loading && <span className="cart-count-chip">{count} {count === 1 ? "item" : "items"}</span>}</h1>
+        <h1>{t("cart.title")} {!loading && <span className="cart-count-chip">{itemsLabel(count)}</span>}</h1>
       </div>
       <ol className="cart-steps" aria-label="Checkout progress">{steps.map((step, index) => <li key={step} className={index === 0 ? "is-current" : undefined} aria-current={index === 0 ? "step" : undefined}><span>{index + 1}</span><em>{step}</em></li>)}</ol>
       {busy && <span className="cart-topbar-saving" role="status"><span className="inline-spinner" aria-hidden="true"/>Saving…</span>}
@@ -39,10 +44,10 @@ export default function CartPage() {
     {loading ? <div className="cart-skeleton" role="status" aria-label="Loading your cart"><div>{[0, 1, 2].map(index => <span key={index}><i/><b/><b/></span>)}</div><aside/></div>
     : !hasItems ? <section className="cart-empty" aria-labelledby="cart-empty-title">
         <span className="cart-empty-icon" aria-hidden="true"><Icon name="cart" size={30}/></span>
-        <h2 id="cart-empty-title">Your cart is empty</h2>
-        <p>Discover traditional staples and everyday favourites.</p>
+        <h2 id="cart-empty-title">{t("cart.emptyTitle")}</h2>
+        <p>{t("cart.emptyText")}</p>
         <div className="cart-empty-actions">
-          <Link href="/products#catalog" className="button">Explore the range <Icon name="arrow" size={15}/></Link>
+          <Link href="/products#catalog" className="button">{t("cart.explore")} <Icon name="arrow" size={15}/></Link>
           {savedReady && savedIds.length > 0 && <Link href="/saved" className="cart-secondary-button"><Icon name="heart" size={16}/>Wishlist ({savedIds.length})</Link>}
         </div>
         <div className="cart-empty-departments"><p>Shop by department</p><div>{allDepartmentColumns.map(column => column.href && <Link key={column.title} href={column.href}>{column.title}</Link>)}</div></div>
@@ -56,8 +61,8 @@ export default function CartPage() {
             <p className="cart-line-meta">{[line.variant_label && line.variant_label !== line.pack_size ? line.variant_label : "", line.pack_size, `${money(line.unit_price)} each`].filter(Boolean).join(" · ")}</p>
             {!line.available && <p className="line-error">This quantity isn’t available. Update or remove it.</p>}
             <div className="cart-line-actions">
-              <button type="button" disabled={pending} onClick={() => void moveToWishlist(line.product_id)}><Icon name="heart" size={14}/><span className="label-long">Save for later</span><span className="label-short">Save</span></button>
-              <button type="button" disabled={pending} onClick={() => void update(line.product_id, 0)}><Icon name="trash" size={14}/>Remove</button>
+              <button type="button" disabled={pending} onClick={() => void moveToWishlist(line.product_id)}><Icon name="heart" size={14}/><span className="label-long">{t("cart.saveLater")}</span><span className="label-short">Save</span></button>
+              <button type="button" disabled={pending} onClick={() => void update(line.product_id, 0)}><Icon name="trash" size={14}/>{t("cart.remove")}</button>
             </div>
           </div>
           <div className="quantity-control" role="group" aria-label={`Quantity for ${line.name}`}>
@@ -67,18 +72,23 @@ export default function CartPage() {
           </div>
           <strong className="cart-line-total">{money(line.line_total)}</strong>
         </article>; })}
-        <div className="cart-lines-foot"><Link href="/products#catalog"><Icon name="arrow" size={14} style={{ transform:"rotate(180deg)" }}/>Continue shopping</Link></div>
+        <div className="cart-lines-foot"><Link href="/products#catalog"><Icon name="arrow" size={14} style={{ transform:"rotate(180deg)" }}/>{t("cart.continue")}</Link></div>
+        <Recommendations source="cart"/>
       </section>
       <aside className="bill-summary" aria-label="Order summary" aria-busy={busy}>
-        <h2>Order summary</h2>
+        <h2>{t("cart.summary")}</h2>
         <dl>
-          <div><dt>Subtotal <small>({count} {count === 1 ? "item" : "items"})</small></dt><dd>{money(cart!.subtotal)}</dd></div>
-          <div><dt>Delivery</dt><dd className={shippingFree ? "is-free" : undefined}>{shippingFree ? "Free" : money(cart!.shipping)}</dd></div>
-          <div className="bill-total"><dt>Total</dt><dd>{busy ? <span className="bill-total-updating"><span className="inline-spinner" aria-hidden="true"/>Updating</span> : money(cart!.total)}</dd></div>
+          <div><dt>{t("cart.subtotal")} <small>({itemsLabel(count)})</small></dt><dd>{money(cart!.subtotal)}</dd></div>
+          <DiscountLine discount={cart!.discount} code={cart!.coupon?.code}/>
+          <PointsLine discount={cart!.points_discount} points={cart!.points?.points_used}/>
+          <div><dt>{t("cart.delivery")}</dt><dd className={shippingFree ? "is-free" : undefined}>{shippingFree ? t("cart.free") : money(cart!.shipping)}</dd></div>
+          <div className="bill-total"><dt>{t("cart.total")}</dt><dd>{busy ? <span className="bill-total-updating"><span className="inline-spinner" aria-hidden="true"/>Updating</span> : money(cart!.total)}</dd></div>
         </dl>
+        <CouponBox cart={cart!}/>
+        {user && <PointsToggle cart={cart!}/>}
         {cart!.issues.length > 0 && <div role="alert" className="cart-issues">{cart!.issues.map(i => <p key={i}>{i}</p>)}</div>}
         {busy ? <button className="button full-button" disabled aria-busy="true"><span className="inline-spinner" aria-hidden="true"/>Updating cart…</button>
-        : cart!.can_checkout ? <Link href="/checkout" className="button full-button">Proceed to checkout <Icon name="arrow" size={16}/></Link>
+        : cart!.can_checkout ? <Link href="/checkout" className="button full-button">{t("cart.checkout")} <Icon name="arrow" size={16}/></Link>
         : <button className="button full-button" disabled>Review unavailable items</button>}
         <ul className="cart-assurances">
           <li><Icon name="lock" size={15}/>Secure online payment</li>

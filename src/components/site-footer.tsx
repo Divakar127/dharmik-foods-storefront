@@ -4,6 +4,7 @@ import { SiteBrand } from "./site-brand";
 import { PaymentMarks } from "./payment-marks";
 import { Lock, ShieldCheck } from "lucide-react";
 import { siteInfo } from "../shared/site-info";
+import { LanguageSwitcher } from "../shared/i18n";
 import "./site-footer.css";
 
 const promises: { icon: IconName; title: string; text: string }[] = [
@@ -52,7 +53,7 @@ export function SiteFooter() {
 
     <div className="company-footer-bottom"><div className="container">
       <span>© {new Date().getFullYear()} Dharmik Foods. All rights reserved.</span>
-      <nav aria-label="Footer legal"><Link href="/privacy">Privacy</Link><Link href="/image-credits">Credits</Link><Link href="/contact">Contact</Link></nav>
+      <LanguageSwitcher className="footer-language"/><nav aria-label="Footer legal"><Link href="/privacy">Privacy</Link><Link href="/image-credits">Credits</Link><Link href="/contact">Contact</Link></nav>
       <a className="company-footer-top-link" href="#main-content" aria-label="Back to top"><Icon name="arrow" size={16} style={{ transform:"rotate(-90deg)" }}/><span>Back to top</span></a>
     </div></div>
   </footer>;

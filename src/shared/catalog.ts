@@ -9,6 +9,7 @@ export type Product = {
   storage: string; origin: string; image_url: string; image_credit?: string; image_source?: string; stock: number; location: string;
   best_before: string | null; status: "draft" | "published"; available: boolean;
   protein_g: string; fibre_g: string; sugar_g: string; nutrition_basis: string;
+  rating_average?: number | null; rating_count?: number;
   gallery_images?: string[]; search_aliases?: string[]; sugar_smart?: boolean; glycemic_index?: number | null; glycemic_source?: string; carbohydrate_g?: string | null;
 };
 export type ProductPage = { items: Product[]; total: number; page: number; page_size: number; search_suggestions?: string[] };

@@ -8,8 +8,16 @@ async function proxy(request: Request, { params }: { params: Promise<{ path: str
     return NextResponse.json({ detail: "Invalid request origin" }, { status: 403 });
   }
   const route = (await params).path.join("/");
-  const allowed: Record<string, string[]> = { "vendors/applications": ["POST"], "vendors/status": ["POST"], "contact/enquiries": ["POST"], "payments/config": ["GET"], "delivery/check": ["GET"], "delivery/config": ["GET"], "delivery/places": ["GET"], "delivery/place": ["POST"], "delivery/location": ["POST"], "auth/whatsapp/start": ["POST"], "auth/whatsapp/verify": ["POST"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/name": ["PATCH"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], orders: ["GET", "POST"] };
-  if (!(allowed[route] || (/^orders\/[a-f0-9]{32}$/.test(route) ? ["GET"] : /^orders\/[a-f0-9]{32}\/payment(?:\/(?:verify|status))?$/.test(route) ? ["POST"] : [])).includes(request.method)) {
+  const allowed: Record<string, string[]> = { "vendors/applications": ["POST"], "vendors/status": ["POST"], "contact/enquiries": ["POST"], "payments/config": ["GET"], "delivery/check": ["GET"], "delivery/config": ["GET"], "delivery/places": ["GET"], "delivery/place": ["POST"], "delivery/location": ["POST"], "auth/whatsapp/start": ["POST"], "auth/whatsapp/verify": ["POST"], "search/suggestions": ["GET"], "newsletter/subscribe": ["POST"], "newsletter/unsubscribe": ["POST"], "auth/config": ["GET"], "auth/name": ["PATCH"], "auth/me": ["GET", "PATCH"], "auth/logout": ["POST"], cart: ["GET"], "cart/items": ["PUT"], "cart/coupon": ["PUT"], orders: ["GET", "POST"], "delivery/slots": ["GET"], "cart/points": ["PUT"], "cart/recommendations": ["GET"], "account/rewards": ["GET"], "account/referral": ["POST"], "account/preferences": ["GET", "PUT"], "account/buy-again": ["GET"], "account/repeat-plans": ["GET"] };
+  const dynamicRoute = /^orders\/[a-f0-9]{32}$/.test(route) ? ["GET"]
+    : /^orders\/[a-f0-9]{32}\/(?:payment(?:\/(?:verify|status))?|cancel)$/.test(route) ? ["POST"]
+    : /^orders\/[a-f0-9]{32}\/returns$/.test(route) ? ["GET", "POST"]
+    : /^orders\/[a-f0-9]{32}\/(?:reorder|repeat)$/.test(route) ? ["POST"]
+    : /^products\/\d{1,9}\/recommendations$/.test(route) ? ["GET"]
+    : /^account\/repeat-plans\/[a-f0-9]{32}$/.test(route) ? ["DELETE"]
+    : /^products\/\d{1,9}\/reviews$/.test(route) ? ["GET"]
+    : /^products\/\d{1,9}\/reviews\/me$/.test(route) ? ["GET", "PUT"] : [];
+  if (!(allowed[route] || dynamicRoute).includes(request.method)) {
     return NextResponse.json({ detail: "Not found" }, { status: 404 });
   }
   const headers = await shopHeaders();
@@ -41,4 +49,4 @@ async function proxy(request: Request, { params }: { params: Promise<{ path: str
     return response;
   } catch { return NextResponse.json({ detail: "The shop service is unavailable. Please try again shortly." }, { status: 502 }); }
 }
-export { proxy as GET, proxy as PUT, proxy as POST, proxy as PATCH };
+export { proxy as GET, proxy as PUT, proxy as POST, proxy as PATCH, proxy as DELETE };
