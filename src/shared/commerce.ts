@@ -1,4 +1,4 @@
-export type Customer = { id: string; name: string; email: string; phone: string; phone_verified: boolean; profile_complete: boolean; needs_name?: boolean; created_at: string };
+export type Customer = { id: string; name: string; email: string; email_verified?: boolean; phone: string; phone_verified: boolean; profile_complete: boolean; needs_name?: boolean; created_at: string };
 export type CartLine = { variant_label?: string; product_id: number; quantity: number; name: string; sku: string; pack_size: string; image_url: string; unit_price: string; line_total: string; stock: number; available: boolean };
 export type CartCoupon = { code: string; valid: boolean; message: string; label: string; description: string };
 export type CartPoints = { enabled: boolean; balance: number; usable_points: number; applied: boolean; points_used: number; discount: string; point_value: string; min_redeem_points: number; max_redeem_percent: number };

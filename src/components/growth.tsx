@@ -41,7 +41,7 @@ export function PointsLine({ discount, points }: { discount?: string; points?: n
 }
 
 /* Checkout: delivery slot --------------------------------------------------- */
-export type SlotValue = { date: string; window_id: string } | null;
+export type SlotValue = { date: string; window_id: string; label?: string } | null;
 
 export function SlotPicker({ value, onChange, disabled }: { value: SlotValue; onChange: (value: SlotValue) => void; disabled?: boolean }) {
   const { t } = useT();
@@ -70,7 +70,7 @@ export function SlotPicker({ value, onChange, disabled }: { value: SlotValue; on
         <div>{day.windows.map(w => {
           const selected = value?.date === day.date && value.window_id === w.id;
           return <label key={w.id} className={`slot-option${selected ? " is-selected" : ""}${w.available ? "" : " is-full"}`}>
-            <input type="radio" name="delivery-slot" required checked={selected} disabled={!w.available} onChange={() => onChange({ date: day.date, window_id: w.id })}/>
+            <input type="radio" name="delivery-slot" required checked={selected} disabled={!w.available} onChange={() => onChange({ date: day.date, window_id: w.id, label: `${day.relative || day.label} · ${w.label}, ${w.start}–${w.end}` })}/>
             <span><strong>{w.label}</strong><small>{w.start}–{w.end}</small><em>{w.available ? (w.remaining <= 5 ? t("slots.left", { n: w.remaining }) : "") : t("slots.full")}</em></span>
           </label>;
         })}</div>

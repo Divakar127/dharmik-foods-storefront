@@ -1,0 +1,31 @@
+/* Promo code: a quiet disclosure that opens into one joined field, and a ticket once applied. */
+.promo { margin:18px 0 16px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.promo-toggle { display:flex; align-items:center; gap:10px; width:100%; min-height:52px; padding:0 2px; border:0; background:none; color:var(--text-strong); font:inherit; font-size:14px; font-weight:600; text-align:left; cursor:pointer; }
+.promo-toggle>svg:first-child { color:var(--action-primary); flex-shrink:0; }
+.promo-toggle>span { flex:1; }
+.promo-chevron { color:var(--text-secondary); transition:transform .2s; }
+.promo.is-open .promo-chevron { transform:rotate(180deg); }
+.promo-toggle:focus-visible { outline:2px solid var(--action-primary); outline-offset:2px; border-radius:8px; }
+.promo-form { padding:0 0 16px; }
+.promo-field { display:flex; align-items:center; height:48px; padding:4px; border:1px solid var(--control-border, var(--border)); border-radius:12px; background:var(--surface); transition:border-color .15s,box-shadow .15s; }
+.promo-field:focus-within { border-color:var(--action-primary); box-shadow:0 0 0 3px color-mix(in srgb,var(--action-primary) 18%,transparent); }
+.promo-field.has-error { border-color:var(--danger-text, #b42318); }
+.promo-field input { flex:1; min-width:0; height:100%; padding:0 10px; border:0; outline:0; background:transparent; color:var(--text-strong); font:inherit; font-size:14px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; box-shadow:none; }
+.promo-field input::placeholder { font-weight:400; letter-spacing:0; text-transform:none; color:var(--text-secondary); opacity:.8; }
+.promo-field button { display:inline-grid; place-items:center; min-width:76px; height:100%; padding:0 16px; border:0; border-radius:9px; background:var(--action-primary); color:#fff; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; transition:background .15s,opacity .15s; }
+.promo-field button:hover:not(:disabled) { background:var(--action-hover, var(--action-primary)); }
+.promo-field button:disabled { opacity:.45; cursor:default; }
+.promo-error { margin:8px 2px 0; color:var(--danger-text, #b42318); font-size:12.5px; line-height:1.5; }
+
+.promo-applied { display:flex; align-items:center; gap:12px; margin:18px 0 16px; padding:12px 12px 12px 14px; border:1px dashed var(--success-border, var(--border)); border-radius:12px; background:var(--success-surface, var(--surface)); }
+.promo-applied-icon { display:grid; place-items:center; flex-shrink:0; width:30px; height:30px; border-radius:50%; background:var(--success-text, var(--action-primary)); color:#fff; }
+.promo-applied-copy { flex:1; min-width:0; }
+.promo-applied-code { display:block; color:var(--text-strong); font-size:14px; font-weight:700; letter-spacing:.08em; }
+.promo-applied small { display:block; margin-top:2px; color:var(--success-text, var(--text-secondary)); font-size:12.5px; line-height:1.4; }
+.promo-remove { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:var(--text-secondary); cursor:pointer; }
+.promo-remove:hover:not(:disabled) { background:#0000000d; color:var(--text-strong); }
+.promo-applied.is-invalid { border-color:var(--danger-text, #b42318); background:transparent; }
+.promo-applied.is-invalid .promo-applied-icon { background:var(--danger-text, #b42318); }
+.promo-applied.is-invalid small { color:var(--danger-text, #b42318); }
+@media (prefers-reduced-motion:reduce) { .promo-chevron,.promo-field { transition:none; } }
+.promo-field input:focus-visible { outline:0; }

@@ -1,17 +1,12 @@
 /* Coupons, payment choice, order tracking, returns and reviews. */
 
-/* Promo code */
+/* Referral code form (account) */
 .coupon-form { margin:20px 0 4px; }
 .coupon-form label { display:block; font-size:12px; font-weight:600; margin-bottom:8px; }
 .coupon-form>div { display:flex; gap:8px; }
 .coupon-form input { flex:1; min-width:0; border:1px solid var(--border); border-radius:6px; padding:10px 12px; background:var(--paper); color:var(--ink); font-size:13px; letter-spacing:.5px; text-transform:uppercase; }
 .coupon-form .quiet-button { border:1px solid var(--border); border-radius:6px; padding:0 14px; text-decoration:none; font-weight:600; }
 .coupon-error { color:var(--danger-text); font-size:12px; line-height:1.6; margin:8px 0 0; }
-.coupon-applied { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:20px 0 4px; padding:12px 14px; border:1px dashed var(--success-border, var(--border)); border-radius:8px; background:var(--success-surface, var(--surface)); }
-.coupon-applied strong { display:block; font-size:13px; letter-spacing:.6px; }
-.coupon-applied small { display:block; color:var(--muted); font-size:11px; margin-top:3px; line-height:1.5; }
-.coupon-applied.is-invalid { border-color:var(--danger-text); background:transparent; }
-.coupon-applied.is-invalid small { color:var(--danger-text); }
 .bill-discount dd { color:var(--success-text); }
 .bill-discount small { color:var(--muted); font-weight:400; }
 
