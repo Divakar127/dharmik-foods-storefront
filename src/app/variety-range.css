@@ -479,6 +479,9 @@
 .fh-photo > .family-card-photo.is-in { z-index: 1; animation: photo-in .9s cubic-bezier(.22, .61, .36, 1) both; }
 .fh-photo .family-card-art { position: absolute; inset: 0; }
 .fh-float { position: absolute; z-index: 2; left: -18px; bottom: 0; width: min(330px, 78%); padding: 8px; border-radius: 22px; background: var(--surface); box-shadow: 0 18px 40px #1b2a2029; animation: fh-float-in .7s .2s cubic-bezier(.22, .61, .36, 1) both; }
+.fh-3d { position: absolute; z-index: 3; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--surface); color: var(--control-ink); font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 20px #1b2a2033; transition: background-color .2s, color .2s; }
+.fh-3d:hover { background: var(--control-ink); color: var(--surface); }
+.fh-3d:focus-visible { outline: 3px solid var(--control-ink); outline-offset: 3px; }
 @keyframes fh-float-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .family-anchor { display: block; height: 0; scroll-margin-top: calc(var(--site-header-height, 0px) + 18px); }
 @media (max-width: 900px) {
