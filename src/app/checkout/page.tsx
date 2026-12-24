@@ -206,6 +206,7 @@ export default function Checkout() {
         <label className="co-consent"><input type="checkbox" required disabled={busy}/><span>{method === "cod" ? "I confirm my delivery details and the order total, and will pay when the order is delivered." : "I confirm my delivery details and the order total."}</span></label>
         <button className="co-submit" disabled={busy || !ready || !!missing || blocked}>{busy && <span className="inline-spinner" aria-hidden="true"/>}{!busy && ready && !missing && <Lock size={16} aria-hidden="true"/>}{label}</button>
       </form>
+      <p className="co-note">By ordering you agree to our <Link href="/terms">terms</Link> and <Link href="/refund-policy">returns and refunds policy</Link>.</p>
       <p className="co-note">{method === "cod" ? "Your order is confirmed now and packed for delivery." : "Your order is confirmed once payment is verified. Card and UPI details are handled by Razorpay."}</p>
       <ul className="co-trust">
         <li><ShieldCheck size={16} aria-hidden="true"/>Prices and stock are rechecked before you pay</li>

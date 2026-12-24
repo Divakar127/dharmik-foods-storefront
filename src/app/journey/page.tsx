@@ -64,7 +64,6 @@ export default function JourneyPage() {
     <section className="jr-press container" aria-labelledby="press-title">
       <div className="jr-section-head"><p className="eyebrow">IN THE ARCHIVES</p><h2 id="press-title">Our journey, as it was reported.</h2><p>The founder’s milestones are documented in these published profiles and reports.</p></div>
       <ul className="jr-press-grid">{press.map(item => <li key={item.href}><a href={item.href} target="_blank" rel="noopener noreferrer"><span className="jr-press-outlet">{item.outlet}</span><span className="jr-press-date">{item.date}</span><strong>{item.title}</strong><span className="jr-press-read">Read the original <Icon name="arrow" size={14} /><span className="sr-only"> (opens in a new tab)</span></span></a></li>)}</ul>
-      <p className="jr-credits"><Link href="/image-credits">Photography and brand sources <Icon name="arrow" size={14} /></Link></p>
     </section>
 
     <section className="jr-next">

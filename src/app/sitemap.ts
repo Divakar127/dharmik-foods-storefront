@@ -5,7 +5,7 @@ import { siteUrl } from "../lib/site";
 // Built per request from the cached public catalog, so builds never need the backend.
 export const revalidate = 0;
 
-const staticPaths = ["/", "/shop", "/products", "/range", "/families", "/menu", "/sugar-smart", "/about", "/journey", "/vendors", "/contact"];
+const staticPaths = ["/", "/shop", "/products", "/range", "/families", "/menu", "/sugar-smart", "/about", "/journey", "/vendors", "/contact", "/terms", "/privacy", "/refund-policy", "/shipping-policy"];
 
 async function allProductIds() {
   const ids: number[] = [];

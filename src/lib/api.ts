@@ -64,6 +64,11 @@ export async function getProduct(id: string): Promise<Product | null> {
 export function getAbout(): Promise<import("../shared/catalog").AboutContent> {
   return must("/api/v1/pages/about-us", 8000, "Unable to load our story. Please try again shortly.");
 }
+/** Checkout rules the policy pages quote, so they always match what checkout does. Null when unavailable. */
+export function getStoreRules(): Promise<StoreRules | null> {
+  return read<StoreRules>("/api/v1/payments/config", 5000, "Unable to load the store's rules").catch(() => null);
+}
+export type StoreRules = { enabled: boolean; cod?: { enabled: boolean; max_order_value: string }; return_window_days?: number; slots_enabled?: boolean };
 export function getHomepage(): Promise<import("../shared/experience").Homepage> {
   return must("/api/v1/pages/homepage", 8000, "Unable to load homepage preferences");
 }

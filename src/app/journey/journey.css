@@ -122,8 +122,6 @@
 .jr-press-date { position: relative; font-size: 12.5px; color: var(--text-secondary); }
 .jr-press-grid strong { position: relative; margin: 10px 0 16px; font-size: 16px; line-height: 1.45; font-weight: 600; }
 .jr-press-read { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent-text); }
-.jr-credits { margin: 22px 0 0; font-size: 13px; }
-.jr-credits a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
 
 /* ---------- Closing ---------- */
 .jr-next { padding: 60px 0 100px; }
