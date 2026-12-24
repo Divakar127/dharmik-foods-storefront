@@ -7,6 +7,7 @@ import { allDepartmentColumns } from "../shared/department-menu";
 import { useSaved } from "./saved";
 import { useCommerce } from "./commerce";
 import { ProductCard } from "./product-card";
+import { LogoLoader } from "./logo-loader";
 import { Icon } from "./icons";
 
 type Sort = "recent" | "oldest" | "price-asc" | "price-desc" | "name";
@@ -88,7 +89,7 @@ export function SavedProducts() {
     </div>}
   </div>;
 
-  if (!ready || loading) return <>{hero}<div className="wishlist-skeleton" role="status" aria-label="Loading saved foods">{Array.from({ length:Math.min(Math.max(ids.length, 4), 8) }, (_, index) => <span key={index}/>)}</div></>;
+  if (!ready || loading) return <>{hero}<LogoLoader label="Loading saved foods"/></>;
   if (count === 0) return <>{hero}<section className="wishlist-empty" aria-labelledby="wishlist-empty-title">
     <span className="wishlist-empty-icon" aria-hidden="true"><Icon name="heart" size={34}/></span>
     <h2 id="wishlist-empty-title">Your wishlist is empty</h2>

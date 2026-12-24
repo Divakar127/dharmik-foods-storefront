@@ -1,0 +1,24 @@
+/* One layout for every "the store can't be reached" and "not found" message. */
+.store-problem { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); margin:24px 0 64px; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); color:var(--text-strong); text-align:left; }
+.store-problem-main { align-self:center; padding:48px; }
+.store-problem :is(h1,h2) { max-width:18em; margin:0; font-size:30px; font-weight:600; line-height:1.25; letter-spacing:-.02em; text-wrap:balance; }
+.store-problem p { max-width:46ch; margin:12px 0 26px; color:var(--text-secondary); font-size:16px; line-height:1.6; }
+.store-problem .button { display:inline-flex; align-items:center; justify-content:center; min-width:128px; min-height:46px; padding:10px 22px; border-radius:8px; font-size:15px; font-weight:600; }
+.store-problem .button:disabled { opacity:.7; cursor:progress; }
+.store-problem nav { padding:16px 0; border-left:1px solid var(--border); background:var(--control-surface); }
+.store-problem ul { margin:0; padding:0; list-style:none; }
+.store-problem li+li { border-top:1px solid var(--border); }
+.store-problem li a { display:flex; align-items:center; gap:14px; min-height:60px; padding:10px 32px; color:var(--text-strong); font-size:15px; font-weight:500; transition:background .15s; }
+.store-problem li a:hover { background:var(--control-active); }
+.store-problem li a>svg { flex-shrink:0; color:var(--control-ink); }
+.store-problem li a>svg:last-child { margin-left:auto; color:var(--text-secondary); }
+.store-problem :is(a,button):focus-visible { outline:2px solid var(--control-ink); outline-offset:-3px; }
+.store-problem .button:focus-visible { outline-offset:2px; }
+@media(max-width:760px) {
+  .store-problem { grid-template-columns:1fr; margin:12px 0 40px; }
+  .store-problem-main { padding:28px 20px; }
+  .store-problem :is(h1,h2) { font-size:24px; }
+  .store-problem .button { width:100%; }
+  .store-problem nav { padding:4px 0; border-left:0; border-top:1px solid var(--border); }
+  .store-problem li a { min-height:54px; padding:8px 20px; }
+}

@@ -1,5 +1,6 @@
 import { LiveChat } from "../components/live-chat";
 import { MobileDock } from "../components/mobile-dock";
+import { PageLoader } from "../components/page-loader";
 import { ScrollReveal } from "../components/scroll-reveal";
 import { Header } from "../components/shell";
 import { BotanicalBackdrop } from "../components/botanical-backdrop";
@@ -69,4 +70,4 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Dharmik", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f8f0" };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/></body></html>; }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/><PageLoader/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/></body></html>; }

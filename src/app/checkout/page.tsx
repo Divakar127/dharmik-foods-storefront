@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { Banknote, Check, CreditCard, Lock, MapPin, ShieldCheck, Truck, User } from "lucide-react";
 import { useSignIn } from "../../components/sign-in-dialog";
 import { Footer } from "../../components/shell";
+import { LogoLoader } from "../../components/logo-loader";
 import { shopRequest, useCommerce } from "../../components/commerce";
 import type { Address, Customer, Order, PaymentsConfig } from "../../shared/commerce";
 import { CouponBox, DiscountLine } from "../../components/coupon-box";
@@ -130,7 +131,7 @@ export default function Checkout() {
   const n = (id: StepId) => order.indexOf(id) + 1;
 
   let body: ReactNode;
-  if (loading) body = <p role="status" className="co-loading">Loading checkout…</p>;
+  if (loading) body = <LogoLoader label="Loading checkout"/>;
   else if (!user) body = <div className="commerce-empty"><h2>Sign in to complete your order.</h2><p>Your cart will be kept while you sign in.</p><button type="button" className="button" onClick={openSignIn}>Sign in to continue →</button></div>;
   else if (!cart?.can_checkout) body = <div className="commerce-empty"><h2>Your cart needs a quick review.</h2><p>Add food to your cart or update any unavailable items.</p><Link href="/cart" className="button">Review cart →</Link></div>;
   else body = <div className="co-grid">

@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
-import { catalogTag } from "../../../lib/api";
+import { catalogTag, forgetSavedCatalog } from "../../../lib/api";
 
 export const dynamic = "force-dynamic";
 
@@ -19,5 +19,6 @@ export async function POST(request: Request) {
   if (!authorized(request)) return Response.json({ detail: "Not authorized" }, { status: 401, headers: { "Cache-Control": "no-store" } });
   // Expire immediately so the next visitor sees the change, not a stale copy.
   revalidateTag(catalogTag, { expire: 0 });
+  forgetSavedCatalog();
   return Response.json({ revalidated: true }, { headers: { "Cache-Control": "no-store" } });
 }

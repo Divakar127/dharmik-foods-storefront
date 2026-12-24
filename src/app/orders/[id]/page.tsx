@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { Footer } from "../../../components/shell";
+import { LogoLoader } from "../../../components/logo-loader";
 import { shopRequest } from "../../../components/commerce";
 import type { Order } from "../../../shared/commerce";
 import { OrderPayment } from "../../../components/order-payment";
@@ -32,7 +33,7 @@ export default function OrderPage({ params }: { params: Promise<{ id: string }> 
   const cod = order?.payment_method === "cod";
   const due = order && (order.payment_status === "unpaid" || order.payment_status === "cod_pending") ? order.total : "0";
   return <><main id="main-content" className="container commerce-page order-page"><nav className="breadcrumb"><Link href="/account">My account</Link> / <span>Order summary</span></nav>
-    {error ? <div className="commerce-alert" role="alert">{error} <Link href="/account">Go to your account →</Link></div> : !order ? <p role="status">Loading your order…</p> : <>
+    {error ? <div className="commerce-alert" role="alert">{error} <Link href="/account">Go to your account →</Link></div> : !order ? <LogoLoader label="Loading your order"/> : <>
       <div className="page-heading"><p className="eyebrow">DHARMIK FOODS</p><h1>{heading(order)}</h1><p>{order.number} · {new Date(order.created_at).toLocaleString("en-IN")}</p><span className="unpaid-badge">{badge(order)}</span>{order.delivery_slot && order.fulfillment_status !== "cancelled" && <p className="order-slot">Delivery slot: <strong>{order.delivery_slot.label}</strong></p>}</div>
       {order.payment_method !== "cod" && order.payment_method !== "replacement" && order.fulfillment_status !== "cancelled" && <OrderPayment order={order} onUpdate={setOrder}/>}
       {order.payment_status !== "unpaid" && <OrderProgress order={order}/>}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import "./cart.css";
 import { Footer } from "../../components/shell";
+import { LogoLoader } from "../../components/logo-loader";
 import { useCommerce } from "../../components/commerce";
 import { useSaved } from "../../components/saved";
 import { Icon } from "../../components/icons";
@@ -41,7 +42,7 @@ export default function CartPage() {
       {busy && <span className="cart-topbar-saving" role="status"><span className="inline-spinner" aria-hidden="true"/>Saving…</span>}
     </div>
     {(error || serviceError) && <div className="cart-alert" role="alert"><Icon name="help" size={18}/><p>{error || serviceError}</p><button type="button" onClick={() => void reload()} disabled={refreshing}>{refreshing ? <><span className="inline-spinner" aria-hidden="true"/>Refreshing…</> : "Refresh cart"}</button></div>}
-    {loading ? <div className="cart-skeleton" role="status" aria-label="Loading your cart"><div>{[0, 1, 2].map(index => <span key={index}><i/><b/><b/></span>)}</div><aside/></div>
+    {loading ? <LogoLoader label="Loading your cart"/>
     : !hasItems ? <section className="cart-empty" aria-labelledby="cart-empty-title">
         <span className="cart-empty-icon" aria-hidden="true"><Icon name="cart" size={30}/></span>
         <h2 id="cart-empty-title">{t("cart.emptyTitle")}</h2>

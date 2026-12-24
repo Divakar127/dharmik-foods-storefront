@@ -129,7 +129,6 @@
 .co-trust { display:grid; gap:8px; margin:18px 0 0; padding:16px 0 0; border-top:1px solid var(--border); list-style:none; font-size:13px; color:var(--text-secondary); }
 .co-trust li { display:flex; align-items:center; gap:8px; }
 .co-trust svg { flex-shrink:0; color:var(--action-primary); }
-.co-loading { padding:40px 0; color:var(--text-secondary); }
 
 @media (max-width:1050px) { .co-grid { grid-template-columns:minmax(0,1fr) 340px; gap:24px; } }
 @media (max-width:860px) {

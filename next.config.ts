@@ -26,7 +26,8 @@ const config: NextConfig = {
     // Public static images rarely change; let browsers and any CDN keep them for a day
     // and serve a stale copy while refreshing for up to a week.
     return [...imageFolders.filter(folder => folder !== "media").map(folder => ({
-      source: `/${folder}/:path*`,
+      // Files only: /families and /about are also pages, and pages must never be kept.
+      source: `/${folder}/:path*/:file([^/]+\\.[A-Za-z0-9]+)`,
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     })),
     // The service worker must always be revalidated so fixes reach installed apps.

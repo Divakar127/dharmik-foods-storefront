@@ -4,6 +4,7 @@ import { getFamily, getProducts } from "../../../lib/api";
 import { FamilyRange } from "../../../components/family-range";
 import { FamilyHeroMedia } from "../../../components/family-hero";
 import { Icon } from "../../../components/icons";
+import { StoreProblem } from "../../../components/store-problem";
 import { displayFor } from "../../../shared/families";
 import { anchorId, resolveLens } from "../../../shared/variety";
 import { Footer } from "../../../components/shell";
@@ -47,7 +48,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       </div>
       <FamilyHeroMedia family={family} />
     </header>
-    {error ? <div className="family-empty" role="alert"><h2>We couldn’t load this range</h2><p>Please try again shortly, or explore the catalog.</p><Link className="button" href="/products">Browse products</Link></div>
+    {error ? <StoreProblem heading="h2" title="We can’t load these varieties right now"/>
       : items.length ? <FamilyRange family={family} items={items} />
         : <div className="family-empty"><h2>New varieties are on their way</h2><p>Explore our other product families in the meantime.</p><Link className="button" href="/families">All product families</Link></div>}
   </main><Footer /></>;

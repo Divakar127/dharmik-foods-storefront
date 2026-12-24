@@ -24,9 +24,6 @@
 .saved-page .saved-missing p { margin:0 0 8px; }
 .saved-page .saved-missing button { border-radius:999px; }
 
-.wishlist-skeleton { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px 14px; margin-top:16px; }
-.wishlist-skeleton>span { height:340px; border-radius:18px; background:linear-gradient(90deg,var(--surface-inset) 0%,var(--surface) 50%,var(--surface-inset) 100%); background-size:200% 100%; animation:wishlist-shimmer 1.3s linear infinite; }
-@keyframes wishlist-shimmer { to { background-position:-200% 0; } }
 
 .wishlist-empty { display:flex; flex-direction:column; align-items:center; margin-top:16px; padding:36px 24px 28px; border:1px solid var(--border); border-radius:24px; text-align:center; background:radial-gradient(80% 120% at 50% 0%,var(--control-surface) 0%,var(--surface) 70%); }
 .wishlist-empty-icon { display:grid; place-items:center; width:68px; height:68px; margin-bottom:14px; border-radius:22px; background:var(--surface); color:var(--action-primary); box-shadow:0 16px 32px -18px #1a2a1f66,inset 0 0 0 1px var(--border); }
@@ -46,8 +43,8 @@
   .wishlist-sort { flex:1; }
   .wishlist-sort select { width:100%; }
   .wishlist-primary-button { flex:1; justify-content:center; }
-  .saved-page>.products.saved-products,.wishlist-skeleton { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; }
+  .saved-page>.products.saved-products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; }
   .wishlist-empty { padding:30px 16px 24px; }
   .wishlist-empty h2 { font-size:22px; }
 }
-@media(prefers-reduced-motion:reduce) { .wishlist-skeleton>span { animation:none; } }
+

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { LogoLoader } from "../../components/logo-loader";
 import { useStory, type Chapter } from "../../components/showcase-3d/use-story";
 import { Buy } from "./buy";
 import type { Range } from "./catalogue";
@@ -52,7 +53,7 @@ export function HoneyExperience({ range }: { range: Range }) {
           </button>)}</div>
           <p className="hn-scale" aria-hidden="true"><span>Light</span><i/><span>Bold</span></p>
         </div>
-        {statusText && <p className="d3-status" role="status">{statusText}</p>}
+        {status === "loading" ? <LogoLoader className="d3-loader" label={statusText}/> : statusText && <p className="d3-status" role="status">{statusText}</p>}
       </div>
     </div>
   </section>

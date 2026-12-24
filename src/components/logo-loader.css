@@ -1,0 +1,16 @@
+.logo-loader { display:grid; justify-items:center; align-content:center; gap:14px; min-height:min(420px,55svh); padding:32px 0; animation:logo-loader-in .3s .2s ease-out both; }
+.logo-loader svg { display:block; width:92px; height:92px; filter:drop-shadow(0 14px 22px #041c7b38); }
+.logo-loader p { margin:0; color:var(--text-secondary); font-size:15px; font-weight:500; }
+.logo-loader-tile { fill:#041c7b; }
+.logo-loader-mark { fill:#64d836; }
+.logo-loader-stream { fill:none; stroke:#f2b632; stroke-width:104; stroke-dasharray:46 200; stroke-dashoffset:46; animation:logo-loader-pour 1.7s cubic-bezier(.45,.1,.45,.95) infinite; }
+@keyframes logo-loader-pour { to { stroke-dashoffset:-101; } }
+@keyframes logo-loader-in { from { opacity:0; } }
+
+/* Page changes: covers the old page below the header; clicks still reach it, so another link can be chosen. */
+.logo-loader.is-page { position:fixed; inset:0; z-index:39; min-height:0; background:color-mix(in srgb,var(--page-bg) 82%,transparent); pointer-events:none; animation-delay:0s; }
+
+@media(prefers-reduced-motion:reduce) {
+  .logo-loader-stream { stroke-dasharray:none; stroke-dashoffset:0; animation:logo-loader-glow 2.4s ease-in-out infinite alternate; }
+  @keyframes logo-loader-glow { from { opacity:.15; } to { opacity:.8; } }
+}

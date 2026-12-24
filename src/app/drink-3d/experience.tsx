@@ -1,5 +1,6 @@
 "use client";
 import { useRef, type CSSProperties } from "react";
+import { LogoLoader } from "../../components/logo-loader";
 import { useStory, type Chapter } from "../../components/showcase-3d/use-story";
 import { drinks, nutritionRows, servingMl, type AnchorId } from "./drinks";
 
@@ -36,7 +37,7 @@ export function DrinkExperience() {
         <div className="d3-copy d3-choose" data-for="shell range">
           <div className="d3-picker" role="group" aria-label="Choose a drink">{drinks.map((item, index) => <button key={item.id} type="button" aria-pressed={index === chosen} onClick={() => setChosen(index)} style={{ "--d3-can": item.ground } as CSSProperties}><i aria-hidden="true"/>{item.name}</button>)}</div>
         </div>
-        {statusText && <p className="d3-status" role="status">{statusText}</p>}
+        {status === "loading" ? <LogoLoader className="d3-loader" label={statusText}/> : statusText && <p className="d3-status" role="status">{statusText}</p>}
       </div>
     </div>
   </section>
