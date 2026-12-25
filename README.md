@@ -32,6 +32,15 @@ Catalog pages (`/`, `/shop`, `/products`, `/products/[id]`, `/families`, `/famil
 - **Ad links:** `utm_*`, `gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid` and `ttclid` are kept when old catalog links redirect to `/products`. Landing pages set canonical URLs, so tracked copies of a page do not count as duplicates.
 - **Share previews and search:** pages have Open Graph tags (default image `public/og/dharmik-foods.jpg`). Product pages include their own image, description and schema.org Product data with price and availability. `/robots.txt` and `/sitemap.xml` are generated. Set `SITE_URL` (default `https://dharmik-foods-store.azurewebsites.net`) when the store moves to its own domain. Set it for the build and the runtime, because static pages bake it in at build time.
 
+## Visitor tracking
+
+Set `GA_MEASUREMENT_ID` and/or `META_PIXEL_ID` on the server and restart it; no rebuild is needed. Visitors are then asked once, and Google and Meta scripts load only after they choose Allow. They can change their answer on `/privacy`. With both unset, nothing is asked or loaded.
+
+- **Events:** page view, product view, add to cart, checkout started and purchase. A purchase is reported once per device, when a confirmed order's page is opened within a day of ordering. Orders whose customer declined, or never came back to the page, are missing, so use warehouse analytics for real sales figures.
+- **Google Analytics setting:** in the web stream's Enhanced measurement, turn off "Page changes based on browser history events". The store reports page views itself, and leaving it on counts them twice.
+- **What is left out:** order numbers in addresses, searches and sign-in codes are removed from the addresses sent to Google. Automatic button and form reading is off in the Pixel. The Pixel reads the page address itself, so purchase reports include the order page's address; that page needs the customer's sign-in to open. Nothing is reported from `/newsletter`.
+- The code is in `src/shared/tracking.ts` and `src/components/visitor-tracking.tsx`.
+
 ## Repository boundaries
 
 All source code, fonts (npm dependencies), image assets, CSS and TypeScript models needed to build this app belong to this repository. `src/shared` contains modules reused **within this app**; it does not import another repository. Models are currently copied between the independently versioned frontends, so coordinate changes to API contracts.

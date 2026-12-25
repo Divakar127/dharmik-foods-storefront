@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getFamilies, getProducts } from "../lib/api";
+import { getCombos, getFamilies, getProducts } from "../lib/api";
 import { siteUrl } from "../lib/site";
 
 // Built per request from the cached public catalog, so builds never need the backend.
@@ -18,12 +18,14 @@ async function allProductIds() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [families, products] = await Promise.all([
+  const [families, products, combos] = await Promise.all([
     getFamilies().then(result => result.items).catch(() => []),
     allProductIds().catch(() => [] as number[]),
+    getCombos(),
   ]);
   return [
     ...staticPaths.map(path => ({ url: `${siteUrl}${path === "/" ? "" : path}`, changeFrequency: "daily" as const, priority: path === "/" ? 1 : .7 })),
+    ...(combos.length ? [{ url: `${siteUrl}/combos`, changeFrequency: "daily" as const, priority: .8 }] : []),
     ...families.map(family => ({ url: `${siteUrl}/families/${family.slug}`, changeFrequency: "daily" as const, priority: .8 })),
     ...products.map(id => ({ url: `${siteUrl}/products/${id}`, changeFrequency: "daily" as const, priority: .6 })),
   ];

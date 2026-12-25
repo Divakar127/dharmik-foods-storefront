@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { Cart, Customer } from "../shared/commerce";
+import type { Combo } from "../shared/combos";
+import { track } from "../shared/tracking";
 import { Icon } from "./icons";
 
 // Requests never hang silently: after 20 seconds they fail with a clear, retryable message.
@@ -23,7 +25,7 @@ export async function shopRequest<T>(path: string, init?: RequestInit): Promise<
   }
   return body as T;
 }
-type State = { user: Customer | null; cart: Cart | null; loading: boolean; error: string; refresh: () => Promise<void>; notifyChange: () => void; change: (id: number, quantity: number) => Promise<void>; busy: boolean; pendingProductIds: number[] };
+type State = { user: Customer | null; cart: Cart | null; loading: boolean; error: string; refresh: () => Promise<void>; notifyChange: () => void; change: (id: number, quantity: number) => Promise<void>; addCombo: (combo: Combo) => Promise<void>; busy: boolean; pendingProductIds: number[] };
 const Context = createContext<State | null>(null);
 export function CommerceProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<Customer | null>(null), [cart, setCart] = useState<Cart | null>(null);
@@ -77,8 +79,10 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
     const operation = mutations.current.then(async () => {
       try {
         const next = await shopRequest<Cart>("cart/items", { method: "PUT", body: JSON.stringify({ product_id: id, quantity, version: cartRef.current!.version }) });
+        const before = cartRef.current?.items.find(i => i.product_id === id)?.quantity || 0, line = next.items.find(i => i.product_id === id);
         cartRevision.current++; cartRef.current = next; setCart(next); setError("");
         notifyChange();
+        if (line && line.quantity > before) track("add_to_cart", [{ id, name: line.name, price: line.unit_price, quantity: line.quantity - before }]);
       } catch(e) { await refresh(); throw e; }
     });
     mutations.current = operation.catch(() => {});
@@ -88,7 +92,20 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
       locking.current = pending.current.size > 0;
     }
   }
-  return <Context.Provider value={{ user, cart, loading, error, refresh, notifyChange, change, busy, pendingProductIds }}>{children}</Context.Provider>;
+  async function addCombo(combo: Combo) {
+    if (!cartRef.current) throw new Error("Please wait for your cart to finish loading.");
+    const operation = mutations.current.then(async () => {
+      try {
+        const next = await shopRequest<Cart>(`cart/combos/${combo.id}`, { method: "POST", body: JSON.stringify({ version: cartRef.current!.version }) });
+        cartRevision.current++; cartRef.current = next; setCart(next); setError("");
+        notifyChange();
+        track("add_to_cart", combo.items.map(item => ({ id: item.product_id, name: item.name, price: item.price, quantity: item.quantity })), combo.price);
+      } catch(e) { await refresh(); throw e; }
+    });
+    mutations.current = operation.catch(() => {});
+    await operation;
+  }
+  return <Context.Provider value={{ user, cart, loading, error, refresh, notifyChange, change, addCombo, busy, pendingProductIds }}>{children}</Context.Provider>;
 }
 export function useCommerce() { const state = useContext(Context); if (!state) throw new Error("CommerceProvider required"); return state; }
 export function AddToCart({ id, available, detailed = false, compact = false, name = "product", stock = 99 }: { id: number; available: boolean; detailed?: boolean; compact?: boolean; name?: string; stock?: number }) {

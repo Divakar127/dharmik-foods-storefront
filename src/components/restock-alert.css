@@ -1,0 +1,15 @@
+.restock { margin:20px 0; padding:20px; border:1px solid var(--border); border-radius:16px; background:var(--surface-inset); scroll-margin-top:calc(var(--site-header-height,120px) + 16px); }
+.restock h2 { display:flex; align-items:center; gap:9px; margin:0 0 14px; font-size:18px; }
+.restock label { display:block; margin-bottom:7px; font-size:14px; font-weight:600; }
+.restock-row { display:flex; gap:10px; }
+.restock-row input { flex:1; min-width:0; min-height:48px; padding:0 14px; border:1px solid var(--control-border); border-radius:10px; background:var(--surface); color:var(--text-strong); font:inherit; font-size:16px; }
+.restock-row button { min-height:48px; padding:0 22px; border:0; border-radius:10px; background:var(--action-primary); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+.restock-row button:disabled { opacity:.6; }
+.restock-website { position:absolute; left:-9999px; }
+.restock p { margin:10px 0 0; font-size:14px; line-height:1.5; }
+.restock-note { color:var(--text-secondary); }
+.restock-error { color:var(--danger-text); }
+.restock.is-saved { display:flex; gap:12px; align-items:flex-start; }
+.restock.is-saved p { margin:0; overflow-wrap:anywhere; }
+.restock.is-saved svg { flex-shrink:0; margin-top:1px; color:var(--success-text); }
+.mobile-buybar .restock-link { flex:0 0 58%; display:grid; place-items:center; min-height:52px; border-radius:14px; background:var(--action-primary); color:#fff; font-weight:600; }

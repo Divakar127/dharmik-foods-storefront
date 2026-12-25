@@ -80,7 +80,7 @@ export default function CartPage() {
         <h2>{t("cart.summary")}</h2>
         <dl>
           <div><dt>{t("cart.subtotal")} <small>({itemsLabel(count)})</small></dt><dd>{money(cart!.subtotal)}</dd></div>
-          <DiscountLine discount={cart!.discount} code={cart!.coupon?.code}/>
+          <DiscountLine bill={cart!} code={cart!.coupon?.code}/>
           <PointsLine discount={cart!.points_discount} points={cart!.points?.points_used}/>
           <div><dt>{t("cart.delivery")}</dt><dd className={shippingFree ? "is-free" : undefined}>{shippingFree ? t("cart.free") : money(cart!.shipping)}</dd></div>
           <div className="bill-total"><dt>{t("cart.total")}</dt><dd>{busy ? <span className="bill-total-updating"><span className="inline-spinner" aria-hidden="true"/>Updating</span> : money(cart!.total)}</dd></div>

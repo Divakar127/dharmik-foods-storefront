@@ -1,0 +1,9 @@
+.tracking-ask { position:fixed; z-index:80; left:20px; bottom:20px; width:min(440px,calc(100vw - 120px)); padding:18px 20px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:0 12px 36px rgb(0 0 0 / .16); color:var(--text-strong); font-size:14px; line-height:1.55; }
+.tracking-ask p { margin:0; }
+.tracking-ask a { color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; }
+.tracking-ask>div { display:flex; gap:10px; margin-top:14px; }
+.tracking-ask button { flex:1; min-height:44px; padding:0 16px; border:1px solid var(--control-border); border-radius:10px; background:var(--surface); color:var(--text-strong); font:inherit; font-weight:600; cursor:pointer; }
+.tracking-ask button:hover { border-color:var(--text-strong); }
+.tracking-choice button { padding:4px 0; border:0; background:none; color:var(--accent-text); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+@media (max-width:640px) { .tracking-ask { left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); width:auto; padding:16px; } }
+@media print { .tracking-ask { display:none; } }

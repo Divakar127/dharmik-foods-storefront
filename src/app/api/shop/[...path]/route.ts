@@ -13,6 +13,8 @@ async function proxy(request: Request, { params }: { params: Promise<{ path: str
     : /^orders\/[a-f0-9]{32}\/(?:payment(?:\/(?:verify|status))?|cancel)$/.test(route) ? ["POST"]
     : /^orders\/[a-f0-9]{32}\/returns$/.test(route) ? ["GET", "POST"]
     : /^orders\/[a-f0-9]{32}\/(?:reorder|repeat)$/.test(route) ? ["POST"]
+    : /^cart\/combos\/[a-f0-9]{32}$/.test(route) ? ["POST"]
+    : /^products\/\d{1,9}\/restock-alerts$/.test(route) ? ["POST"]
     : /^products\/\d{1,9}\/recommendations$/.test(route) ? ["GET"]
     : /^account\/repeat-plans\/[a-f0-9]{32}$/.test(route) ? ["DELETE"]
     : /^products\/\d{1,9}\/reviews$/.test(route) ? ["GET"]

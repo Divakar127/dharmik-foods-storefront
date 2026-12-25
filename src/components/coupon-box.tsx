@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, ChevronDown, TicketPercent, X } from "lucide-react";
-import type { Cart } from "../shared/commerce";
+import type { AppliedCombo, Cart } from "../shared/commerce";
 import { money } from "../shared/catalog";
 import { shopRequest, useCommerce } from "./commerce";
 import "./coupon-box.css";
@@ -22,7 +22,8 @@ export function CouponBox({ cart }: { cart: Cart }) {
   const coupon = cart.coupon;
 
   if (coupon) {
-    const saving = coupon.valid && cart.discount && Number(cart.discount) > 0 ? `You save ${money(cart.discount)}` : "";
+    const off = Number(cart.discount || 0) - Number(cart.combo_discount || 0);
+    const saving = coupon.valid && off > 0 ? `You save ${money(off.toFixed(2))}` : "";
     return <div className={`promo-applied${coupon.valid ? "" : " is-invalid"}`} role="status">
       <span className="promo-applied-icon" aria-hidden="true">{coupon.valid ? <Check size={16} strokeWidth={2.5}/> : <TicketPercent size={16}/>}</span>
       <span className="promo-applied-copy">
@@ -48,7 +49,11 @@ export function CouponBox({ cart }: { cart: Cart }) {
   </div>;
 }
 
-export function DiscountLine({ discount, code }: { discount?: string; code?: string }) {
-  if (!discount || Number(discount) <= 0) return null;
-  return <div className="bill-discount"><dt>Discount{code ? <small> ({code})</small> : null}</dt><dd>−{money(discount)}</dd></div>;
+/** Combo savings and any other discount, on separate lines. `discount` is the two together. */
+export function DiscountLine({ bill, code }: { bill: { discount?: string; combo_discount?: string; combos?: AppliedCombo[] }; code?: string }) {
+  const other = Number(bill.discount || 0) - Number(bill.combo_discount || 0);
+  return <>
+    {(bill.combos || []).map(combo => <div key={combo.id} className="bill-discount"><dt>{combo.name}{combo.sets > 1 ? <small> (× {combo.sets})</small> : null}</dt><dd>−{money(combo.discount)}</dd></div>)}
+    {other > 0.004 && <div className="bill-discount"><dt>Discount{code ? <small> ({code})</small> : null}</dt><dd>−{money(other.toFixed(2))}</dd></div>}
+  </>;
 }

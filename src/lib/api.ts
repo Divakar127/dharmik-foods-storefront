@@ -69,6 +69,10 @@ export function getStoreRules(): Promise<StoreRules | null> {
   return read<StoreRules>("/api/v1/payments/config", 5000, "Unable to load the store's rules").catch(() => null);
 }
 export type StoreRules = { enabled: boolean; cod?: { enabled: boolean; max_order_value: string }; return_window_days?: number; slots_enabled?: boolean };
+/** Combo packs and gift boxes on sale. Empty when there are none or they can't be loaded. */
+export function getCombos(): Promise<import("../shared/combos").Combo[]> {
+  return read<{ items: import("../shared/combos").Combo[] }>("/api/v1/combos", 5000, "Unable to load combo packs").then(result => result?.items ?? []).catch(() => []);
+}
 export function getHomepage(): Promise<import("../shared/experience").Homepage> {
   return must("/api/v1/pages/homepage", 8000, "Unable to load homepage preferences");
 }

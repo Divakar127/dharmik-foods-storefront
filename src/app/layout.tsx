@@ -19,6 +19,7 @@ import { defaultShareImage, siteName, siteUrl } from "../lib/site";
 import { SavedProvider } from "../components/saved";
 import { CommerceProvider } from "../components/commerce";
 import { LanguageProvider, languageInit } from "../shared/i18n";
+import { VisitorTracking } from "../components/visitor-tracking";
 import { InstallApp } from "../components/install-app";
 import "./globals.css";
 import "./commerce.css";
@@ -70,4 +71,4 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Dharmik", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f8f0" };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/><PageLoader/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/></body></html>; }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" data-theme="light" suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/><PageLoader/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/><VisitorTracking/></body></html>; }
