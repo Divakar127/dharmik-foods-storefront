@@ -1,8 +1,10 @@
 import Link from "next/link";
-import type { Product } from "../shared/catalog";
+import { imageFor, type Product } from "../shared/catalog";
 import { displayFor, type ProductFamily, type ScaleSetting } from "../shared/families";
 import { groupVarieties, levelOf, levelWord, swatchFor, usesOf, varietyName } from "../shared/variety";
 import { Icon } from "./icons";
+import { OptimizedImage } from "./optimized-image";
+import { ScrollToCurrent } from "./scroll-to-current";
 
 /** Every variety in the family as one scrollable strip, grouped, with the current one marked. */
 export function VarietyRibbon({ family, siblings, current }: { family: ProductFamily; siblings: Product[]; current: Product }) {
@@ -10,12 +12,12 @@ export function VarietyRibbon({ family, siblings, current }: { family: ProductFa
   const groups = groupVarieties(siblings);
   return <nav className="variety-ribbon" aria-label={`Other ${family.name} varieties`}>
     <Link href={`/families/${family.slug}`} className="variety-ribbon-title">{family.name}<small>{family.variety_count} varieties</small></Link>
-    <ul>{groups.map((group, index) => group.products.map((item, position) => {
+    <ScrollToCurrent current={current.id}>{groups.map((group, index) => group.products.map((item, position) => {
       const active = item.variant_group ? item.variant_group === current.variant_group : item.id === current.id;
       return <li key={item.id} className={index > 0 && position === 0 ? "starts-group" : undefined}>
         <Link href={`/products/${item.id}`} aria-current={active ? "page" : undefined} title={group.title}><i style={{ background: swatchFor(item) }} aria-hidden="true" />{varietyName(item)}</Link>
       </li>;
-    }))}</ul>
+    }))}</ScrollToCurrent>
   </nav>;
 }
 
@@ -51,7 +53,7 @@ export function VarietyNeighbours({ family, siblings, current }: { family: Produ
   return <section className="variety-neighbours" aria-labelledby="variety-neighbours-title">
     <div><h2 id="variety-neighbours-title">How it differs from its neighbours</h2><p>The closest alternatives in the {family.name.toLocaleLowerCase()} family.</p></div>
     <ul>{picks.map(item => <li key={item.id}>
-      <div className="variety-neighbour-head"><i style={{ background: swatchFor(item) }} aria-hidden="true" /><div><small>{relation(item)}</small><h3>{varietyName(item)}</h3></div></div>
+      <div className="variety-neighbour-head"><OptimizedImage src={imageFor(item)} alt="" width={128} height={128} sizes="72px" quality={75} loading="lazy" /><div><small>{relation(item)}</small><h3>{varietyName(item)}</h3></div></div>
       <p>{item.taste_notes || item.description}</p>
       {levelOf(item, "primary") && levelOf(current, "primary") && levelOf(item, "primary") !== levelOf(current, "primary") ? <p className="variety-neighbour-delta">{display.primary.label}: closer to “{levelOf(item, "primary") > levelOf(current, "primary") ? display.primary.high : display.primary.low}”</p> : null}
       <Link href={`/products/${item.id}`} className="text-link">See {varietyName(item)}<Icon name="arrow" size={15} /></Link>

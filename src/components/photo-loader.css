@@ -1,0 +1,14 @@
+/* The logo loader (logo-loader.tsx) as a picture, shown on every photo until it arrives.
+   It is the background of the image itself, so no layout anywhere has to change for it. */
+/* Not on the faint decorative page background, which should simply fade in. */
+img[data-waiting]:not(.botanical-scene *) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-158 -153 780 780'%3E%3Cstyle%3E.s{animation:p 1.7s cubic-bezier(.45,.1,.45,.95) infinite}@keyframes p{to{stroke-dashoffset:-101}}@media(prefers-reduced-motion:reduce){.s{animation:none;stroke-dasharray:none;opacity:.6}}%3C/style%3E%3CclipPath id='c'%3E%3Cpath d='M0 0H247C292.2 -0.5 336 25.3 361.8 62.1Q378 85 386 112L423 110.5C452.9 154.6 469.5 210 462.9 264C456.7 318.2 432.3 370.6 393.2 408.9C354.6 447.6 301.6 471.8 247 474.5H0Z'/%3E%3C/clipPath%3E%3Crect x='-158' y='-153' width='780' height='780' rx='180' fill='%23041c7b'/%3E%3Cg clip-path='url(%23c)'%3E%3Cpath class='s' d='M328 142C280 108 200 105 155 155C105 210 115 300 175 340C240 380 330 365 380 300C415 250 420 180 408 100' pathLength='100' fill='none' stroke='%23f2b632' stroke-width='104' stroke-dasharray='46 200' stroke-dashoffset='46'/%3E%3C/g%3E%3Cpath d='M0 0H247C292.2 -0.5 336 25.3 361.8 62.1C388.5 98.8 401 145.5 395.3 190.6C388.4 235.1 365.7 278.6 328 304.3C291.2 330.2 238.8 337.3 200.3 310.6C161.6 285.6 149.9 227.6 180.4 191.4C212.5 150.5 267 150.3 306 176.5L348.5 108C303.6 74.2 242.3 63.4 189.2 83.1C135.3 101.5 93.8 150.1 82.3 205.7C70.2 261.5 93.3 321.8 136.7 358.2C180.1 395.1 242.5 406.3 296.6 389.4C351.2 373.4 396.1 330.3 417.5 278C440.5 225 438 165.1 423 110.5C452.9 154.6 469.5 210 462.9 264C456.7 318.2 432.3 370.6 393.2 408.9C354.6 447.6 301.6 471.8 247 474.5H0Z' fill='%2364d836'/%3E%3C/svg%3E") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: min(72px, 44%) auto !important;
+}
+/* Appears after a moment, so photos that load at once never flash it. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(img[data-waiting]) { animation: photo-loader-in .25s .2s ease-out backwards; }
+  @keyframes photo-loader-in { from { background-size: 0 auto; } }
+}

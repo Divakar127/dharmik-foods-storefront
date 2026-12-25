@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import { OptimizedImage } from "../../components/optimized-image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LogoLoader } from "../../components/logo-loader";
@@ -49,7 +49,7 @@ export function HoneyExperience({ range }: { range: Range }) {
         <div ref={lineup} className="d3-copy hn-lineup" data-for="seven" role="group" aria-label="Choose a honey">{honeys.map((item, index) => <button key={item.id} type="button" aria-pressed={index === chosen} onClick={() => setChosen(index)}>{item.name}<small>{priceOf(item.packs)}</small></button>)}</div>
         <div className="d3-copy hn-dock" data-for="dip pour" style={{ "--hn-at": chosen / Math.max(honeys.length - 1, 1) } as CSSProperties}>
           <div ref={shelf} className="d3-picker hn-shelf" role="group" aria-label="Choose a honey">{honeys.map((item, index) => <button key={item.id} type="button" aria-label={`${item.name} honey`} aria-pressed={index === chosen} onClick={() => setChosen(index)}>
-            <span className="hn-tile"><Image src={`/honey-3d/jar-${item.id}.webp`} alt="" width={132} height={168} unoptimized/></span><span className="hn-name">{item.name}</span>
+            <span className="hn-tile"><OptimizedImage src={`/honey-3d/jar-${item.id}.webp`} alt="" width={132} height={168} unoptimized/></span><span className="hn-name">{item.name}</span>
           </button>)}</div>
           <p className="hn-scale" aria-hidden="true"><span>Light</span><i/><span>Bold</span></p>
         </div>
@@ -62,7 +62,7 @@ export function HoneyExperience({ range }: { range: Range }) {
     <table>
       <thead><tr><th scope="col">Honey</th><th scope="col">Taste</th><th scope="col">Strength</th><th scope="col">Best for</th><th scope="col">Type and origin</th><th scope="col">Price</th></tr></thead>
       <tbody>{all.map(item => { const look = looks.find(entry => entry.name.toLowerCase() === item.name.toLowerCase()); return <tr key={item.productId}>
-        <th scope="row"><Link href={`/products/${item.productId}`}>{look ? <Image src={`/honey-3d/jar-${look.id}.webp`} alt="" width={132} height={168} unoptimized/> : <i/>}{item.name}</Link></th>
+        <th scope="row"><Link href={`/products/${item.productId}`}>{look ? <OptimizedImage src={`/honey-3d/jar-${look.id}.webp`} alt="" width={132} height={168} unoptimized/> : <i/>}{item.name}</Link></th>
         <td>{item.taste}</td><td>{item.strength > 0 && <Strength level={item.strength}/>}</td><td>{item.bestFor}</td><td>{[item.preparation, item.origin].filter(Boolean).join(", ")}</td>
         <td className="hn-costs">{item.packs.map(pack => <span key={pack.id}><small>{pack.size}</small> <b>{pack.price}</b>{!pack.available && <em>Sold out</em>}</span>)}</td>
       </tr>; })}</tbody>

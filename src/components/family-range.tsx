@@ -4,12 +4,13 @@ import { useMemo, useState } from "react";
 import { imageFor, money, type Product } from "../shared/catalog";
 import { axisLabels, displayFor, type FamilyAxis, type FamilyDisplay, type ProductFamily, type ScaleSetting } from "../shared/families";
 import { unitPrice } from "../shared/unit-price";
-import { anchorId as slug, axisValue, groupVarieties, levelOf, levelWord, resolveLens, swatchFor, usesOf, varietyName } from "../shared/variety";
+import { anchorId as slug, axisValue, groupVarieties, levelOf, levelWord, packLabel, resolveLens, swatchFor, usesOf, varietyName } from "../shared/variety";
 import { CatalogSelect } from "./catalog-select";
 import { AddToCart } from "./commerce";
 import { FamilyComparison, comparisonKey } from "./family-comparison";
 import { Icon } from "./icons";
 import { OptimizedImage } from "./optimized-image";
+import { isScenePhoto } from "../shared/image-folders";
 
 const anchor = (product: Product) => `variety-${product.id}`;
 
@@ -25,19 +26,22 @@ export function VarietyCard({ product, display, comparing, onCompare, onPackChan
   const name = varietyName(selected), uses = usesOf(selected);
   const tag = selected.preparation || selected.variety_group;
   const primary = levelOf(selected, "primary"), secondary = levelOf(selected, "secondary");
+  const photo = imageFor(selected);
+  const saving = selected.compare_at_price && Number(selected.compare_at_price) > Number(selected.price) ? Math.round((1 - Number(selected.price) / Number(selected.compare_at_price)) * 100) : 0;
   function choose(pack: Product) { setSelectedId(pack.id); if (comparing) onPackChange(pack); }
   return <article id={anchor(product)} className={`variety-card${comparing ? " is-comparing" : ""}${selected.available ? "" : " is-unavailable"}`} style={{ ["--swatch" as string]: swatchFor(selected) }}>
-    <div className="variety-card-band">
-      {tag && <span>{tag}</span>}
-      {selected.brand && <span className="variety-card-brand">{selected.brand}</span>}
-      <OptimizedImage src={imageFor(selected)} alt="" width={96} height={96} sizes="96px" quality={75} loading="lazy" />
+    <div className={`variety-card-photo${isScenePhoto(photo) ? " is-scene" : ""}`}>
+      {/* The name below is the link people and screen readers use; the photo is a larger target for the same page. */}
+      <Link href={`/products/${selected.id}`} tabIndex={-1} aria-hidden="true"><OptimizedImage src={photo} alt="" width={600} height={600} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 320px" quality={75} loading="lazy" /></Link>
+      {!selected.available ? <span className="variety-card-flag is-sold-out">Sold out</span> : saving > 0 ? <span className="variety-card-flag">Save {saving}%</span> : null}
     </div>
     <div className="variety-card-body">
+      {(tag || selected.brand) && <p className="variety-card-kind"><i aria-hidden="true" />{[tag, selected.brand].filter(Boolean).join(" · ")}</p>}
       <h3><Link href={`/products/${selected.id}`}>{name}</Link></h3>
       <p className="variety-card-diff">{selected.taste_notes || selected.description}</p>
       {(primary || secondary) ? <dl className="variety-meters"><Meter scale={display.primary} level={primary} /><Meter scale={display.secondary} level={secondary} /></dl> : null}
       {uses.length > 0 && <p className="variety-card-uses"><span>Best for</span> {uses.join(" · ")}</p>}
-      {packs.length > 1 ? <div className="variety-card-packs" role="group" aria-label={`${name} pack size`}>{packs.map(pack => <button type="button" key={pack.id} aria-pressed={pack.id === selected.id} className={pack.available ? undefined : "is-sold-out"} onClick={() => choose(pack)} title={pack.available ? money(pack.price) : "Sold out"}>{pack.pack_size}</button>)}</div> : <p className="variety-card-single-pack">{selected.pack_size}</p>}
+      {packs.length > 1 ? <div className="variety-card-packs" role="group" aria-label={`${name} pack size`}>{packs.map(pack => <button type="button" key={pack.id} aria-pressed={pack.id === selected.id} className={pack.available ? undefined : "is-sold-out"} onClick={() => choose(pack)} title={pack.available ? money(pack.price) : "Sold out"}>{packLabel(pack.pack_size)}</button>)}</div> : <p className="variety-card-single-pack">{packLabel(selected.pack_size)}</p>}
       <div className="variety-card-buy">
         <div><strong>{money(selected.price)}</strong>{selected.compare_at_price && Number(selected.compare_at_price) > Number(selected.price) && <del>{money(selected.compare_at_price)}</del>}<small>{selected.available ? unitPrice(selected) || "In stock" : "Sold out"}</small></div>
         <AddToCart key={selected.id} id={selected.id} available={selected.available} compact name={`${name} (${selected.pack_size})`} stock={selected.stock} />

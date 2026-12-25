@@ -5,7 +5,8 @@ import { familyFacetLabels, type FamilyVariety, type ProductFamily } from "../sh
 import { highlightParts, searchFamilies } from "../shared/family-search";
 import { Icon } from "./icons";
 import { getImageProps } from "next/image";
-import { OptimizedImage, canOptimize } from "./optimized-image";
+import { OptimizedImage } from "./optimized-image";
+import { canOptimize, localImage } from "../shared/image-folders";
 
 function differBy(family: ProductFamily) {
   if (family.groups && family.groups.length > 1) return family.groups.slice(0, 3).join(" · ").toLocaleLowerCase();
@@ -73,7 +74,7 @@ export function CardMedia({ family, dots, view, priority = false }: { family: Pr
     const sources = [...new Set(dots.map(variety => variety.image).filter(Boolean))] as string[];
     if (!sources.length) return;
     const warm = () => sources.forEach(source => {
-      const { props } = getImageProps({ src: source, alt: "", width: 480, height: 300, sizes, quality: 75, unoptimized: !canOptimize(source) });
+      const { props } = getImageProps({ src: canOptimize(source) ? localImage(source) : source, alt: "", width: 480, height: 300, sizes, quality: 75, unoptimized: !canOptimize(source) });
       const image = new Image(); image.decoding = "async";
       if (props.srcSet) { image.sizes = sizes; image.srcset = props.srcSet; }
       image.src = props.src;

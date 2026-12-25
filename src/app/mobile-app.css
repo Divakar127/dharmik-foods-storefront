@@ -73,7 +73,7 @@
   .mobile-checkoutbar .button { min-height:52px; padding:0 26px; border-radius:14px; font-size:16px; }
   body:has(.mobile-buybar),body:has(.mobile-checkoutbar) { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
   body:has(.mobile-buybar) .bquile-chat-launcher,body:has(.mobile-checkoutbar) .bquile-chat-launcher { bottom:calc(88px + env(safe-area-inset-bottom)) !important; }
-  /* The product page's own Add button stays; the bar keeps it one tap away after scrolling. */
+  /* On phones this bar is the product page's only Add button (see product-page.css). */
   .detail .detail-actions .button { display:none; }
 
   /* ---------- Home ---------- */

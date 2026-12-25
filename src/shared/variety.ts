@@ -54,6 +54,9 @@ export function resolveLens(lens: FamilyLens | undefined, display: FamilyDisplay
   return support.spectrum && items.filter(item => levelOf(item, display.spectrum_scale)).length >= 3 ? "spectrum" : support.map ? "map" : "use";
 }
 
+/** "1 l" reads as "1 I" in most fonts, so whole litres are spelled out. */
+export const packLabel = (pack: string) => pack.replace(/^(\d+(?:\.\d+)?)\s*l(?:itre)?$/i, (_, amount: string) => `${amount} ${Number(amount) === 1 ? "litre" : "litres"}`);
+
 /** Price per kg or litre, for comparing packs. */
 export function perKg(product: Product) {
   const match = product.pack_size.trim().match(/^(\d+(?:\.\d+)?)\s*(kg|g|ml|l)$/i);

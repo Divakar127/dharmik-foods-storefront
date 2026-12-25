@@ -24,8 +24,8 @@ const config: NextConfig = {
   },
   async headers() {
     // Public static images rarely change; let browsers and any CDN keep them for a day
-    // and serve a stale copy while refreshing for up to a week.
-    return [...imageFolders.filter(folder => folder !== "media").map(folder => ({
+    // and serve a stale copy while refreshing for up to a week. Uploads set their own.
+    return [...imageFolders.filter(folder => folder !== "media" && folder !== "uploads").map(folder => ({
       // Files only: /families and /about are also pages, and pages must never be kept.
       source: `/${folder}/:path*/:file([^/]+\\.[A-Za-z0-9]+)`,
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
