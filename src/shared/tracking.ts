@@ -79,6 +79,11 @@ export function trackPage(path: string) {
   });
 }
 
+/** A page opened from a printed scan code, so the store can see which stall signs work. */
+export function trackScan(code: string) {
+  whenAllowed(() => { if (active!.ga) window.gtag!("event", "stall_scan", { scan_code: code, ...page(location.pathname) }); });
+}
+
 const names = { view_item: "ViewContent", add_to_cart: "AddToCart", begin_checkout: "InitiateCheckout", purchase: "Purchase" } as const;
 
 export function track(event: keyof typeof names, items: TrackedItem[], total?: string | number, orderNumber?: string) {

@@ -5,6 +5,7 @@ import { useCommerce } from "./commerce";
 import { useSignIn } from "./sign-in-dialog";
 import { Icon, type IconName } from "./icons";
 import { money } from "../shared/catalog";
+import { isScanPage } from "./header-language";
 
 /**
  * Phone-only app-style navigation: a bottom tab bar (Home, Shop, Varieties, Account, Cart) and, once the
@@ -15,7 +16,7 @@ export function MobileDock() {
   const path = usePathname();
   const { cart, user, loading } = useCommerce();
   const { openSignIn } = useSignIn();
-  if (path.startsWith("/checkout") || path === "/cart" || /^\/products\/[^/]+$/.test(path)) return null;
+  if (path.startsWith("/checkout") || path === "/cart" || isScanPage(path) || /^\/products\/[^/]+$/.test(path)) return null;
   const count = cart?.item_count || 0;
   const tabs: { href: string; label: string; icon: IconName; on: boolean }[] = [
     { href: "/", label: "Home", icon: "home", on: path === "/" },

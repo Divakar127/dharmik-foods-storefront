@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw" | "home" | "varieties" | "trash" | "box" | "logout" | "help" | "truck" | "lock" | "store";
+type Name = "chevron-down" | "search" | "heart" | "arrow" | "check" | "grain" | "seed" | "bottle" | "jar" | "shield" | "leaf" | "close" | "filter" | "cart" | "user" | "location" | "grid" | "pot" | "plus" | "fruit" | "vegetable" | "paw" | "home" | "varieties" | "trash" | "box" | "logout" | "help" | "truck" | "lock" | "store" | "scan" | "send" | "list";
 export type IconName = Name;
 const paths: Record<Name, React.ReactNode> = {
   "chevron-down": <path d="m6 9 6 6 6-6"/>,
@@ -32,6 +32,9 @@ const paths: Record<Name, React.ReactNode> = {
   truck: <><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></>,
   lock: <><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></>,
   store: <><path d="M3 9 5 4h14l2 5M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V9ZM5 13v8h14v-8M10 21v-5h4v5"/></>,
+  scan: <><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></>,
+  send: <><path d="M4 12 20 4l-5 16-4-6z"/><path d="m11 14 9-10"/></>,
+  list: <><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></>,
   filter: <><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/></>,
 };
 export function Icon({ name, size = 20, style }: { name: Name; size?: number; style?: CSSProperties }) {

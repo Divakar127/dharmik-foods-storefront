@@ -12,6 +12,7 @@ import { absoluteUrl, defaultShareImage, siteName } from "../../../lib/site";
 import type { Metadata } from "next";
 import { ComboSection } from "../../../components/combos";
 import { RestockAlert } from "../../../components/restock-alert";
+import { ScanArrival } from "../../../components/scan-arrival";
 import { TrackProductView } from "../../../components/visitor-tracking";
 import { MobileBuyBar, ProductPurchase } from "../../../components/product-purchase";
 import { ProductReviews, RatingBadge } from "../../../components/product-reviews";
@@ -77,6 +78,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const nutrition = ([["Carbohydrate", product.carbohydrate_g], ["Protein", product.protein_g], ["Dietary fibre", product.fibre_g], ["Total sugars", product.sugar_g]] as const).filter(([, value]) => value != null);
 
   return <>
+    <ScanArrival product={product.id} />
     <TrackProductView item={{ id: product.id, name: product.name, price: product.price }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(product) }} />
     <main id="main-content" className="container detail">

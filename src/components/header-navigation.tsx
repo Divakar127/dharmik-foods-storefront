@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CategoryNav } from "./category-nav";
 import { Icon } from "./icons";
+import { isScanPage } from "./header-language";
 
 export function HeaderNavigation() {
   const path = usePathname();
@@ -15,7 +16,7 @@ export function HeaderNavigation() {
     </div></nav>
     {path === "/shop" && <CategoryNav/>}
   </>;
-  if (path.startsWith("/families")) return null;
+  if (path.startsWith("/families") || isScanPage(path)) return null;
   if (["/products", "/cart", "/checkout", "/account", "/contact", "/vendors", "/motion-preview"].includes(path)) return null;
   return <CategoryNav/>;
 }

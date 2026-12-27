@@ -58,6 +58,7 @@ import "./department-circles.css";
 import "./delivery-modern.css";
 import "./rail-compact.css";
 import "./product-page.css";
+import "./scan.css";
 const siteDescription = "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday.";
 // Defaults for every page; pages override title, description, canonical and share image.
 export const metadata: Metadata = {

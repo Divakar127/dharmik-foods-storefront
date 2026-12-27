@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFamily, getProducts } from "../../../lib/api";
+import { ScanArrival } from "../../../components/scan-arrival";
 import { FamilyRange } from "../../../components/family-range";
 import { FamilyHeroMedia } from "../../../components/family-hero";
 import { Icon } from "../../../components/icons";
@@ -34,7 +35,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
   const lens = resolveLens(family.lens, displayFor(family), items);
   const facts: [string, string | number][] = [["Varieties", family.variety_count], ...(groupCounts.length > 1 ? [["Types", groupCounts.length] as [string, number]] : []), ["In stock", family.available_variety_count], ["Pack sizes", family.pack_size_count], ...(family.brand_count > 1 ? [["Brands", family.brand_count] as [string, number]] : []), ...(from ? [["From", from] as [string, string]] : [])];
   const tint = family.swatches?.[Math.floor((family.swatches.length - 1) / 2)] || "#c9b99a";
-  return <><main id="main-content" className="container family-range-page">
+  return <><ScanArrival shelf={{ name: family.name, path: `/families/${family.slug}` }}/><main id="main-content" className="container family-range-page">
     <nav className="family-breadcrumb" aria-label="Breadcrumb"><Link href="/shop">Shop</Link><span aria-hidden="true">/</span><Link href="/families">Product families</Link><span aria-hidden="true">/</span><span aria-current="page">{family.name}</span></nav>
     <header className="fh" style={{ ["--fh-tint" as string]: tint }}>
       <div className="fh-copy">

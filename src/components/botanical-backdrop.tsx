@@ -17,7 +17,7 @@ export function BotanicalBackdrop() {
   const [selected, setSelected] = useState<BackdropScene>("pantry");
   const [videoFailed, setVideoFailed] = useState(false);
   const selectedScene = backdropScenes.find(scene => scene.id === selected)!;
-  const active = ["/", "/about", "/shop", "/products", "/sugar-smart", "/contact"].includes(pathname);
+  const active = ["/", "/about", "/shop", "/products", "/contact"].includes(pathname);
 
   useEffect(() => {
     const sync = () => {
