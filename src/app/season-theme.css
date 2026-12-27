@@ -1,0 +1,84 @@
+/* Seasonal and festival looks: maps the chosen palette (shared/seasons.css) onto the store's colour names.
+   Nothing here applies to the normal look, which has no data-season attribute. */
+:root[data-season]:not([data-theme="dark"]) {
+  --page-bg:var(--s-page);
+  --surface:color-mix(in srgb,var(--s-page) 45%,#fff);
+  --surface-inset:color-mix(in srgb,var(--s-header) 38%,#fff);
+  --border:color-mix(in srgb,var(--s-ink) 17%,#fff);
+  --control-border:color-mix(in srgb,var(--s-ink) 48%,#fff);
+  --control-surface:color-mix(in srgb,var(--s-header) 55%,#fff);
+  --control-active:color-mix(in srgb,var(--s-header) 88%,var(--s-ink));
+  --control-ring:color-mix(in srgb,var(--s-ink) 34%,#fff);
+  --control-ink:var(--s-ink);
+  --action-primary:var(--s-ink); --action-hover:var(--s-hover);
+  --accent-text:var(--s-ink); --accent-border:color-mix(in srgb,var(--s-ink) 34%,#fff);
+  --section-edge:color-mix(in srgb,var(--s-ink) 20%,#fff);
+  --hero-surface:var(--s-header); --newsletter-surface:color-mix(in srgb,var(--s-header) 65%,#fff);
+  --quiet-surface:var(--s-page); --guide-surface:color-mix(in srgb,var(--s-header) 38%,#fff);
+  --night:var(--s-deep);
+}
+:root[data-season][data-theme="dark"] {
+  --page-bg:color-mix(in srgb,var(--s-deep) 62%,#121514);
+  --surface:color-mix(in srgb,var(--s-deep) 62%,#1d2120);
+  --surface-inset:color-mix(in srgb,var(--s-deep) 66%,#3a403d);
+  --border:color-mix(in srgb,var(--s-deep) 45%,#76807a);
+  --control-surface:color-mix(in srgb,var(--s-deep) 66%,#3a403d);
+  --control-active:color-mix(in srgb,var(--s-deep) 55%,#5b635e);
+  --control-border:color-mix(in srgb,var(--s-accent) 45%,#6f7873);
+  --control-ring:color-mix(in srgb,var(--s-accent) 45%,#4d5551);
+  --control-ink:color-mix(in srgb,var(--s-accent) 62%,#fff);
+  --accent-text:color-mix(in srgb,var(--s-accent) 62%,#fff);
+  --action-primary:color-mix(in srgb,var(--s-ink) 88%,#fff); --action-hover:color-mix(in srgb,var(--s-ink) 84%,#fff);
+  --section-edge:color-mix(in srgb,var(--s-deep) 50%,#5b635e);
+  --hero-surface:var(--s-deep); --quiet-surface:var(--surface); --guide-surface:var(--surface-inset); --newsletter-surface:var(--surface-inset);
+  --night:var(--s-deep);
+}
+:root[data-season] body:has(.botanical-backdrop) { background:var(--page-bg); }
+:root[data-season][data-theme="dark"] .botanical-backdrop { background:var(--page-bg); }
+:root[data-season] body:not(:has(.scan-page)) .site-header { background:var(--s-header); }
+:root[data-season][data-theme="dark"] body:not(:has(.scan-page)) .site-header { background:var(--s-deep); }
+:root[data-season] footer.site-footer.company-footer { --cf-accent:var(--s-accent); --cf-text:#e6e1e2; background:var(--s-deep); }
+:root[data-season] footer.site-footer.company-footer :is(a.cf-top,a.cf-top svg) { color:var(--s-deep); stroke:var(--s-deep); }
+:root[data-season] footer.company-footer .language-switcher option { background:var(--s-deep); }
+:root[data-season] :is(.business-home .intro-story-band,.about-business .about-story-band) { background:var(--s-deep); }
+
+:root[data-season] .mobile-tab[aria-current="page"] .mobile-tab-pill { background:var(--control-active); }
+
+/* Home page opening */
+:root[data-season] .hh { --sand:var(--s-header); --clay:var(--s-ink); }
+:root[data-season] .hh-actions .button { border-color:var(--s-ink); background:var(--s-ink); }
+:root[data-season] .hh-actions .button:hover { background:var(--s-hover); }
+.hh .season-greeting { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; width:fit-content; margin:0; padding:7px 16px; border-radius:20px; background:var(--s-ink); color:#fff; font-family:"Poppins","Noto Sans Tamil",sans-serif; font-size:13.5px; font-weight:500; line-height:1.5; animation:hh-in .8s var(--ease) both; }
+.season-greeting>[lang]+span::before { content:"·"; margin-right:12px; }
+
+/* Garland under the header: hangs over the page without taking any room or any clicks. */
+.season-garland-strip { position:absolute; left:0; right:0; top:100%; z-index:1; height:34px; overflow:hidden; pointer-events:none; }
+
+/* Falling petals, leaves, rain and snow */
+.season-fall { position:fixed; inset:0; z-index:30; overflow:hidden; pointer-events:none; }
+.season-fall i { position:absolute; left:var(--x); top:-30px; width:calc(13px*var(--size)); height:calc(13px*var(--size)); opacity:0; background:var(--s-accent); animation:season-fall 9s linear var(--wait) 2; }
+@keyframes season-fall { 0% { opacity:0; transform:translate3d(0,0,0) rotate(0); } 8% { opacity:.85; } 82% { opacity:.7; } 100% { opacity:0; transform:translate3d(var(--drift),104vh,0) rotate(420deg); } }
+[data-season="spring"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f291ba; }
+[data-season="spring"] .season-fall i[data-tint="1"] { background:#ffc2da; }
+[data-season="summer"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#ffd65c,#ffb21f00 70%); animation-name:season-rise; }
+[data-season="monsoon"] .season-fall i { width:2px; height:26px; border-radius:2px; background:linear-gradient(#4fa9bd00,#4fa9bd); animation-name:season-rain; animation-duration:1.5s; animation-iteration-count:9; }
+[data-season="autumn"] .season-fall i { border-radius:0 80% 10% 80%; background:#d9692b; }
+[data-season="autumn"] .season-fall i[data-tint="1"] { background:#eba03a; }
+[data-season="autumn"] .season-fall i[data-tint="2"] { background:#a9401c; }
+[data-season="winter"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#a9c8ec,#a9c8ec00 70%); animation-duration:13s; }
+[data-season="christmas"] .season-fall i { border-radius:50%; background:#fff; box-shadow:0 0 3px #7f9cb8; animation-duration:11s; }
+[data-season="new-year"] .season-fall i { height:calc(6px*var(--size)); border-radius:2px; background:#e0ac35; }
+[data-season="new-year"] .season-fall i[data-tint="1"] { background:#5a54c4; }
+[data-season="new-year"] .season-fall i[data-tint="2"] { background:#e56a9c; }
+[data-season="pongal"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f5a81f; }
+[data-season="pongal"] .season-fall i[data-tint="1"] { background:#ffcf4d; }
+[data-season="tamil-new-year"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f5a81f; }
+[data-season="tamil-new-year"] .season-fall i[data-tint="1"] { background:#cf3850; }
+[data-season="deepavali"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#ffc247,#ff9d1c00 70%); animation-name:season-rise; }
+@keyframes season-rise { 0% { opacity:0; transform:translate3d(0,104vh,0); } 12% { opacity:.9; } 80% { opacity:.6; } 100% { opacity:0; transform:translate3d(var(--drift),10vh,0); } }
+@keyframes season-rain { 0% { opacity:0; transform:translate3d(0,0,0); } 15% { opacity:.55; } 100% { opacity:.1; transform:translate3d(-24px,104vh,0); } }
+
+@media(max-width:960px) { :root[data-season] .hh .hh-copy { padding-top:42px; } .hh .season-greeting { gap:0 10px; margin-bottom:10px; padding:5px 14px; border-radius:16px; font-size:12px; } .season-greeting>[lang]+span::before { content:none; } }
+@media(max-width:640px) { .season-fall i:nth-child(n+10) { display:none; } }
+@media(prefers-reduced-motion:reduce) { .season-fall { display:none; } }
+@media print { .season-fall,.season-garland-strip,.season-logo-art { display:none; } }

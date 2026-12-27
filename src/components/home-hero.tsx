@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { OptimizedImage } from "./optimized-image";
+import { SeasonGreeting } from "./season";
 import "./home-hero.css";
 
 /** The word being typed and the photo behind it always say the same thing. */
@@ -56,7 +57,7 @@ export function HomeHero() {
       </div>)}
     </div>
     <div className="container hh-copy">
-      <p className="eyebrow">FROM A LIFETIME IN GROCERIES. FOR THE KITCHENS WE CALL HOME.</p>
+      <SeasonGreeting>FROM A LIFETIME IN GROCERIES. FOR THE KITCHENS WE CALL HOME.</SeasonGreeting>
       <h1 id="intro-title"><span className="sr-only">The foods we grew up with. The traditions we carry home.</span>
         <span aria-hidden="true">The <b className={whole && !erase ? "is-whole" : undefined}>{word.slice(0, letters)}</b><br/>we grew up with.</span>
         <em aria-hidden="true">The traditions we carry home.</em></h1>

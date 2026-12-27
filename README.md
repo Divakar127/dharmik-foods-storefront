@@ -57,3 +57,9 @@ They communicate through HTTP APIs. You do not need either companion repository'
 `public` includes representative catalog photographs and campaign images. `/image-credits` and `src/shared/photo-manifest.json` document sources and licenses. These are demo ingredients and styled campaign scenes, not verified supplier pack photographs. The six panoramic campaigns are 1500 × 536px; upload matching proportions through warehouse to avoid cropping. Card photos fill their frames.
 
 Google authentication needs real credentials. Payments, phone verification, stock reservation and dispatch are not implemented. Billing prepares unpaid orders; it does not simulate a payment. Do not commit `.env.local`, secrets or customer data. GitHub Actions builds the app without private configuration.
+
+## Seasonal and festival themes
+
+Staff switch the store's look at `/themes` in the warehouse; no deployment is needed. The choice is stored by the backend (`pages/theme`), read with the other public data in `src/lib/api.ts`, and open pages check `/api/theme` once a minute. Add `?preview_theme=pongal` to any page to see a look in that tab only.
+
+Names, greetings and artwork are in `src/shared/seasons.tsx`, colours in `src/shared/seasons.css` (keep both identical in the warehouse), and the mapping onto the store in `src/app/season-theme.css`. A new theme also needs its name in the backend's `app/store_theme.py`.

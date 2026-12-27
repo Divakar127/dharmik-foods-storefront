@@ -1,4 +1,5 @@
 import type { Product, ProductPage } from "../shared/catalog";
+import { seasonOf, type SeasonId } from "../shared/seasons";
 export type { Product } from "../shared/catalog";
 const base = process.env.API_URL ?? "http://localhost:8000";
 
@@ -76,6 +77,11 @@ export function getCombos(): Promise<import("../shared/combos").Combo[]> {
 export function getHomepage(): Promise<import("../shared/experience").Homepage> {
   return must("/api/v1/pages/homepage", 8000, "Unable to load homepage preferences");
 }
+/** The seasonal look staff switched on in the warehouse. Throws only when the store has no recent answer. */
+export async function readTheme(): Promise<SeasonId> {
+  return seasonOf((await read<{ theme: string }>("/api/v1/pages/theme", 3000, "Unable to load the store theme"))?.theme).id;
+}
+export const getTheme = () => readTheme().catch((): SeasonId => "default");
 export function getFamilies(): Promise<{ items: import("../shared/families").ProductFamily[] }> {
   return must("/api/v1/families", 5000, "Unable to load product families");
 }
