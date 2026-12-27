@@ -7,3 +7,7 @@
 .tracking-choice button { padding:4px 0; border:0; background:none; color:var(--accent-text); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 @media (max-width:640px) { .tracking-ask { left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); width:auto; padding:16px; } }
 @media print { .tracking-ask { display:none; } }
+/* On the home page the left side holds the shop button, so the question sits over the photo, beside the chat button. */
+@media (min-width:961px) { body:has(.hh) .tracking-ask { left:auto; right:96px; } }
+/* On a phone the chat button would sit on Allow. It comes back once the question is answered. */
+@media (max-width:640px) { body:has(.tracking-ask) .bquile-chat-launcher { display:none!important; } }
