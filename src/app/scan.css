@@ -169,3 +169,19 @@ body:has(.scan-page) .site-header :is(.header-cart,.search-submit) { background:
 }
 @media(max-width:360px) { html[lang=ta] .fc-measures button { font-size:13px; } html[lang=ta] .scan-go { padding:0 14px; font-size:14px; } .fc-add,.fc-step { width:92px; } .sl-like { min-width:78px; padding:0 8px; } .sl-main li { gap:10px; } .sl-photo { width:64px; height:64px; } }
 @media(prefers-reduced-motion:reduce) { .fc-photo,.scan-arrival,.sl-like,.fc-measures button { transition:none; animation:none; } }
+
+/* The cookie question on a phone: above the page's own action bar, never on top of it. The chat button
+   comes back once it is answered. */
+@media(max-width:640px) {
+  body:is(:has(.scan-bar),:has(.scan-arrival)) { --scan-bar:80px; }
+  body:has(.mobile-tabbar) { --scan-bar:66px; }
+  body:has(.mobile-cartbar) { --scan-bar:130px; }
+  body:has(.fc-cart) { --scan-bar:108px; }
+  body:has(.sl-send) { --scan-bar:166px; }
+  html[lang=ta] body:has(.fc-cart) { --scan-bar:136px; }
+  html[lang=ta] body:has(.sl-send) { --scan-bar:188px; }
+  body:is(:has(.scan-bar),:has(.scan-arrival)) .tracking-ask { bottom:calc(var(--scan-bar) + 8px + env(safe-area-inset-bottom)); padding:12px 14px; }
+  body:is(:has(.scan-bar),:has(.scan-arrival)) .tracking-ask p { font-size:14px; line-height:1.4; }
+  body:is(:has(.scan-bar),:has(.scan-arrival)):has(.tracking-ask) .bquile-chat-launcher { display:none!important; }
+  body:has(.tracking-ask) .scan-arrival { right:12px; bottom:calc(var(--scan-bar) + 146px + env(safe-area-inset-bottom)); }
+}
