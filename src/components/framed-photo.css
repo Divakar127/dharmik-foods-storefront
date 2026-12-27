@@ -1,0 +1,23 @@
+/* A pack photo in a frame of any shape (framed-photo.tsx). The repeated class outranks the
+   "fill the frame" image rules of the cards it is used in; their hover zoom still applies. */
+.pack-photo { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; container-type: size; background: var(--photo-surface); }
+/* Each half of the frame is filled with the outer 1/30 of the photo on that side, stretched. */
+.pack-photo::before, .pack-photo::after { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--pack-edges, none) 0 50% / 3000% 100% no-repeat; }
+.pack-photo::after { inset: 0 0 0 50%; background-position: 100% 50%; }
+.pack-photo.is-wide::before { inset: 0 0 50%; background-position: 50% 0; background-size: 100% 3000%; }
+.pack-photo.is-wide::after { inset: 50% 0 0; background-position: 50% 100%; background-size: 100% 3000%; }
+/* 95% leaves room for the largest card zoom (1.045) without the pack ever touching the frame.
+   The edges fade so the join with the stretched background cannot be seen. --pack-foot keeps
+   the pack clear of anything a page lays over the bottom of the frame. */
+.pack-photo.pack-photo.pack-photo > .pack-photo-main {
+  position: relative; z-index: 1; width: min(95cqw, (95cqh - var(--pack-foot, 0px)) * var(--pack-ratio)); height: auto; aspect-ratio: var(--pack-ratio); margin-bottom: var(--pack-foot, 0px); object-fit: contain; background: none;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent); mask-composite: intersect;
+}
+/* The crossfade grows into place instead of shrinking into it, so it stays inside the frame too. */
+.pack-photo.pack-photo.is-in { animation-name: pack-photo-in; }
+@keyframes pack-photo-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+/* The family page floats its variety strip over the bottom of the photo. */
+.fh-photo .pack-photo { --pack-foot: 62px; }
+@media (max-width: 900px) { .fh-photo .pack-photo { --pack-foot: 74px; } }
+/* On narrow cards the pack stands to the right, clear of the variety count. */
+@container familycard (max-width: 220px) { .family-card-media .pack-photo { justify-items: end; } .family-card-media .pack-photo.pack-photo.pack-photo > .pack-photo-main { margin-right: 2.5cqw; } }

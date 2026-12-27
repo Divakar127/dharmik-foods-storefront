@@ -54,8 +54,7 @@ export function BotanicalBackdrop() {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       setReduced(preference.matches);
-      try { setPaused(preference.matches || localStorage.getItem("df_background_motion") === "paused"); }
-      catch { setPaused(preference.matches); }
+      setPaused(preference.matches);
     };
     sync();
     preference.addEventListener("change", sync);
@@ -92,9 +91,5 @@ export function BotanicalBackdrop() {
       <div className="botanical-scene">{selectedScene.video && !reduced && !videoFailed ? <video key={selected} ref={video} src={selectedScene.video} poster={getImageProps({ src: selectedScene.src, alt: "", width: 1280, height: 854, quality: 45 }).props.src} muted playsInline loop preload="metadata" width="1280" height="854" tabIndex={-1} onError={() => setVideoFailed(true)}/> : <OptimizedImage src={selectedScene.src} alt="" width={1536} height={1024} sizes="(max-width: 828px) 60vw, 1080px" quality={45} fetchPriority="low" loading="eager"/>}</div>
     </div>
     <BackgroundChooser selected={selected} choose={choose}/>
-    {!reduced && <button type="button" className="background-motion-toggle" aria-label={paused ? "Play background animation" : "Pause background animation"} title={paused ? "Play background animation" : "Pause background animation"} onClick={() => {
-      setPaused(!paused);
-      try { localStorage.setItem("df_background_motion", paused ? "playing" : "paused"); } catch { /* Motion still works when storage is unavailable. */ }
-    }}><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{paused ? <path d="m7 4 9 6-9 6Z"/> : <><rect x="5" y="4" width="3" height="12" rx="1"/><rect x="12" y="4" width="3" height="12" rx="1"/></>}</svg></button>}
   </>;
 }

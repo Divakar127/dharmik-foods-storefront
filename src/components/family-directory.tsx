@@ -5,7 +5,7 @@ import { familyFacetLabels, type FamilyVariety, type ProductFamily } from "../sh
 import { highlightParts, searchFamilies } from "../shared/family-search";
 import { Icon } from "./icons";
 import { getImageProps } from "next/image";
-import { OptimizedImage } from "./optimized-image";
+import { FramedPhoto, packBackdrop } from "./framed-photo";
 import { canOptimize, localImage } from "../shared/image-folders";
 
 function differBy(family: ProductFamily) {
@@ -78,14 +78,16 @@ export function CardMedia({ family, dots, view, priority = false }: { family: Pr
       const image = new Image(); image.decoding = "async";
       if (props.srcSet) { image.sizes = sizes; image.srcset = props.srcSet; }
       image.src = props.src;
+      const backdrop = packBackdrop(source);
+      if (backdrop) new Image().src = backdrop;
     });
     const idle = window.requestIdleCallback ? window.requestIdleCallback(warm, { timeout: 4000 }) : window.setTimeout(warm, 1500);
     return () => { if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else window.clearTimeout(idle); };
   }, [dots, sizes]);
   if (!current) return <span className="family-card-art" aria-hidden="true">{(swatches.length ? swatches : ["#c9b99a", "#a8865a", "#7a5236"]).map((colour, index) => <i key={index} style={{ background: colour }} />)}<b>{family.name.slice(0, 1)}</b></span>;
   return <>
-    {previous && previous !== current && <OptimizedImage key={`out-${view.step}`} className="family-card-photo is-out" src={previous} alt="" width={480} height={300} sizes={sizes} quality={75} />}
-    <OptimizedImage key={current} className={`family-card-photo${view.step && previous !== current ? " is-in" : ""}`} src={current} alt="" width={480} height={300} sizes={sizes} quality={75} {...(priority && !view.step ? { fetchPriority: "high" as const, loading: "eager" as const } : { loading: "lazy" as const })} />
+    {previous && previous !== current && <FramedPhoto key={`out-${view.step}`} className="family-card-photo is-out" src={previous} alt="" width={480} height={300} sizes={sizes} quality={75} />}
+    <FramedPhoto key={current} className={`family-card-photo${view.step && previous !== current ? " is-in" : ""}`} src={current} alt="" width={480} height={300} sizes={sizes} quality={75} {...(priority && !view.step ? { fetchPriority: "high" as const, loading: "eager" as const } : { loading: "lazy" as const })} />
   </>;
 }
 

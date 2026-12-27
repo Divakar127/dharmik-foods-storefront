@@ -10,6 +10,7 @@ import { DeliveryPicker } from "../components/delivery-picker";
 import { LegacyHomeLink } from "../components/legacy-home-link";
 import { Icon } from "../components/icons";
 import { pantryValues, homeFaqs, storySources } from "../shared/business-story";
+import { HomeHero } from "../components/home-hero";
 import { DepartmentBrowser } from "../components/department-browser";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
@@ -29,9 +30,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
  const founded=/^\d{4}$/.test(year)&&Number(year)>=1800&&Number(year)<=new Date().getFullYear()?year:"";
  const history=process.env.BUSINESS_HISTORY||"Dharmik Foods carries forward T. Thanushgaran’s experience building Shri Kannan Departmental Store. His retail journey began with Sangeetha Shopping Center in Erode in 1977, followed by Shri Kannan Departmental Store in 1999.";
  return <><LegacyHomeLink/><main id="main-content" className="business-home">
-  <section className="intro-opening" aria-labelledby="intro-title">
-   <div className="container intro-copy" data-enter><p className="eyebrow">FROM A LIFETIME IN GROCERIES. FOR THE KITCHENS WE CALL HOME.</p><h1 id="intro-title">The foods we grew up with.<br/>The traditions we carry home.</h1><p>Traditional grains, familiar ingredients and the comfort of home cooking.<br className="intro-desktop-break"/> From the founder of Shri Kannan Departmental Store, a new chapter with Dharmik Foods.</p><div className="intro-actions"><Link className="button" href="/shop">Shop our range <span aria-hidden="true">→</span></Link><a className="intro-story-link" href="#our-story">Discover our story <span aria-hidden="true">↓</span></a></div></div>
-  </section>
+  <HomeHero/>
   {families.length>0&&<nav className="mobile-ranges container" aria-labelledby="mobile-ranges-title"><h2 id="mobile-ranges-title">Shop by range</h2><ul>{families.slice(0,7).map(family=><li key={family.slug}><Link href={`/families/${family.slug}`}><OptimizedImage src={family.image_url||"/food/placeholder.svg"} alt="" width={66} height={66} sizes="66px" quality={75} loading="lazy"/><span>{family.name}</span></Link></li>)}<li><Link href="/menu"><span className="mobile-ranges-more" aria-hidden="true"><Icon name="grid" size={24}/></span><span>All departments</span></Link></li></ul></nav>}
   <section id="our-story" className="intro-story-band"><div className="intro-story container" aria-labelledby="story-title">
    <div className="intro-story-copy"><p className="eyebrow">THE PEOPLE BEHIND OUR PANTRY{founded?` · EST. ${founded}`:""}</p><h2 id="story-title">A familiar name.<br/>A lifetime of experience.</h2><p>{history}</p><p>Kannan is a chapter of our founder’s past. Dharmik Foods is his next: bringing decades of grocery experience to the ingredients and kitchen traditions we cherish.</p><div className="intro-milestone"><strong>1977</strong><span>The beginning of our founder’s retail journey</span></div><Link className="text-link" href="/about">Read our full story <span aria-hidden="true">→</span></Link></div>

@@ -12,7 +12,7 @@
   .site-header .header-main { padding-bottom:10px; }
 
   /* Floating page controls collide with thumbs and content on phones. */
-  .background-style-toggle,.background-motion-toggle,.background-style-panel { display:none !important; }
+  .background-style-toggle,.background-style-panel { display:none !important; }
 
   /* ---------- Bottom dock: tab bar + "View cart" bar ---------- */
   .mobile-dock { display:block; position:fixed; left:0; right:0; bottom:0; z-index:70; pointer-events:none; }
@@ -77,11 +77,6 @@
   .detail .detail-actions .button { display:none; }
 
   /* ---------- Home ---------- */
-  html body .business-home .intro-opening { padding-top:22px; padding-bottom:22px; }
-  html body .business-home .intro-copy h1 { font-size:28px; line-height:1.14; }
-  html body .business-home .intro-copy>p:not(.eyebrow) { font-size:14px; }
-  html body .business-home .intro-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  html body .business-home .intro-actions>* { justify-content:center; min-height:48px; }
   .mobile-ranges { display:block; padding-top:6px; padding-bottom:22px; }
   .mobile-ranges h2 { margin:0 0 12px; font-size:18px; letter-spacing:-.01em; }
   .mobile-ranges ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px 6px; margin:0; padding:0; list-style:none; }

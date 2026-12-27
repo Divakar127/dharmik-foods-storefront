@@ -9,8 +9,8 @@ import { CatalogSelect } from "./catalog-select";
 import { AddToCart } from "./commerce";
 import { FamilyComparison, comparisonKey } from "./family-comparison";
 import { Icon } from "./icons";
-import { OptimizedImage } from "./optimized-image";
 import { isScenePhoto } from "../shared/image-folders";
+import { FramedPhoto } from "./framed-photo";
 
 const anchor = (product: Product) => `variety-${product.id}`;
 
@@ -32,7 +32,7 @@ export function VarietyCard({ product, display, comparing, onCompare, onPackChan
   return <article id={anchor(product)} className={`variety-card${comparing ? " is-comparing" : ""}${selected.available ? "" : " is-unavailable"}`} style={{ ["--swatch" as string]: swatchFor(selected) }}>
     <div className={`variety-card-photo${isScenePhoto(photo) ? " is-scene" : ""}`}>
       {/* The name below is the link people and screen readers use; the photo is a larger target for the same page. */}
-      <Link href={`/products/${selected.id}`} tabIndex={-1} aria-hidden="true"><OptimizedImage src={photo} alt="" width={600} height={600} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 320px" quality={75} loading="lazy" /></Link>
+      <Link href={`/products/${selected.id}`} tabIndex={-1} aria-hidden="true"><FramedPhoto src={photo} alt="" width={600} height={600} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 320px" quality={75} loading="lazy" /></Link>
       {!selected.available ? <span className="variety-card-flag is-sold-out">Sold out</span> : saving > 0 ? <span className="variety-card-flag">Save {saving}%</span> : null}
     </div>
     <div className="variety-card-body">

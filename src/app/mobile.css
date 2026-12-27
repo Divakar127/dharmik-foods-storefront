@@ -96,8 +96,8 @@ body:has(.catalog-filter-dialog[open]) { overflow:hidden; }
  .company-footer .footer-bottom { gap:12px; }
  .company-footer .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; }
  .site-footer.company-footer .company-footer-grid :is(nav a,.company-footer-story),.site-footer.company-footer .company-footer-bottom a { display:flex; align-items:center; min-height:44px; }
- .background-style-toggle,.background-motion-toggle { width:44px; height:44px; }
- .background-style-toggle { right:64px; }
+ .background-style-toggle { width:44px; height:44px; }
+ .background-style-toggle { right:12px; }
  .background-style-panel { bottom:66px; }
  body:has(.bquile-chat-launcher) .background-style-panel { bottom:142px; }
 }
