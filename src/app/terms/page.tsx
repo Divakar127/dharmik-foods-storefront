@@ -18,7 +18,7 @@ export default function Terms() {
     <h2>Promo codes and reward points</h2>
     <p>Promo codes and points follow the limits shown when you use them. They have no cash value and can’t be transferred. We may withdraw those obtained through misuse, such as false accounts or referrals.</p>
     <h2>Food information</h2>
-    <p>Always read the label on the pack you receive, especially if you have an allergy. It is the most current source for ingredients, allergens, storage and best-before dates. Product information here, including the diabetes-friendly selection, is general information and not medical advice. Please ask your doctor about your own diet.</p>
+    <p>Always read the label on the pack you receive, especially if you have an allergy. It is the most current source for ingredients, allergens, storage and best-before dates. Product information here, including the “High in fibre, low in sugar” selection, is general information and not medical advice. Please ask your doctor about your own diet.</p>
     <h2>Delivery, cancellations and returns</h2>
     <p>Our <Link className="text-link" href="/shipping-policy">shipping and delivery</Link> and <Link className="text-link" href="/refund-policy">returns and refunds</Link> policies are part of these terms.</p>
     <h2>Reviews</h2>

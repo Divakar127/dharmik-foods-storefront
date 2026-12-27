@@ -1,4 +1,4 @@
-/* Product rails ("From our shelves", "Diabetes-Friendly Picks") share the product-family carousel's card size. */
+/* Product rails ("From our shelves", "High in fibre, low in sugar") share the product-family carousel's card size. */
 .product-rail .product-rail-track { gap:16px; padding:6px 2px 14px; }
 .product-rail .product-rail-item { flex:0 0 calc((100% - 64px) / 5); }
 .product-rail .product-rail-heading { align-items:center; margin-bottom:12px; }
@@ -16,7 +16,7 @@
 .product-rail .smooth-product-card .card-purchase-row { padding:10px 4px 4px; gap:6px; }
 .product-rail .smooth-product-card .card-price>strong { font-size:16px; }
 
-/* Diabetes-Friendly Picks keeps its tinted band, with the rail inside. */
+/* The "High in fibre, low in sugar" rail keeps its tinted band, with the rail inside. */
 .sugar-home-section>.product-rail { padding:0; }
 .sugar-home-section .product-rail .eyebrow { color:var(--success-text); }
 

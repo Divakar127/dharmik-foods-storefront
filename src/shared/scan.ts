@@ -3,13 +3,15 @@ import { imageFor, type Product } from "./catalog";
 /*
  * Printed scan codes hold a short address, /s/<code>, instead of the page itself. If a page moves,
  * change where its code leads here and every code already printed keeps working.
- *   p13                 one product
- *   diabetes-friendly   a shelf listed below
- *   honey               a product family
+ *   p13                    one product
+ *   high-fibre-low-sugar   a shelf listed below
+ *   honey                  a product family
  * The warehouse makes the codes (src/lib/scan-codes.ts there): never remove or reuse one.
  */
+export const fibreShelf = { name: "High in fibre, low in sugar", path: "/sugar-smart" };
 export const shelves: Record<string, { name: string; path: string }> = {
-  "diabetes-friendly": { name: "Diabetes-friendly picks", path: "/sugar-smart" },
+  "high-fibre-low-sugar": fibreShelf,
+  "diabetes-friendly": fibreShelf, // The shelf's earlier code, still on codes made before it was renamed.
 };
 export const scanCode = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Tells the page it was opened from a printed code. The page removes it from the address at once. */

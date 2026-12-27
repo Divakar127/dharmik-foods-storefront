@@ -7,7 +7,7 @@ import { LanguageSwitcher } from "../shared/i18n";
 import "./site-footer.css";
 
 const columns: { title: string; label: string; links: [string, string][] }[] = [
-  { title:"Shop", label:"Footer shopping", links:[["/products","All products"],["/families","Product families"],["/products?aisle=pantry","Groceries & cooking"],["/products?category=Fruits","Fruits"],["/products?category=Vegetables","Vegetables"],["/products?aisle=beauty","Beauty & personal care"],["/sugar-smart","Diabetes-friendly picks"],["/my-list","My stall list"]] },
+  { title:"Shop", label:"Footer shopping", links:[["/products","All products"],["/families","Product families"],["/products?aisle=pantry","Groceries & cooking"],["/products?category=Fruits","Fruits"],["/products?category=Vegetables","Vegetables"],["/products?aisle=beauty","Beauty & personal care"],["/sugar-smart","High in fibre, low in sugar"],["/my-list","My stall list"]] },
   { title:"Help", label:"Footer customer care", links:[["/contact","Contact us"],["/account","Your account"],["/account#orders","Track an order"],["/shipping-policy","Shipping & delivery"],["/refund-policy","Returns & refunds"],["/#faq-title","Shopping questions"]] },
   { title:"Company", label:"Footer company", links:[["/about","About us"],["/journey","Our retail journey"],["/range","Our range"],["/vendors","Become a vendor"],["/shop#newsletter","Newsletter"]] },
 ];
