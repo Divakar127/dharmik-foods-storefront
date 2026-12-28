@@ -58,6 +58,10 @@ They communicate through HTTP APIs. You do not need either companion repository'
 
 Google authentication needs real credentials. Payments, phone verification, stock reservation and dispatch are not implemented. Billing prepares unpaid orders; it does not simulate a payment. Do not commit `.env.local`, secrets or customer data. GitHub Actions builds the app without private configuration.
 
+## Preparing pictures in advance
+
+The store resizes a picture the first time a size is needed, which takes 1 to 3 seconds, and every release starts without those copies. `node scripts/warm-images.mjs` opens each product picture once in the sizes shoppers use. It runs after every release (`pictures` in `.github/workflows/ci.yml`). Run it yourself after adding many products; pictures that are ready are skipped quickly. If you change `deviceSizes`, `imageSizes` or `qualities` in `next.config.ts`, update the widths in the script too.
+
 ## Seasonal and festival themes
 
 Staff switch the store's look at `/themes` in the warehouse; no deployment is needed. The choice is stored by the backend (`pages/theme`), read with the other public data in `src/lib/api.ts`, and open pages check `/api/theme` once a minute. Add `?preview_theme=pongal` to any page to see a look in that tab only.

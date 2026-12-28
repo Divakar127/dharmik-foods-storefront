@@ -65,3 +65,20 @@ jobs:
           echo "::error::$RELEASE did not start within 10 minutes. Going back to $previous."
           use "$previous"
           exit 1
+
+  # A new release starts without its resized pictures, and making one takes 1 to 3 seconds. This opens
+  # them all once, gently, so shoppers do not wait. It never affects the release itself.
+  pictures:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    continue-on-error: true
+    concurrency:
+      group: prepare-pictures
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/warm-images.mjs --minutes 60
