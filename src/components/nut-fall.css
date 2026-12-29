@@ -1,0 +1,57 @@
+/* Nuts dropping into a bowl as the page scrolls. The section is taller than the window and its stage stays
+   put meanwhile; the stage is exactly the space under the header, so nothing is cut off in a normal browser window. */
+.nf { --cream: #fbf0d9; --glow: #fff9ec; --ink: #26372c; --soft: #5b5442; --clay: #a8431f; position: relative; height: calc(100svh - var(--site-header-height, 126px) + 120svh); background: var(--cream); color: var(--ink); }
+.nf-stage { position: sticky; top: var(--site-header-height, 126px); height: calc(100svh - var(--site-header-height, 126px)); min-height: 440px; overflow: hidden; background: radial-gradient(58% 70% at 72% 62%, var(--glow), #fff0 72%), var(--cream); }
+.nf-inner { position: relative; display: flex; align-items: center; height: 100%; }
+.nf-copy { position: relative; z-index: 3; width: min(460px, 40%); }
+.business-home .nf .eyebrow { margin: 0; color: #7a4a2b; }
+.business-home .nf h2 { margin: clamp(8px, 1.8svh, 16px) 0 clamp(8px, 1.6svh, 14px); color: var(--ink); font-size: clamp(32px, min(4vw, 8svh), 60px); line-height: 1.1; letter-spacing: -.04em; }
+.nf-lead { margin: 0; max-width: 410px; font-size: 15px; line-height: 1.7; color: var(--soft); }
+.nf .nf-button { margin-top: clamp(14px, 2.8svh, 26px); min-height: 50px; padding: 0 28px; border-color: #27432f; border-radius: 25px; background: #27432f; color: #fff; font-size: 14.5px; font-weight: 500; }
+.nf .nf-button:hover { background: #1a3022; }
+.nf .nf-button svg { transition: transform .25s; }
+.nf .nf-button:hover svg { transform: translateX(4px); }
+.nf-products { display: flex; flex-direction: column; margin: clamp(14px, 3svh, 30px) 0 0; padding: 0; max-width: 380px; list-style: none; border-top: 1px solid #e3d2ad; }
+.nf-products a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 7px 0; border-bottom: 1px solid #e3d2ad; color: var(--ink); }
+.nf-photo { flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 10px; background: #fff; }
+.nf-photo img { width: 100%; height: 100%; object-fit: contain; }
+.nf-products b { display: block; font-size: 13.5px; font-weight: 500; line-height: 1.4; }
+.nf-products small { font-size: 12.5px; line-height: 1.5; color: var(--soft); }
+.nf-products a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.nf a:focus-visible { outline: 3px solid #7a4a2b; outline-offset: 3px; }
+
+/* The scene hangs from one point, the middle of the bowl's rim; everything else is placed from there. */
+.nf-scene { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none; -webkit-mask-image: linear-gradient(#0000, #000 56px); mask-image: linear-gradient(#0000, #000 56px); }
+.nf-bowl { position: absolute; left: calc(50vw + min(22.4vw, 302px)); top: calc(100% - var(--bowl) * .56); --bowl: min(560px, 44vw, 72svh); width: var(--bowl); height: 0; margin-left: calc(var(--bowl) / -2); }
+.nf-bowl > img { position: absolute; left: 50%; top: 0; height: auto; max-width: none; user-select: none; }
+.nf-bowl > .nf-dish { z-index: 1; width: 145%; transform: translate(-50%, -37.7%); }
+.nf-bowl > [data-piece] { z-index: 2; will-change: transform; }
+.nf-bowl > .nf-far { z-index: 0; opacity: .85; }
+.nf-bowl > .nf-near { z-index: 3; }
+/* The whole scene fades in once the bowl has loaded. */
+.nf-bowl { opacity: 0; transition: opacity .6s; }
+.nf[data-ready] .nf-bowl { opacity: 1; }
+
+@media (max-height: 640px) and (min-width: 961px) { .nf-lead { font-size: 14px; line-height: 1.55; } .nf-products li:nth-child(3) { display: none; } }
+@media (max-width: 960px) {
+  .nf { height: calc(100svh - var(--site-header-height, 110px) + 90svh); }
+  .nf-stage { background: radial-gradient(90% 46% at 50% 74%, var(--glow), #fff0 72%), var(--cream); }
+  .nf-inner { align-items: flex-start; }
+  .nf-copy { width: 100%; padding-top: clamp(18px, 3.4svh, 34px); }
+  .business-home .nf h2 { font-size: clamp(30px, min(9vw, 6svh), 52px); }
+  .nf-lead { display: none; }
+  .nf .nf-button { min-height: 48px; padding: 0 24px; font-size: 14px; }
+  .nf-products { display: none; }
+  /* Nuts come down the free strip beside the words. */
+  .nf-bowl { left: 50vw; top: calc(100% - var(--dock, 0px) - var(--bowl) * .54); --bowl: min(74vw, 44svh); }
+  .nf-bowl > .is-left { display: none; }
+}
+/* The phone's bottom bar covers the last 64px. */
+@media (max-width: 640px) { .nf { --dock: 64px; } }
+:root[data-theme="dark"] .nf { --cream: #2f3a2c; --glow: #46513b; --ink: #f3efe2; --soft: #cfcab5; }
+:root[data-theme="dark"] .business-home .nf .eyebrow { color: #e5c9a0; }
+:root[data-theme="dark"] :is(.nf-products, .nf-products a) { border-color: #55614c; }
+:root[data-theme="dark"] .nf .nf-button { border-color: #f3efe2; background: #f3efe2; color: #26372c; }
+/* Less motion asked for: the full bowl is simply there, at normal page length. */
+@media (prefers-reduced-motion: reduce) { .nf { height: auto; } .nf-stage { position: relative; top: 0; } }
+@media print { .nf { height: auto; } .nf-stage { position: relative; top: 0; } }
