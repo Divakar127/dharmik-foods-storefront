@@ -7,6 +7,7 @@ import { Icon } from "./icons";
 import { getImageProps } from "next/image";
 import { FramedPhoto, packBackdrop } from "./framed-photo";
 import { canOptimize, localImage } from "../shared/image-folders";
+import { displayVarieties, togetherPhoto } from "../shared/family-photos";
 
 function differBy(family: ProductFamily) {
   if (family.groups && family.groups.length > 1) return family.groups.slice(0, 3).join(" · ").toLocaleLowerCase();
@@ -61,11 +62,13 @@ export function VarietyStrip({ family, dots, cycle, showName = true }: { family:
 const cardSizes = "(max-width: 640px) 100vw, 480px";
 const heroSizes = "(max-width: 900px) 100vw, 720px";
 
-/** The card photo. When the active variety has its own photo it crossfades in; otherwise the family photo stays. */
+/** The card photo. A family with a group photo opens on it (index -1, or before the first step); then each variety's own photo crossfades in. */
 export function CardMedia({ family, dots, view, priority = false }: { family: ProductFamily; dots: FamilyVariety[]; view: CycleView; priority?: boolean }) {
   const swatches = family.swatches || [];
-  const imageFor = (index: number) => dots[index]?.image || family.image_url;
-  const current = imageFor(view.index), previous = view.previous >= 0 ? imageFor(view.previous) : "";
+  const together = togetherPhoto(family)?.together;
+  const imageFor = (index: number) => dots[index]?.image || together || family.image_url;
+  const current = together && !view.step ? together : imageFor(view.index);
+  const previous = together && view.step === 1 ? together : view.step && (view.previous >= 0 || together) ? imageFor(view.previous) : "";
   const sizes = priority ? heroSizes : cardSizes;
   useEffect(() => {
     // Warm the cache with every variety photo so each crossfade starts with the image ready.
@@ -97,13 +100,14 @@ export function CardMedia({ family, dots, view, priority = false }: { family: Pr
  */
 export function FamilyCard({ family, matches = [], query = "", copy = false }: { family: ProductFamily; matches?: FamilyVariety[]; query?: string; copy?: boolean }) {
   const differ = differBy(family), all = family.varieties || [];
-  const dots = useMemo(() => (family.varieties || []).slice(0, 8), [family.varieties]);
+  const dots = useMemo(() => displayVarieties(family), [family]);
   const cycle = useVarietyCycle(dots.length, family.sort_order);
   const varieties = `${family.variety_count} ${family.variety_count === 1 ? "variety" : "varieties"}`;
   const preview = all.slice(0, 3), more = Math.max(0, family.variety_count - preview.length);
   // Outside search results the title follows the variety shown in the photo; the family name sits beneath.
   const rolling = !matches.length && dots.length > 0;
-  const active = dots[cycle.view.index] || dots[0], previous = dots[cycle.view.previous];
+  const range = togetherPhoto(family) ? family : undefined, step = cycle.view.step;
+  const active = range && !step ? range : dots[cycle.view.index] || dots[0], previous = range && step === 1 ? range : dots[cycle.view.previous];
   return <Link href={`/families/${family.slug}`} tabIndex={copy ? -1 : undefined} className={`family-card${matches.length ? " has-matches" : ""}`} aria-label={`${family.name}, ${varieties}${matches.length ? `, matching ${matches.map(item => item.name).join(", ")}` : all.length ? `: ${all.slice(0, 10).map(item => item.name).join(", ")}${family.variety_count > 10 ? " and more" : ""}` : ""}`}>
     <span className="family-card-media">
       <CardMedia family={family} dots={dots} view={cycle.view} />

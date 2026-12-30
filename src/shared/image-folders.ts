@@ -1,7 +1,7 @@
 // Public image folders the Next image optimizer may resize. Shared by next.config.ts
 // (which allows them) and OptimizedImage (which only optimizes paths inside them, so
 // an image anywhere else is shown unoptimized instead of failing).
-export const optimizedImageFolders = ["media", "uploads", "food", "campaigns", "families", "varieties", "brand", "about", "departments"] as const;
+export const optimizedImageFolders = ["media", "uploads", "food", "campaigns", "families", "varieties", "brand", "about", "departments", "packs"] as const;
 
 // Our own public upload container. Product photos live here at up to 2000px, so
 // without resizing every small card would download the full original. They are shown
