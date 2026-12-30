@@ -48,37 +48,12 @@
 :root[data-season] .hh { --sand:var(--s-header); --clay:var(--s-ink); }
 :root[data-season] .hh-actions .button { border-color:var(--s-ink); background:var(--s-ink); }
 :root[data-season] .hh-actions .button:hover { background:var(--s-hover); }
-.hh .season-greeting { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; width:fit-content; margin:0; padding:7px 16px; border-radius:20px; background:var(--s-ink); color:#fff; font-family:"Poppins","Noto Sans Tamil",sans-serif; font-size:13.5px; font-weight:500; line-height:1.5; animation:hh-in .8s var(--ease) both; }
-.season-greeting>[lang]+span::before { content:"·"; margin-right:12px; }
+.hh .season-greeting { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; width:fit-content; margin:0; color:var(--s-ink); font-family:"Poppins","Noto Sans Tamil",sans-serif; font-size:15px; font-weight:500; line-height:1.5; animation:hh-in .8s var(--ease) both; }
+.season-greeting::before { content:""; width:36px; height:2px; background:linear-gradient(90deg,var(--m3),var(--m2)); }
+.season-greeting>[lang]+span::before { content:""; display:inline-block; width:1px; height:14px; margin-right:14px; background:currentColor; opacity:.4; vertical-align:-2px; }
 
-/* Garland under the header: hangs over the page without taking any room or any clicks. */
-.season-garland-strip { position:absolute; left:0; right:0; top:100%; z-index:1; height:34px; overflow:hidden; pointer-events:none; }
+/* The woven border under the header takes no room and no clicks. */
+.season-garland-strip { position:absolute; left:0; right:0; top:100%; z-index:1; height:20px; overflow:hidden; pointer-events:none; }
 
-/* Falling petals, leaves, rain and snow */
-.season-fall { position:fixed; inset:0; z-index:30; overflow:hidden; pointer-events:none; }
-.season-fall i { position:absolute; left:var(--x); top:-30px; width:calc(13px*var(--size)); height:calc(13px*var(--size)); opacity:0; background:var(--s-accent); animation:season-fall 9s linear var(--wait) 2; }
-@keyframes season-fall { 0% { opacity:0; transform:translate3d(0,0,0) rotate(0); } 8% { opacity:.85; } 82% { opacity:.7; } 100% { opacity:0; transform:translate3d(var(--drift),104vh,0) rotate(420deg); } }
-[data-season="spring"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f291ba; }
-[data-season="spring"] .season-fall i[data-tint="1"] { background:#ffc2da; }
-[data-season="summer"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#ffd65c,#ffb21f00 70%); animation-name:season-rise; }
-[data-season="monsoon"] .season-fall i { width:2px; height:26px; border-radius:2px; background:linear-gradient(#4fa9bd00,#4fa9bd); animation-name:season-rain; animation-duration:1.5s; animation-iteration-count:9; }
-[data-season="autumn"] .season-fall i { border-radius:0 80% 10% 80%; background:#d9692b; }
-[data-season="autumn"] .season-fall i[data-tint="1"] { background:#eba03a; }
-[data-season="autumn"] .season-fall i[data-tint="2"] { background:#a9401c; }
-[data-season="winter"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#a9c8ec,#a9c8ec00 70%); animation-duration:13s; }
-[data-season="christmas"] .season-fall i { border-radius:50%; background:#fff; box-shadow:0 0 3px #7f9cb8; animation-duration:11s; }
-[data-season="new-year"] .season-fall i { height:calc(6px*var(--size)); border-radius:2px; background:#e0ac35; }
-[data-season="new-year"] .season-fall i[data-tint="1"] { background:#5a54c4; }
-[data-season="new-year"] .season-fall i[data-tint="2"] { background:#e56a9c; }
-[data-season="pongal"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f5a81f; }
-[data-season="pongal"] .season-fall i[data-tint="1"] { background:#ffcf4d; }
-[data-season="tamil-new-year"] .season-fall i { border-radius:90% 10% 90% 30%; background:#f5a81f; }
-[data-season="tamil-new-year"] .season-fall i[data-tint="1"] { background:#cf3850; }
-[data-season="deepavali"] .season-fall i { border-radius:50%; background:radial-gradient(circle,#ffc247,#ff9d1c00 70%); animation-name:season-rise; }
-@keyframes season-rise { 0% { opacity:0; transform:translate3d(0,104vh,0); } 12% { opacity:.9; } 80% { opacity:.6; } 100% { opacity:0; transform:translate3d(var(--drift),10vh,0); } }
-@keyframes season-rain { 0% { opacity:0; transform:translate3d(0,0,0); } 15% { opacity:.55; } 100% { opacity:.1; transform:translate3d(-24px,104vh,0); } }
-
-@media(max-width:960px) { :root[data-season] .hh .hh-copy { padding-top:42px; } .hh .season-greeting { gap:0 10px; margin-bottom:10px; padding:5px 14px; border-radius:16px; font-size:12px; } .season-greeting>[lang]+span::before { content:none; } }
-@media(max-width:640px) { .season-fall i:nth-child(n+10) { display:none; } }
-@media(prefers-reduced-motion:reduce) { .season-fall { display:none; } }
-@media print { .season-fall,.season-garland-strip,.season-logo-art { display:none; } }
+@media(max-width:960px) { :root[data-season] .hh .hh-copy { padding-top:36px; } .hh .season-greeting { gap:0 12px; margin-bottom:10px; font-size:13px; } .season-greeting:has([lang])::before,.season-greeting>[lang]+span::before { content:none; } }
+@media print { .season-garland-strip { display:none; } }

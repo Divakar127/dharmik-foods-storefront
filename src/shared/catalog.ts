@@ -10,7 +10,8 @@ export type Product = {
   best_before: string | null; status: "draft" | "published"; available: boolean;
   protein_g: string; fibre_g: string; sugar_g: string; nutrition_basis: string;
   rating_average?: number | null; rating_count?: number;
-  gallery_images?: string[]; search_aliases?: string[]; sugar_smart?: boolean; glycemic_index?: number | null; glycemic_source?: string; carbohydrate_g?: string | null;
+  good_points?: import("./product-highlights").ProductPoint[]; avoid_points?: import("./product-highlights").ProductPoint[]; auto_good_points?: boolean; how_to_use?: string;
+  gallery_images?: string[]; search_aliases?: string[]; sugar_smart?: boolean; glycemic_index?: number | null; glycemic_source?: string; carbohydrate_g?: string | null; guide?: import("./product-guide").ProductGuide | null;
 };
 export type ProductPage = { items: Product[]; total: number; page: number; page_size: number; search_suggestions?: string[] };
 export const money = (price: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(price));

@@ -61,7 +61,7 @@ import "./product-page.css";
 import "./scan.css";
 import "../shared/seasons.css";
 import "./season-theme.css";
-import { SeasonFall, SeasonProvider } from "../components/season";
+import { SeasonProvider } from "../components/season";
 import { getTheme } from "../lib/api";
 const siteDescription = "Explore fresh produce, groceries, health, beauty and home essentials at Dharmik Foods. Browse departments and find products for your everyday.";
 // Defaults for every page; pages override title, description, canonical and share image.
@@ -77,4 +77,4 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Dharmik", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f8f8f0" };
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { const season = await getTheme(); return <html lang="en" data-theme="light" data-season={season === "default" ? undefined : season} suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SeasonProvider initial={season}><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/><PageLoader/>{children}<MobileDock/><ScrollReveal/><SeasonFall/></SignInProvider></CommerceProvider></SavedProvider></SeasonProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/><VisitorTracking/></body></html>; }
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { const season = await getTheme(); return <html lang="en" data-theme="light" data-season={season === "default" ? undefined : season} suppressHydrationWarning><head><script id="theme-init" dangerouslySetInnerHTML={{__html:themeInit}}/><script id="language-init" dangerouslySetInnerHTML={{__html:languageInit}}/></head><body><LanguageProvider><ThemeProvider><SeasonProvider initial={season}><SavedProvider><CommerceProvider><SignInProvider><BotanicalBackdrop/><Header/><PageLoader/>{children}<MobileDock/><ScrollReveal/></SignInProvider></CommerceProvider></SavedProvider></SeasonProvider></ThemeProvider></LanguageProvider><LiveChat/><InstallApp/><VisitorTracking/></body></html>; }

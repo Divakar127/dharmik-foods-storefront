@@ -3,7 +3,7 @@
  * It never caches the shop API, carts, accounts or orders: prices, stock and
  * payments always come from the network.
  */
-const VERSION = "df-v1";
+const VERSION = "df-v2";
 const STATIC = `${VERSION}-static`;
 const OFFLINE = "/offline.html";
 
@@ -18,6 +18,8 @@ self.addEventListener("activate", event => {
 });
 
 function cacheable(url) {
+  // The dev server reuses file names after an edit, so a cached copy there would hide the change.
+  if (["localhost", "127.0.0.1"].includes(self.location.hostname)) return false;
   // Build output is content-hashed, so a cached copy can never be stale.
   return url.origin === self.location.origin && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/"));
 }

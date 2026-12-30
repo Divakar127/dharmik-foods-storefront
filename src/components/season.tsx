@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type CSSProperties } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Garland, seasonOf, seasons, type SeasonId } from "../shared/seasons";
 
@@ -35,22 +35,10 @@ export function SeasonProvider({ initial, children }: { initial: SeasonId; child
   return <Context.Provider value={season}>{children}</Context.Provider>;
 }
 
-// Decorations stay on browsing pages. Cart, checkout, orders and scan pages only take the colours and logo.
-const decorated = (path: string) => ["/", "/about", "/shop", "/products", "/contact", "/journey", "/range"].includes(path) || path.startsWith("/families");
-
-/** The strip that hangs from the bottom edge of the header, where there is a picture and not a page title below it. */
+/** The woven border along the bottom edge of the header. */
 export function SeasonGarland() {
   const { id } = useSeason(), path = usePathname();
   return id !== "default" && (path === "/" || path === "/shop") ? <div className="season-garland-strip" aria-hidden="true"><Garland season={id}/></div> : null;
-}
-
-/** A short, light fall of petals, leaves, rain or snow after a page opens. It ends by itself. */
-export function SeasonFall() {
-  const { id } = useSeason(), path = usePathname();
-  if (id === "default" || !decorated(path)) return null;
-  return <div key={id} className="season-fall" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i} style={{
-    "--x": `${(i * 61 + 7) % 100}%`, "--drift": `${((i * 37) % 13 - 6) * 12}px`, "--size": `${.7 + ((i * 29) % 7) / 10}`, "--wait": `${((i * 47) % 40) / 10}s`, "--tint": i % 3,
-  } as CSSProperties} data-tint={i % 3}/>)}</div>;
 }
 
 /** The greeting above the home page headline; the everyday line shows in the normal look. */

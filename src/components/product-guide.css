@@ -1,0 +1,49 @@
+/* Approved guidance on the product page, and the pieces the comparison page shares. */
+.pg-points { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pg-points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; max-width: 52ch; font-size: 16px; line-height: 1.55; }
+.pg-points svg { margin-top: 4px; color: var(--success-text); }
+.pg-points[data-topic=avoid] svg { color: var(--danger-text); }
+.pg-points small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); overflow-wrap: anywhere; }
+.pg-points small a { text-decoration: underline; text-underline-offset: 3px; }
+.pg-notice { margin: 26px 0 0; font-size: 14px; color: var(--text-secondary); }
+
+.pg { display: grid; gap: clamp(44px, 5vw, 72px); margin: clamp(44px, 5vw, 72px) 0; scroll-margin-top: calc(var(--site-header-height, 0px) + 24px); }
+.pg section { min-width: 0; scroll-margin-top: calc(var(--site-header-height, 0px) + 24px); }
+.pg h2 { margin: 0 0 24px; font-size: clamp(25px, 2.5vw, 34px); line-height: 1.15; }
+.pg h3 { margin: 0 0 14px; font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+.pg-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px clamp(28px, 4vw, 64px); }
+.pg-topics > div { padding-top: 18px; border-top: 1px solid var(--control-border); }
+
+.pg-recipes { border-bottom: 1px solid var(--border); }
+.pg-recipes details { border-top: 1px solid var(--border); }
+.pg-recipes summary { display: grid; grid-template-columns: 104px minmax(0, 1fr) 20px; align-items: center; gap: 20px; padding: 16px 0; list-style: none; cursor: pointer; }
+.pg-recipes summary::-webkit-details-marker { display: none; }
+.pg-recipe-photo { position: relative; display: block; height: 78px; overflow: hidden; border-radius: 10px; background: var(--photo-surface); }
+.pg-recipe-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pg-recipes summary b { display: block; font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+.pg-recipes summary:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.pg-recipes summary b + span { display: block; margin-top: 2px; line-height: 1.45; color: var(--text-secondary); }
+.pg-recipes summary small { display: block; margin-top: 4px; font-size: 14px; color: var(--text-secondary); }
+.pg-recipes summary > svg { transition: transform .22s; }
+.pg-recipes details[open] summary > svg { transform: rotate(180deg); }
+.pg-recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 28px clamp(28px, 5vw, 72px); padding: 10px 0 34px 124px; animation: pg-open .3s ease-out; }
+.pg-recipe :is(ul, ol) { display: grid; gap: 10px; margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; }
+.pg-recipe li { max-width: 62ch; padding-left: 4px; }
+
+.pg-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.pg-video { margin: 0; }
+.pg-video > div { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: var(--night); }
+.pg-video :is(iframe, video, button) { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.pg-video video { object-fit: contain; }
+.pg-video button img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.pg-video button:hover img { transform: scale(1.03); }
+.pg-video button i { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #fffefa; color: #27372c; transform: translate(-50%, -50%); box-shadow: 0 6px 20px #0005; }
+.pg-video figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+.pg :is(summary, button, a):focus-visible, .pg-video button:focus-visible { outline: 2px solid var(--control-ink); outline-offset: 3px; }
+@keyframes pg-open { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 760px) {
+  .pg-recipes summary { grid-template-columns: 76px minmax(0, 1fr) 20px; gap: 14px; }
+  .pg-recipe-photo { height: 76px; }
+  .pg-recipe { grid-template-columns: minmax(0, 1fr); padding: 6px 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .pg-recipe { animation: none; } .pg-video button img, .pg-recipes summary > svg { transition: none; } }

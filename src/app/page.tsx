@@ -11,7 +11,7 @@ import { LegacyHomeLink } from "../components/legacy-home-link";
 import { Icon } from "../components/icons";
 import { pantryValues, homeFaqs, storySources } from "../shared/business-story";
 import { HomeHero } from "../components/home-hero";
-import { NutFall } from "../components/nut-fall";
+import { PantryFeature } from "../components/pantry-feature";
 import { DepartmentBrowser } from "../components/department-browser";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
@@ -26,9 +26,7 @@ type Params = Record<string, string | string[] | undefined>;
 export default async function Home({ searchParams }: { searchParams: Promise<Params> }) {
  const params=await searchParams;
  if(hasCatalogQuery(params)) redirect(catalogDestination(params));
- const [nuts,featured,families,combos] = await Promise.all([getProducts(new URLSearchParams({category:"Dry fruits, nuts & seeds",in_stock:"true",page_size:"40"})).then(result=>result.items).catch(()=>[]),getProducts(new URLSearchParams({page_size:"12"})).catch(() => null),getFamilies().then(result=>result.items).catch(()=>[]),getCombos()]);
- // The three packs beside the bowl: the mixes first, then plain nuts.
- const mixes=nuts.filter(item=>/mix/i.test(item.name)&&/nut|dry fruit/i.test(item.name)),bowlPacks=[...mixes,...nuts.filter(item=>!mixes.includes(item)&&item.image_url.startsWith("https:")&&/cashew|almond/i.test(item.name))].slice(0,3);
+ const [featured,families,combos] = await Promise.all([getProducts(new URLSearchParams({page_size:"12"})).catch(() => null),getFamilies().then(result=>result.items).catch(()=>[]),getCombos()]);
  const year=process.env.BUSINESS_FOUNDED_YEAR||"";
  const founded=/^\d{4}$/.test(year)&&Number(year)>=1800&&Number(year)<=new Date().getFullYear()?year:"";
  const history=process.env.BUSINESS_HISTORY||"Dharmik Foods carries forward T. Thanushgaran’s experience building Shri Kannan Departmental Store. His retail journey began with Sangeetha Shopping Center in Erode in 1977, followed by Shri Kannan Departmental Store in 1999.";
@@ -41,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Par
   </div></section>
   <VarietySpotlight contained/>
   <section id="range" className="intro-range container" aria-labelledby="range-title"><div className="intro-section-head"><p className="eyebrow">OUR DEPARTMENTS</p><h2 id="range-title">Explore our range.</h2><p>Fresh produce, food, personal care, beauty and home essentials.</p></div><DepartmentBrowser compact/><div className="intro-range-action"><Link className="button" href="/shop#categories">Explore all departments <Icon name="arrow" size={16}/></Link></div><div id="delivery" className="intro-delivery"><div><p className="eyebrow">DELIVERY</p><h3>Your pantry, a little closer.</h3><p>Check delivery to your area before you shop.</p></div><DeliveryPicker/></div></section>
- <NutFall products={bowlPacks}/>
+ <PantryFeature/>
  {featured && <div className="container home-product-rail"><ProductRail products={featured.items}/></div>}
  {combos.length>0 && <div className="container"><ComboSection combos={combos} title="Packs that cost less together"/></div>}
  <section id="our-values" className="intro-values"><div className="container"><div className="intro-section-head"><p className="eyebrow">WHAT MATTERS TO US</p><h2>Good choices begin with the everyday.</h2><p>The ingredients we choose, the information we share and the traditions we keep in our kitchens.</p></div><div className="intro-values-grid">{pantryValues.map(value=><article key={value.title}><span className="intro-value-icon"><Icon name={value.icon} size={28}/></span><h3>{value.title}</h3><p>{value.text}</p></article>)}</div><Link className="text-link" href="/about#purpose">Get to know Dharmik Foods <Icon name="arrow" size={16}/></Link></div></section>

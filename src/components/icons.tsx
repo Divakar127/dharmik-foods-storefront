@@ -40,7 +40,7 @@ const paths: Record<Name, React.ReactNode> = {
 export function Icon({ name, size = 20, style }: { name: Name; size?: number; style?: CSSProperties }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>{paths[name]}</svg>;
 }
-export function BrandMark({ variant="foods", sizes="(max-width:360px) 122px, (max-width:640px) 136px, (max-width:1024px) 154px, 174px" }: { variant?:"main"|"foods"; sizes?:string }) {
-  const name=variant==="main"?"dharmik-logo":"dharmik-foods-logo";
+export function BrandMark({ variant="foods", cut=false, sizes="(max-width:360px) 122px, (max-width:640px) 136px, (max-width:1024px) 154px, 174px" }: { variant?:"main"|"foods"; /** The mark and letters alone, without the blue panel. */ cut?:boolean; sizes?:string }) {
+  const name=(variant==="main"?"dharmik-logo":"dharmik-foods-logo")+(cut?"-cut":"");
   return <img className="brand-logo" data-brand-variant={variant} src={`/brand/${name}-640.webp`} srcSet={[320,640,960].map(width=>`/brand/${name}-${width}.webp ${width}w`).join(", ")} sizes={sizes} alt={variant==="main"?"Dharmik":"Dharmik Foods"} width={2170} height={725}/>;
 }

@@ -10,6 +10,9 @@ import { Footer } from "../../../components/shell";
 import { canOptimize } from "../../../shared/image-folders";
 import { absoluteUrl, defaultShareImage, siteName } from "../../../lib/site";
 import type { Metadata } from "next";
+import { ProductGuideSection } from "../../../components/product-guide";
+import { ProductHighlights, HighlightStrip } from "../../../components/product-highlights";
+import { carePoints, describe, goodPoints } from "../../../shared/product-highlights";
 import { ComboSection } from "../../../components/combos";
 import { RestockAlert } from "../../../components/restock-alert";
 import { ScanArrival } from "../../../components/scan-arrival";
@@ -20,6 +23,7 @@ import { Recommendations } from "../../../components/growth";
 import { imageFor, money, isFoodCategory } from "../../../shared/catalog";
 import { unitPrice } from "../../../shared/unit-price";
 import { packLabel } from "../../../shared/variety";
+import { comparePath } from "../../../shared/compare";
 import { Icon } from "../../../components/icons";
 // Rendered per request; public catalog reads are cached in lib/api (force-dynamic would bypass that cache).
 export const revalidate = 0;
@@ -68,9 +72,11 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   const tags = family ? [...new Set([product.preparation, product.variety_group, product.brand].filter((tag): tag is string => !!tag))] : [];
   const saving = product.compare_at_price && Number(product.compare_at_price) > Number(product.price) ? Math.round((1 - Number(product.price) / Number(product.compare_at_price)) * 100) : 0;
   const rate = unitPrice(product);
-  // A short taste line leads when there is one; the longer description then moves below the buy button.
-  const lead = product.taste_notes || product.description;
+  const good = goodPoints(product), care = carePoints(product), text = describe(product);
+  // A short taste line leads when there is one; what it is then moves into the details table.
+  const lead = product.taste_notes || text.about;
   const facts = [
+    ["What it is", lead === text.about ? "" : text.about], ["How to use", text.use], ["Pack", text.pack],
     [food ? "Ingredients" : "Composition", product.ingredients],
     [food ? "Allergen information" : "Safety & care", product.allergens],
     ["Origin", product.origin], ["Storage", product.storage], ["Best before", product.best_before],
@@ -91,6 +97,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           <div className="product-heading"><h1>{product.name}</h1><SaveButton id={product.id} name={product.name} /></div>
           {product.rating_count ? <a href="#reviews" className="detail-rating"><RatingBadge average={product.rating_average} count={product.rating_count} /></a> : null}
           {lead && <p className="product-lead">{lead}</p>}
+          <HighlightStrip good={good} care={care} />
           <div className="buy-panel">
           <div className="product-price">
             <strong>{money(product.price)}</strong>
@@ -100,12 +107,12 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
           </div>
           {product.family_slug ? <PackCards product={product} /> : <DetailVarieties product={product} />}
           {product.available ? <ProductPurchase id={product.id} name={product.name} available stock={product.stock} /> : <RestockAlert id={product.id} />}
-          <ul className="buy-links"><li><Link href="/shipping-policy"><Icon name="truck" size={17} />Delivery areas and charges</Link></li><li><Link href="/refund-policy"><Icon name="shield" size={17} />Returns and refunds</Link></li></ul>
+          <ul className="buy-links">{siblings.length > 1 && <li><Link href={comparePath([product.id])}><Icon name="grid" size={17} />Compare with another product</Link></li>}<li><Link href="/shipping-policy"><Icon name="truck" size={17} />Delivery areas and charges</Link></li><li><Link href="/refund-policy"><Icon name="shield" size={17} />Returns and refunds</Link></li></ul>
           </div>
+          <ProductHighlights good={good} care={care} food={food} />
           {family && <VarietyProfile product={product} family={family} />}
           <div className="product-facts">
             <h2>Product details</h2>
-            {product.description && lead !== product.description && <p>{product.description}</p>}
             <dl className="food-facts">{facts.map(([title, value]) => <div key={title}><dt>{title}</dt><dd>{value}</dd></div>)}<div><dt>SKU</dt><dd>{product.sku}</dd></div></dl>
             {food && <div className="gi-information">{product.glycemic_index != null ? <p>Reported glycaemic index: <strong>{product.glycemic_index}</strong> · <a href={product.glycemic_source} target="_blank" rel="noopener noreferrer">Product evidence ↗</a></p> : <p>Product-specific GI data not supplied. Check carbohydrate and portion information before choosing.</p>}</div>}
           </div>
@@ -113,6 +120,7 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
       </div>
       {family && <VarietyNeighbours family={family} siblings={siblings} current={product} />}
       {food && nutrition.length > 0 && <section className="nutrition"><div><p className="eyebrow">KNOW YOUR FOOD</p><h2>Nutrition at a glance.</h2><p>{product.nutrition_basis} · Illustrative values. Verify against the pack.</p></div><dl>{nutrition.map(([title, value]) => <div key={title}><dt>{title}</dt><dd>{value} g</dd></div>)}</dl></section>}
+      <ProductGuideSection product={product} />
       <ComboSection combos={combos} title="Save by buying together" />
       <Recommendations productId={product.id} />
       <ProductReviews productId={product.id} />

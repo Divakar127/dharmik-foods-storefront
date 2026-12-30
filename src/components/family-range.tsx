@@ -201,6 +201,6 @@ export function FamilyRange({ family, items }: { family: ProductFamily; items: P
       <ul className="variety-grid">{group.products.map(product => <li key={comparisonKey(product)}><VarietyCard product={product} display={display} comparing={compared.some(item => comparisonKey(item) === comparisonKey(product))} onCompare={toggle} onPackChange={updatePack} /></li>)}</ul>
     </section>)}
     {!visible.length && <div className="family-empty"><h2>No varieties match</h2><p>Try another option, or include sold-out varieties.</p><button type="button" className="button" onClick={() => { setUse(""); setInStock(false); }}>Show all varieties</button></div>}
-    <FamilyComparison products={compared} display={display} onRemove={product => setCompared(current => current.filter(item => comparisonKey(item) !== comparisonKey(product)))} onClear={() => setCompared([])} />
+    <FamilyComparison range={family.name} products={compared} display={display} onRemove={product => setCompared(current => current.filter(item => comparisonKey(item) !== comparisonKey(product)))} onClear={() => setCompared([])} />
   </>;
 }

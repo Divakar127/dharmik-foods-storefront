@@ -32,7 +32,7 @@ export function SiteFooter() {
 
     <div className="cf-bottom">
       <span>© {new Date().getFullYear()} Dharmik Foods</span>
-      <nav aria-label="Footer legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
+      <nav aria-label="Footer legal"><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link><Link href="/terms">Terms</Link></nav>
       {socialProfiles.length > 0 && <ul className="cf-socials" aria-label="Social media">{socialProfiles.map(profile => <li key={profile.url}>
         <a href={profile.url} target="_blank" rel="noopener noreferrer" title={profile.label} aria-label={`${profile.label} (opens in a new tab)`}><SocialIcon name={profile.label} size={40}/></a>
       </li>)}</ul>}

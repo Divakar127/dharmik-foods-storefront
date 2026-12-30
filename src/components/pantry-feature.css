@@ -1,0 +1,25 @@
+.pf { --ground: #fff4d7; --ink: #22352a; --soft: #5a5344; background: var(--ground); color: var(--ink); }
+.pf .pf-inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 4%; align-items: center; height: auto; padding-block: clamp(40px, 4vw, 64px); }
+.pf-copy { max-width: 480px; }
+.business-home .pf .eyebrow { margin: 0; color: #a04a1c; }
+.business-home .pf h2 { margin: 14px 0 16px; color: var(--ink); font-size: clamp(32px, 4.2vw, 64px); line-height: 1.14; letter-spacing: -.035em; font-weight: 600; }
+.pf-lead { margin: 0; max-width: 400px; color: var(--soft); font-size: 16px; line-height: 1.75; }
+.pf .pf-button { margin-top: 28px; min-height: 52px; padding: 0 30px; border-color: #27432f; border-radius: 26px; background: #27432f; color: #fff; font-size: 15px; font-weight: 500; }
+.pf .pf-button:hover { background: #1a3022; }
+.pf .pf-button svg { transition: transform .25s; }
+.pf .pf-button:hover svg { transform: translateX(4px); }
+.pf a:focus-visible { outline: 3px solid #a04a1c; outline-offset: 3px; }
+.pf-visual { position: relative; width: 100%; aspect-ratio: 3 / 2; max-height: clamp(320px, 52svh, 490px); }
+.pf .pf-visual .pf-product { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+@media (max-width: 760px) {
+
+  .pf .pf-inner { display: block; min-width: 0; padding-top: 44px; padding-bottom: 32px; }
+  .pf-copy { width: 100%; }
+  .business-home .pf h2 { margin: 10px 0 12px; font-size: clamp(32px, 9vw, 48px); }
+  .pf-lead { max-width: 520px; font-size: 15px; }
+  .pf .pf-button { margin-top: 22px; }
+  .pf-visual { margin: 28px auto 0; max-width: 560px; max-height: none; }
+}
+:root[data-theme="dark"] .pf { --ground: #2f3a2c; --ink: #f6f1e2; --soft: #d3cdb9; }
+:root[data-theme="dark"] .business-home .pf .eyebrow { color: #f0b647; }
+:root[data-theme="dark"] .pf .pf-button { border-color: #f6f1e2; background: #f6f1e2; color: #22352a; }

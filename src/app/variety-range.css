@@ -150,29 +150,87 @@
 .variety-compare-open { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: #f0f3e8; color: #27372c; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .variety-compare-open:disabled { opacity: .65; cursor: not-allowed; }
 .variety-compare-tray button:focus-visible { outline: 2px solid #f0f3e8; outline-offset: 2px; }
-.variety-compare-dialog { width: min(1040px, calc(100vw - 32px)); max-height: 90dvh; padding: 0; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); color: var(--text-strong); }
+.variety-compare-dialog { width: min(1200px, calc(100vw - 48px)); max-width: none; height: min(860px, calc(100dvh - 40px)); max-height: none; padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text-strong); overflow: hidden; box-shadow: 0 24px 64px #0f1f1759; }
 .variety-compare-dialog[open] { display: flex; flex-direction: column; }
-.variety-compare-dialog::backdrop { background: #14251eb3; backdrop-filter: blur(4px); }
-.variety-compare-dialog > header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 24px; border-bottom: 1px solid var(--border); }
-.variety-compare-dialog > header > div { flex: 1; }
-.variety-compare-dialog h2 { margin: 6px 0 0; font-size: 26px; }
-.variety-compare-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; cursor: pointer; }
-.variety-compare-toggle input { width: 20px; height: 20px; accent-color: var(--action-primary); }
-.variety-compare-close { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text-strong); cursor: pointer; }
-.variety-compare-scroll { overflow: auto; padding: 8px 24px 24px; }
-.variety-compare-scroll table { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; }
-.variety-compare-scroll thead td { width: 170px; }
-.variety-compare-scroll thead th { padding: 12px 10px; text-align: left; vertical-align: top; }
-.variety-compare-scroll thead img { width: 100%; max-width: 150px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: var(--photo-surface); display: block; }
-.variety-compare-scroll thead th > span { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 16px; font-weight: 600; }
-.variety-compare-scroll thead th > span i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
-.variety-compare-scroll thead button { min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
-.variety-compare-scroll tbody th { padding: 12px 10px; text-align: left; font-size: 13px; font-weight: 500; color: var(--text-secondary); vertical-align: top; }
-.variety-compare-scroll tbody th small { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--control-surface); color: var(--control-ink); font-size: 11px; font-weight: 600; }
-.variety-compare-scroll tbody td { padding: 12px 10px; font-size: 14px; line-height: 1.6; vertical-align: top; overflow-wrap: anywhere; }
-.variety-compare-scroll tbody tr { border-top: 1px solid var(--border); }
-.variety-compare-scroll tbody tr.is-different td { font-weight: 600; }
-.variety-compare-same { margin: 16px 0 0; font-size: 14px; color: var(--text-secondary); }
+.variety-compare-dialog::backdrop { background: #14251eb3; }
+.variety-compare-dialog > header { flex: none; display: flex; align-items: center; gap: 12px 24px; padding: 14px 20px 14px 28px; border-bottom: 1px solid var(--border); }
+.variety-compare-dialog > header > div { flex: 1; min-width: 0; }
+.variety-compare-dialog h2 { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -.02em; }
+.variety-compare-dialog > header p { margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
+.variety-compare-full { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--control-ink); white-space: nowrap; }
+.variety-compare-full:hover { text-decoration: underline; text-underline-offset: 3px; }
+.variety-compare-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.variety-compare-toggle input { appearance: none; flex: none; position: relative; width: 40px; height: 24px; margin: 0; border: 1px solid var(--text-secondary); border-radius: 999px; background: transparent; cursor: pointer; transition: background .16s, border-color .16s; }
+.variety-compare-toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-secondary); transition: transform .16s, background .16s; }
+.variety-compare-toggle input:checked { border-color: var(--action-primary); background: var(--action-primary); }
+.variety-compare-toggle input:checked::after { background: #fff; transform: translateX(16px); }
+.variety-compare-close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-strong); cursor: pointer; }
+.variety-compare-close:hover { background: var(--control-active); }
+.variety-compare-dialog :is(a, button, input):focus-visible { outline: 2px solid var(--control-ink); outline-offset: 2px; }
+.variety-compare-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.variety-compare-scroll:focus-visible { outline: 2px solid var(--control-ink); outline-offset: -3px; }
+/* The photo scrolls away and the name, price and button stay pinned: the header sticks at minus the photo's height. */
+.variety-compare-scroll table { --shot: 132px; width: 100%; min-width: calc(210px + var(--columns) * 184px); border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.variety-compare-scroll :is(th, td) { padding: 13px 20px; border: 0; border-bottom: 1px solid var(--border); background: var(--surface); text-align: left; vertical-align: top; font-size: 15px; line-height: 1.5; font-weight: 400; overflow-wrap: anywhere; }
+.variety-compare-scroll :is(th, td) + :is(th, td) { border-left: 1px solid var(--border); }
+.variety-compare-scroll tr > :first-child { padding-left: 28px; }
+.variety-compare-scroll thead td { width: 210px; }
+.variety-compare-scroll thead :is(th, td) { position: sticky; top: calc(-1 * var(--shot) - 16px); z-index: 2; padding-block: 16px 14px; border-bottom-color: var(--control-border); }
+.variety-compare-photo { position: relative; height: var(--shot); }
+.variety-compare-photo a { display: block; width: var(--shot); }
+.variety-compare-photo img { width: var(--shot); height: var(--shot); object-fit: cover; border-radius: 8px; background: var(--photo-surface); display: block; }
+.variety-compare-photo button { position: absolute; top: -6px; right: -10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.variety-compare-photo button:hover { background: var(--control-active); color: var(--text-strong); }
+.variety-compare-name { display: block; margin-top: 12px; font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; color: var(--text-strong); text-decoration: none; }
+.variety-compare-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.variety-compare-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 6px; }
+.variety-compare-buy p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; }
+.variety-compare-buy strong { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.variety-compare-buy del, .variety-compare-buy small { font-size: 14px; color: var(--text-secondary); }
+.variety-compare-buy .add-cart-wrap { flex: none; margin: 0; padding: 0; }
+.variety-compare-buy .add-cart-button { position: relative; width: auto; min-width: 84px; min-height: 44px; padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.variety-compare-buy .cart-feedback { max-width: 130px; margin: 4px 0 0; font-size: 12px; }
+.variety-compare-scroll tbody th { color: var(--text-secondary); }
+.variety-compare-scroll tbody td { font-weight: 500; }
+.variety-compare-scroll tbody tr.is-same td { font-weight: 400; color: var(--text-secondary); }
+.variety-compare-scroll .variety-compare-section th { padding-block: 26px 10px; color: var(--text-strong); font-size: 16px; font-weight: 600; }
+.variety-compare-level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.variety-compare-level > span:first-child { display: flex; gap: 3px; }
+.variety-compare-level i { width: 18px; height: 6px; border-radius: 2px; background: var(--border); }
+.variety-compare-level i.is-on { background: var(--control-ink); }
+.variety-compare-lowest { display: block; font-size: 14px; color: var(--success-text); }
+.variety-compare-missing { font-weight: 400; color: var(--text-secondary); }
+.variety-compare-same { margin: 0; padding: 32px 28px; font-size: 15px; color: var(--text-secondary); }
+@media (min-width: 761px) { .variety-compare-scroll tr:not(.variety-compare-section) > :first-child { position: sticky; left: 0; z-index: 1; } .variety-compare-scroll thead tr:not(.variety-compare-section) > :first-child { z-index: 3; } }
+@media (prefers-reduced-motion: reduce) { .variety-compare-toggle input, .variety-compare-toggle input::after { transition: none; } }
+@media (max-width: 1000px) { .variety-compare-scroll table { --shot: 104px; } }
+/* Phones: each label sits above its values, so the columns keep the full width of the screen. */
+@media (max-width: 760px) {
+  .variety-compare-dialog { width: 100vw; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .variety-compare-dialog > header > div { flex: 1 0 calc(100% - 64px); }
+  .variety-compare-dialog > header { flex-wrap: wrap; gap: 0 12px; padding: 10px 8px 6px 16px; }
+  .variety-compare-dialog h2 { font-size: 19px; }
+  .variety-compare-toggle { order: 3; }
+  .variety-compare-full { order: 4; margin-left: auto; padding-right: 8px; }
+  .variety-compare-scroll table { --shot: 96px; display: block; min-width: calc(var(--columns) * 164px); }
+  .variety-compare-scroll :is(thead, tbody) { display: block; }
+  .variety-compare-scroll thead { position: sticky; top: calc(-1 * var(--shot) - 12px); z-index: 2; }
+  .variety-compare-scroll tr { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+  .variety-compare-scroll thead td { display: none; }
+  .variety-compare-scroll thead th { position: static; padding: 12px 12px 10px; }
+  .variety-compare-scroll thead th:nth-child(2) { border-left: 0; }
+  .variety-compare-scroll tbody tr > th:first-child { grid-column: 1 / -1; padding: 12px 16px 0; border-bottom: 0; font-size: 13px; }
+  .variety-compare-scroll tbody th > span { position: sticky; left: 16px; }
+  .variety-compare-scroll tbody .variety-compare-section > th:first-child { padding-block: 24px 6px; border-bottom: 1px solid var(--border); font-size: 16px; }
+  .variety-compare-scroll tbody td { padding: 6px 12px 12px; }
+  .variety-compare-scroll tr > td:nth-child(2) { padding-left: 16px; border-left: 0; }
+  .variety-compare-scroll thead th:nth-child(2) { padding-left: 16px; }
+  .variety-compare-photo button { top: -8px; right: -8px; }
+  .variety-compare-name { margin-top: 8px; font-size: 15px; }
+  .variety-compare-buy { flex-flow: column; align-items: stretch; }
+  .variety-compare-buy strong { font-size: 18px; }
+  .variety-compare-buy :is(.add-cart-button, .card-quantity-control) { width: 100%; max-width: none; }
+}
 
 /* Variety detail: sibling ribbon, tags, profile, packs, neighbours */
 .variety-ribbon { display: flex; align-items: center; gap: 16px; margin: -6px 0 24px; padding: 10px 14px; border-radius: 18px; background: var(--surface-inset); border: 1px solid var(--border); }

@@ -62,6 +62,10 @@ export async function getProduct(id: string): Promise<Product | null> {
   if (!/^\d+$/.test(id)) return null;
   return read(`/api/v1/products/${id}`, 5000, "Unable to load this product. Please try again shortly.");
 }
+/** Published reviews of one product. Null when they can't be loaded, so a page can leave them out. */
+export function getReviews(id: number): Promise<import("../shared/commerce").ReviewPage | null> {
+  return read<import("../shared/commerce").ReviewPage>(`/api/v1/products/${id}/reviews`, 5000, "Unable to load reviews").catch(() => null);
+}
 export function getAbout(): Promise<import("../shared/catalog").AboutContent> {
   return must("/api/v1/pages/about-us", 8000, "Unable to load our story. Please try again shortly.");
 }
