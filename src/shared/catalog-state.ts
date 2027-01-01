@@ -1,7 +1,7 @@
 import { normalizeCategory, shoppingDepartment } from "./taxonomy";
-export const catalogFilterKeys = ["q", "family", "brand", "origin", "preparation", "taste_notes", "best_for", "aisle", "department", "category", "collection", "in_stock", "min_price", "max_price"] as const;
+export const catalogFilterKeys = ["q", "family", "brand", "origin", "preparation", "taste_notes", "best_for", "aisle", "department", "category", "collection", "in_stock"] as const;
 export type CatalogFiltersState = Record<typeof catalogFilterKeys[number], string> & { sort: string; page: number };
-export const defaultCatalogFilters: CatalogFiltersState = { q: "", family:"",brand:"",origin:"",preparation:"",taste_notes:"",best_for:"", aisle: "", department: "", category: "", collection: "", in_stock: "", min_price: "", max_price: "", sort: "featured", page: 1 };
+export const defaultCatalogFilters: CatalogFiltersState = { q: "", family:"",brand:"",origin:"",preparation:"",taste_notes:"",best_for:"", aisle: "", department: "", category: "", collection: "", in_stock: "", sort: "featured", page: 1 };
 
 export function readCatalogFilters(params: URLSearchParams): CatalogFiltersState {
   const result = { ...defaultCatalogFilters };
@@ -25,14 +25,4 @@ export function catalogQuery(filters: CatalogFiltersState, api = false) {
   if (filters.page > 1) query.set("page", String(filters.page));
   if (api) query.set("page_size", "8");
   return query;
-}
-
-export function catalogPriceError(filters: CatalogFiltersState) {
-  for (const value of [filters.min_price, filters.max_price]) {
-    if (value && (!/^\d+(?:\.\d{0,2})?$/.test(value) || !Number.isFinite(Number(value)) || Number(value) > 10000000)) {
-      return "Enter a price from ₹0 to ₹1,00,00,000, with up to two decimal places.";
-    }
-  }
-  if (filters.min_price && filters.max_price && Number(filters.min_price) > Number(filters.max_price)) return "Maximum price must be at least the minimum price.";
-  return "";
 }

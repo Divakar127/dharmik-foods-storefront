@@ -86,7 +86,7 @@
   .mobile-ranges a:active img { transform:scale(.96); }
 
   /* ---------- Product list ---------- */
-  .catalog-only .catalog-topline { padding-left:16px; padding-right:16px; }
+  .catalog-only .catalog-topline { padding-left:0; padding-right:0; }
   .catalog-quick-aisles {
     display:flex; gap:8px; overflow-x:auto; margin:0 -16px 10px; padding:2px 16px 4px;
     scroll-snap-type:x proximity; scrollbar-width:none;

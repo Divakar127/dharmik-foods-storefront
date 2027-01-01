@@ -25,7 +25,6 @@ body:has(.catalog-filter-dialog[open]) { overflow:hidden; }
  .catalog-filter-dialog .catalog-select-trigger { min-height:48px; font-size:16px; }
  .catalog-filter-dialog .catalog-select-menu { min-width:0; }
  .catalog-filter-dialog .catalog-select-menu button { min-height:44px; font-size:14px; }
- .catalog-filter-dialog .catalog-price-range input { min-height:48px; font-size:16px; }
  .catalog-layout .catalog-filter-dialog .filter-option { min-height:44px; font-size:14px; }
  .catalog-filter-dialog .filter-option input { width:20px; height:20px; }
  .catalog-layout .catalog-results { overflow:visible; }

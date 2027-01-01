@@ -58,6 +58,13 @@ async function must<T>(path: string, timeoutMs: number, message: string): Promis
 export function getProducts(query: URLSearchParams): Promise<ProductPage> {
   return must(`/api/v1/products?${query}`, 5000, "Unable to load the catalog. Please try again shortly.");
 }
+/** How many products each category holds for the current search, lifestyle and stock filters. Null when unavailable. */
+export function getCategoryCounts(query: URLSearchParams): Promise<import("../shared/catalog").CategoryCount[] | null> {
+  const filters = new URLSearchParams(query);
+  // The panel offers every category, so the chosen one must not narrow the counts.
+  for (const key of ["category", "aisle", "department", "sort", "page", "page_size"]) filters.delete(key);
+  return read<{ items: import("../shared/catalog").CategoryCount[] }>(`/api/v1/products/categories?${filters}`, 5000, "Unable to load categories").then(result => result?.items ?? null).catch(() => null);
+}
 export async function getProduct(id: string): Promise<Product | null> {
   if (!/^\d+$/.test(id)) return null;
   return read(`/api/v1/products/${id}`, 5000, "Unable to load this product. Please try again shortly.");

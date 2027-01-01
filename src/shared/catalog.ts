@@ -13,7 +13,8 @@ export type Product = {
   good_points?: import("./product-highlights").ProductPoint[]; avoid_points?: import("./product-highlights").ProductPoint[]; auto_good_points?: boolean; how_to_use?: string;
   gallery_images?: string[]; search_aliases?: string[]; sugar_smart?: boolean; glycemic_index?: number | null; glycemic_source?: string; carbohydrate_g?: string | null; guide?: import("./product-guide").ProductGuide | null;
 };
-export type ProductPage = { items: Product[]; total: number; page: number; page_size: number; search_suggestions?: string[] };
+export type ProductPage = { items: Product[]; total: number; page: number; page_size: number; search_suggestions?: string[]; categories?: CategoryCount[] | null };
+export type CategoryCount = { name: string; count: number };
 export const money = (price: string) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(price));
 export const imageFor = (p: Product) => p.image_url || "/food/placeholder.svg";
 

@@ -1,6 +1,6 @@
-import { getProducts } from "../lib/api";
+import { getCategoryCounts, getProducts } from "../lib/api";
 import type { ProductPage } from "../shared/catalog";
-import { catalogPriceError, catalogQuery, readCatalogFilters } from "../shared/catalog-state";
+import { catalogQuery, readCatalogFilters } from "../shared/catalog-state";
 import { Footer } from "./shell";
 import { CatalogWorkspace } from "./catalog-workspace";
 
@@ -10,10 +10,11 @@ export default async function StoreCatalog({ searchParams }: { searchParams: Pro
   for (const [key, value] of Object.entries(params)) if (typeof value === "string") query.set(key, value);
   const filters = readCatalogFilters(query);
   let data: ProductPage = { items: [], total: 0, page: filters.page, page_size: 8 };
-  let error = catalogPriceError(filters);
-  if (!error) {
-    try { data = await getProducts(catalogQuery(filters, true)); }
-    catch { error = "We couldn’t load the products. Please try again."; }
+  let error = "";
+  try {
+    const [page, categories] = await Promise.all([getProducts(catalogQuery(filters, true)), getCategoryCounts(catalogQuery(filters, true))]);
+    data = { ...page, categories };
   }
+  catch { error = "We couldn’t load the products. Please try again."; }
   return <><main id="main-content" className="container home-main catalog-only products-page"><CatalogWorkspace key={catalogQuery(filters).toString()} initialFilters={filters} initialData={data} initialError={error}/></main><Footer/></>;
 }
